@@ -66,7 +66,7 @@ def _ballot(ballot: Ballot) -> str:
 
 def _turn(turn: Turn) -> str:
     said = turn.argument.argument if turn.argument else "no answer"
-    note = " (second try, the first was rejected)" if turn.retried else ""
+    note = " (second try)" if turn.attempt > 1 else ""
     return "\n".join([f"  {turn.side}{note}", f"    {said}", *_struck("struck out", turn)])
 
 

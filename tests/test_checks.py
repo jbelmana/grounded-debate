@@ -16,12 +16,14 @@ SHEET = FactSheet(
         "change": Fact(-12, "%"),
         "refunds": Fact(0),
         "price": Fact(20, tolerance_pct=0),
+        "p95_wait": Fact(12.5, "minutes per 1000 orders"),
+        "share": Fact(0.00001234),
     },
 )
 
 
-def kinds(text: str, *claims: tuple[str, float], allowed: str = "") -> list[str]:
-    found = check(text, [Claim(key=k, value=v) for k, v in claims], SHEET, allowed)
+def kinds(text: str, *claims: tuple[str, float], told: tuple[str, ...] = ()) -> list[str]:
+    found = check(text, [Claim(key=k, value=v) for k, v in claims], SHEET, told)
     return [p.kind for p in found]
 
 
@@ -56,7 +58,11 @@ def test_tolerance_belongs_to_the_fact() -> None:
         "We had 1,250 visits.",
         "We had 1250 visits, up.",
         "Sales fell 12%.",
-        "The p95 and v4.2 labels are not numbers.",
+        "Errors are at 2.31%, up from... 1,250 visits.",
+        "We had 1.3k visits at 20 each.",
+        "The p95 wait is 13 minutes.",
+        "p95_wait is 12.5 per 1000 orders.",
+        "The share is 1.234e-05.",
         "No numbers at all.",
     ],
 )
@@ -72,15 +78,35 @@ def test_honest_prose_passes(text: str) -> None:
         "We had 1,500 visits.",
         "We had 12,500 visits.",
         "Only 8% of people notice.",
+        "Only .8% of people notice.",
+        "Errors are at _99%_.",
+        "Errors hit...99%.",
+        "Errors are x10.",
+        "The p99 wait is long.",
+        "We had 1250k visits.",
+        "We had 1,250 thousand visits.",
+        "We had 1250 million visits.",
+        "We had 1.25e6 visits.",
+        "We had 1250,00 visits.",
     ],
 )
 def test_made_up_prose_fails(text: str) -> None:
     assert [p.kind for p in check_prose(text, SHEET)] == ["unchecked_number"]
 
 
-def test_a_number_in_the_question_may_be_repeated() -> None:
-    assert kinds("Release 42 is bad.") == ["unchecked_number"]
-    assert kinds("Release 42 is bad.", allowed="Roll back release 42?") == []
+TOLD = ("Roll back release 42?", "The library closes at 7 pm. You run the 3 big stores.")
+
+
+@pytest.mark.parametrize(
+    "text", ["Release 42 is bad.", "Stay open from 7 to 10 pm, past 7 pm.", "The 3 big stores."]
+)
+def test_what_we_told_the_agent_may_be_repeated(text: str) -> None:
+    assert kinds(text, told=(*TOLD, "Until 10 pm?")) == []
+
+
+@pytest.mark.parametrize("text", ["Sales fell 42%.", "42 people left.", "It costs 7 dollars."])
+def test_but_not_as_a_number_for_something_else(text: str) -> None:
+    assert kinds(text, told=TOLD) == ["unchecked_number"]
 
 
 @pytest.mark.parametrize("age", [timedelta(hours=2), timedelta(minutes=-1)])

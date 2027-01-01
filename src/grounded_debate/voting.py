@@ -42,10 +42,14 @@ def weigh(ballots: Sequence[Ballot]) -> tuple[Stance, float, float]:
 
 
 def agreed(ballots: Sequence[Ballot], share: float, confidence: float) -> bool:
-    """True if nearly everyone is on one side and sure of it, so a debate would add little."""
+    """True if nearly everyone is on one side and sure of it, so a debate would add little.
+
+    The share is of every ballot, dropped ones too. Otherwise throwing out the one analyst who
+    disagreed would look like agreement.
+    """
     stance, _, _ = weigh(ballots)
     opinions = [b.opinion for b in ballots if b.counts and b.opinion]
     side = [o.confidence for o in opinions if o.stance == stance]
     if stance == "neutral" or not side:
         return False
-    return len(side) / len(opinions) >= share and sum(side) / len(side) >= confidence
+    return len(side) / len(ballots) >= share and sum(side) / len(side) >= confidence

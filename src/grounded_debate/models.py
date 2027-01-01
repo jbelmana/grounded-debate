@@ -68,13 +68,13 @@ class Ballot:
 
 @dataclass(frozen=True)
 class Turn:
-    """One debater's turn. A turn with problems stays in the log but is never shown to anyone."""
+    """One try at a debater's turn. A try with problems stays in the log, and no agent sees it."""
 
     side: Literal["for", "against"]
     round: int
     argument: Argument | None
     problems: tuple[Problem, ...] = ()
-    retried: bool = False
+    attempt: int = 1
 
     @property
     def stands(self) -> bool:

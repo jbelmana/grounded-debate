@@ -7,7 +7,7 @@ uv sync
 uv run grounded-debate demo
 ```
 
-The demo is scripted and needs no model. This is the part that matters:
+The demo is scripted and needs no model. Part of it:
 
 ```
 First vote
@@ -18,7 +18,7 @@ First vote
     VOTE DROPPED: wrong_value: checkout_rate_now is 3.6, not 3.9
 ```
 
-The product analyst was the surest voice in the room and had misread its own number. Counted, that vote would have swung the result.
+The product analyst had the highest confidence and had misread its own number. Counted, that vote would have won the first round.
 
 If you have Claude Code, you can run a real one. It uses your own sign-in and your own usage:
 
@@ -28,15 +28,15 @@ uv run grounded-debate live library
 
 ## Where it comes from
 
-I have a private system where analysts debate crypto markets, on paper only. One of its steps checks their numbers. I pulled that step out, rewrote it around everyday questions and left the trading out. The private one shows a working pipeline and no trading edge, so please don't read this as one.
+I have a private system where analysts debate crypto markets, on paper only. One of its steps checks their numbers. I pulled that step out, rewrote it around everyday questions and left the trading out. Checking the sentences as well as the listed numbers, the retry and the second vote are new here. The private system runs, but it hasn't shown that it can beat the market.
 
 The analysts-then-debaters setup follows [TradingAgents](https://github.com/TauricResearch/TradingAgents).
 
 ## How it works
 
 1. Each analyst gets the facts for its job and votes, listing the numbers it relied on.
-2. [`checks.py`](src/grounded_debate/checks.py) compares each listed number with the sheet, then looks for any other number in the text.
-3. If the remaining analysts already agree, it stops there.
+2. [`checks.py`](src/grounded_debate/checks.py) compares each listed number with the sheet, then looks for any other number in the text. A number from the question can be repeated next to its own word, so "release 42" is fine and "42%" isn't.
+3. If nearly all of them agree, it stops there. A dropped vote counts as not agreeing.
 4. Otherwise two debaters argue. A turn with a bad number gets one retry with the reason. If it fails again, nobody else sees it.
 5. The analysts vote again. Confidence is added up on each side.
 
@@ -46,21 +46,23 @@ The prompt and the check read the same [`FactSheet`](src/grounded_debate/facts.p
 
 ## Does the check work?
 
-On errors I planted, yes, with two holes I know about:
+On errors I planted, yes, with three holes I know about:
 
 ```
 $ uv run python -m evals.planted
-opinions                                     cases  rejected   should be   right
-honest                                          12         0    accepted    100%
-honest, with a worked-out number                 6         6    accepted      0%
-wrong by 5%                                     21        21    rejected    100%
-wrong by 30%                                    21        21    rejected    100%
-wrong unit, 1000 times too big                  21        21    rejected    100%
-right claim, wrong number in the sentence       21        21    rejected    100%
-real number, wrong fact                         21        21    rejected    100%
-fact that isn't on the sheet                    12        12    rejected    100%
-blind spot: number written as a word             3         0    rejected      0%
-blind spot: right numbers, false sentence        3         0    rejected      0%
+opinions                                        cases  rejected   should be   right
+honest                                             12         0    accepted    100%
+honest, with a worked-out number                    6         6    accepted      0%
+wrong by 5%                                        21        21    rejected    100%
+wrong by 30%                                       21        21    rejected    100%
+wrong unit, 1000 times too big                     21        21    rejected    100%
+right claim, wrong number in the sentence          21        21    rejected    100%
+right digits, then k, million or e3                63        63    rejected    100%
+real number, claimed for the wrong fact            21        21    rejected    100%
+fact that isn't on the sheet                       12        12    rejected    100%
+blind spot: sentence uses another real number     128         0    rejected      0%
+blind spot: number written as a word                3         0    rejected      0%
+blind spot: right numbers, false sentence           3         0    rejected      0%
 ```
 
 Those cases were written for this test, so they check the rules and not a model.
@@ -73,16 +75,28 @@ On a real model it found nothing to catch. I asked Claude Opus 5.6 for 162 opini
 | Without the rules about numbers | 54 | 18 |
 | With a fact missing | 54 | 0 |
 
-Every rejected number was a correct sum, like a monthly saving worked out from two prices. The model didn't make anything up, even when a fact it needed was missing. So on easy sheets with this model, the check costs you some good answers and saves you from nothing. I'd still keep it, because it is cheap and a vote is easy to swing. Every answer is in [`evals/results`](evals/results).
+Every rejected number was a correct sum, like a monthly saving worked out from two prices. At least six more answers without the rules had a worked-out number in words, such as "one in thirteen", which the check can't read.
 
-The first live run also found a bug in my check. The prompt said the library closes at 7 pm, and analysts lost their vote for saying 7. There is a test for that now.
+Then I ran nine whole debates, three for each example:
+
+| Stage | Answers | Rejected |
+|---|---|---|
+| First vote | 27 | 0 |
+| Debate | 36 | 0 |
+| Second vote | 27 | 0 |
+
+The check found no made-up number in any of these answers, even when a fact was missing. So on sheets this small, with this model and the rules in the prompt, it never had to step in. I'd still keep it. It costs nothing to run, and one wrong number can swing a vote. Every answer is in [`evals/results`](evals/results).
+
+An earlier live run, which I didn't keep, found a bug in my check. The prompt said the library closes at 7 pm, and analysts lost their vote for saying 7. There is a test for that now.
 
 ## What it doesn't do
 
 - It reads digits. "Errors went up tenfold" gets through.
 - It knows a number is on the sheet. It can't tell that "errors fell from 2.31% to 0.41%" has it backwards.
-- It rejects honest arithmetic. The next step would be to let an agent show its sum and check that.
-- I haven't shown that debating gives better decisions than one vote. This only tests the checking.
+- It can't tell a unit is wrong. "842 dollars" passes if the sheet says 842 ms.
+- It rejects honest arithmetic, and harmless numbers such as "in 1 hour". The next step would be to let an agent show its sum and check that.
+- A vote's weight is the model's own confidence, and nothing checks that. Neutral votes carry no weight.
+- I haven't shown that debating gives better decisions than one vote. In the nine debates, three of the 27 votes moved and the verdict never did.
 
 ## Tests
 

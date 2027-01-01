@@ -61,6 +61,11 @@ class FactSheet:
         if age < -CLOCK_SKEW:
             raise StaleFactsError(f"facts are dated {-age} in the future")
 
+    def words(self) -> list[str]:
+        """The text on the sheet, which can hold numbers too: "per 1000 chats", "p95"."""
+        keys = [key.replace("_", " ") for key in self.facts]
+        return [self.subject, *self.facts, *keys, *(fact.unit for fact in self.facts.values())]
+
     def render(self) -> str:
         """The list that goes in the prompt."""
         lines = [f"- {k} = {f.value!r} {f.unit}".rstrip() for k, f in self.facts.items()]

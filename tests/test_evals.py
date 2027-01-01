@@ -10,11 +10,11 @@ def test_every_honest_opinion_passes() -> None:
 
 def test_every_planted_error_is_caught() -> None:
     planted = [r for r in table() if r.should_reject and not r.name.startswith("blind spot")]
-    assert len(planted) == 6
+    assert len(planted) == 7
     assert {r.name: r.cases - r.rejected for r in planted if r.cases != r.rejected} == {}
 
 
 def test_known_blind_spots_are_still_blind() -> None:
     """If one of these starts passing, the README needs an update."""
     blind = [r for r in table() if r.name.startswith("blind spot")]
-    assert [r.rejected for r in blind] == [0, 0]
+    assert [r.rejected for r in blind] == [0, 0, 0]

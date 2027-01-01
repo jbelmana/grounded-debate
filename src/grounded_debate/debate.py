@@ -1,4 +1,4 @@
-"""The debate: vote, argue, vote again.
+"""Runs one decision from the first vote to the verdict.
 
 1. Every analyst reads its own facts and votes. Each statement is checked.
 2. If they already agree, stop.
@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import asyncio
 from collections.abc import Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import UTC, datetime, timedelta
 from typing import Literal, Protocol
 
@@ -49,6 +49,10 @@ class Settings:
     agreed_share: float = 0.8
     agreed_confidence: float = 0.7
 
+    def __post_init__(self) -> None:
+        if self.rounds < 1 or self.quorum < 1:
+            raise ValueError("a debate needs at least one round and one vote")
+
 
 async def run_debate(
     question: str,
@@ -62,16 +66,17 @@ async def run_debate(
     cfg = settings or Settings()
     sheet.require_fresh(now or datetime.now(UTC), cfg.max_age)
 
+    told = (question, *(analyst.brief for analyst in panel))
     first = await _vote(question, sheet, panel, ask)
-    counted = require_quorum(first, cfg.quorum)
-    if agreed(counted, cfg.agreed_share, cfg.agreed_confidence):
+    require_quorum(first, cfg.quorum)
+    if agreed(first, cfg.agreed_share, cfg.agreed_confidence):
         return _verdict(first, (), first, skipped=True)
 
     turns: list[Turn] = []
     for number in range(1, cfg.rounds + 1):
         for side in SIDES:
             prompt = prompts.argument(question, sheet, side, first, turns)
-            turns.append(await _speak(question, sheet, side, number, prompt, ask))
+            turns += await _speak(sheet, side, number, prompt, told, ask)
 
     final = await _vote(question, sheet, panel, ask, heard=prompts.transcript(turns))
     require_quorum(final, cfg.quorum)
@@ -81,11 +86,19 @@ async def run_debate(
 async def _vote(
     question: str, sheet: FactSheet, panel: Sequence[Analyst], ask: Ask, heard: str = ""
 ) -> tuple[Ballot, ...]:
-    return tuple(await asyncio.gather(*(_ballot(question, sheet, a, ask, heard) for a in panel)))
+    told = (question, *(a.brief for a in panel))
+    return tuple(
+        await asyncio.gather(*(_ballot(question, sheet, a, ask, heard, told) for a in panel))
+    )
 
 
 async def _ballot(
-    question: str, sheet: FactSheet, analyst: Analyst, ask: Ask, heard: str
+    question: str,
+    sheet: FactSheet,
+    analyst: Analyst,
+    ask: Ask,
+    heard: str,
+    told: Sequence[str],
 ) -> Ballot:
     if missing := sheet.missing(analyst.needs):
         return Ballot(analyst.name, None, (Problem("missing_data", ", ".join(missing)),))
@@ -96,34 +109,32 @@ async def _ballot(
         opinion = await ask(analyst.name, prompt, Opinion)
     except Exception as error:  # one broken call must not take down the panel
         return Ballot(analyst.name, None, (Problem("call_failed", repr(error)),))
-    told = f"{question} {shown.subject} {analyst.brief}"
-    problems = check(opinion.summary, opinion.claims, shown, allowed=told)
+    problems = check(opinion.summary, opinion.claims, shown, told)
     if opinion.stance != "neutral" and not opinion.claims:
         problems.append(Problem("no_claims", "took a side without citing a fact"))
     return Ballot(analyst.name, opinion, tuple(problems))
 
 
 async def _speak(
-    question: str, sheet: FactSheet, side: Side, number: int, prompt: str, ask: Ask
-) -> Turn:
-    turn = await _try_to_speak(question, sheet, side, number, prompt, ask)
-    if turn.stands or turn.argument is None:
-        return turn
-    second = await _try_to_speak(
-        question, sheet, side, number, prompt + prompts.retry(turn.problems), ask
-    )
-    return Turn(side, number, second.argument, second.problems, retried=True)
+    sheet: FactSheet, side: Side, number: int, prompt: str, told: Sequence[str], ask: Ask
+) -> list[Turn]:
+    """One try, or two if the first had a bad number."""
+    first = await _try_to_speak(sheet, side, number, prompt, told, ask)
+    if first.stands or first.argument is None:
+        return [first]
+    again = prompt + prompts.retry(first.problems)
+    second = await _try_to_speak(sheet, side, number, again, told, ask)
+    return [first, replace(second, attempt=2)]
 
 
 async def _try_to_speak(
-    question: str, sheet: FactSheet, side: Side, number: int, prompt: str, ask: Ask
+    sheet: FactSheet, side: Side, number: int, prompt: str, told: Sequence[str], ask: Ask
 ) -> Turn:
     try:
         argument = await ask(f"debater:{side}", prompt, Argument)
     except Exception as error:
         return Turn(side, number, None, (Problem("call_failed", repr(error)),))
-    told = f"{question} {sheet.subject}"
-    problems = check(argument.argument, argument.claims, sheet, allowed=told)
+    problems = check(argument.argument, argument.claims, sheet, told)
     return Turn(side, number, argument, tuple(problems))
 
 

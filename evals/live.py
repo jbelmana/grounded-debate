@@ -57,8 +57,8 @@ async def ask_one(
         opinion = await ask(analyst.name, prompt, Opinion)
     except Exception as error:
         return Answer(condition, name, analyst.name, sheet.render(), failed=repr(error))
-    told = f"{example.question} {sheet.subject} {analyst.brief}"
-    problems = check(opinion.summary, opinion.claims, sheet, allowed=told)
+    told = (example.question, *(seat.brief for seat in example.panel))
+    problems = check(opinion.summary, opinion.claims, sheet, told)
     return Answer(
         condition,
         name,
@@ -108,10 +108,9 @@ def main() -> None:
     args = parser.parse_args()
     ask = ClaudeCli(args.model)
     answers = asyncio.run(collect(ask, args.runs))
-    served_by = sorted(ask.served_by)
-    print(f"answered by {', '.join(served_by)}\n{summary(answers)}")
+    print(f"{args.model}\n{summary(answers)}")
     if args.out:
-        saved = {"served_by": served_by, "answers": [asdict(a) for a in answers]}
+        saved = {"model": args.model, "answers": [asdict(a) for a in answers]}
         args.out.parent.mkdir(parents=True, exist_ok=True)
         args.out.write_text(json.dumps(saved, indent=1) + "\n")
 

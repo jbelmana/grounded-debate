@@ -1,0 +1,2823 @@
+{
+ "model": "claude-opus-5-6",
+ "debates": [
+  {
+   "example": "rollback",
+   "stance": "for",
+   "for": 2.47,
+   "against": 0.0,
+   "first vote": [
+    {
+     "who": "reliability",
+     "said": {
+      "stance": "for",
+      "confidence": 0.9,
+      "summary": "Roll back: since release 42, the error rate has risen from 0.41 % to 2.31 % of requests, and p95 latency has gone from 310 ms to 842 ms. Both errors and speed got clearly worse within an hour of the release, which makes it the prime suspect. The sheet doesn't show the cause, traffic levels or whether a rollback carries its own risk, such as database changes, so check that before reverting.",
+      "claims": [
+       {
+        "key": "error_rate_before",
+        "value": 0.41
+       },
+       {
+        "key": "error_rate_now",
+        "value": 2.31
+       },
+       {
+        "key": "p95_latency_before",
+        "value": 310.0
+       },
+       {
+        "key": "p95_latency_now",
+        "value": 842.0
+       }
+      ]
+     },
+     "problems": []
+    },
+    {
+     "who": "product",
+     "said": {
+      "stance": "for",
+      "confidence": 0.6,
+      "summary": "Shoppers are checking out less often since release 42: the checkout rate was 3.9 % of visits before and is 3.6 % now, so I lean towards rolling back to protect sales. My confidence is moderate because this is only one hour of data, and the sheet gives no visit counts, normal hourly variation or error data to show that the release caused the drop. It also doesn't say what a rollback would cost or risk.",
+      "claims": [
+       {
+        "key": "checkout_rate_before",
+        "value": 3.9
+       },
+       {
+        "key": "checkout_rate_now",
+        "value": 3.6
+       }
+      ]
+     },
+     "problems": []
+    },
+    {
+     "who": "operations",
+     "said": {
+      "stance": "for",
+      "confidence": 0.62,
+      "summary": "I lean towards rolling back: the sheet puts the rollback at 12 minutes, a short and bounded cost, while waiting leaves shoppers exposed to an error rate of 2.31 % of requests, with 57 support tickets in the last hour. My confidence is limited because the sheet gives no error rate or ticket volume from before the release, so it does not show that release 42 caused this. It also doesn't say whether the rollback is safe, for example whether there are database changes to undo, and I would check that before starting.",
+      "claims": [
+       {
+        "key": "rollback_time",
+        "value": 12.0
+       },
+       {
+        "key": "error_rate_now",
+        "value": 2.31
+       },
+       {
+        "key": "support_tickets",
+        "value": 57.0
+       }
+      ]
+     },
+     "problems": []
+    }
+   ],
+   "debate": [
+    {
+     "who": "for",
+     "said": {
+      "argument": "Yes, roll back: within an hour of release 42, the error rate rose from 0.41 % to 2.31 % of requests, p95 latency went from 310 ms to 842 ms, and the checkout rate slipped from 3.9 % to 3.6 % of visits, so reliability, speed and sales all worsened together. The sheet doesn't prove the release is the cause, and one hour of checkout data could be noise, but the timing makes it the prime suspect, and a 12-minute rollback is a quick way to protect shoppers while the team investigates. The sheet doesn't say whether the rollback is safe, so first confirm that there are no database changes that would make reverting harmful.",
+      "claims": [
+       {
+        "key": "error_rate_before",
+        "value": 0.41
+       },
+       {
+        "key": "error_rate_now",
+        "value": 2.31
+       },
+       {
+        "key": "p95_latency_before",
+        "value": 310.0
+       },
+       {
+        "key": "p95_latency_now",
+        "value": 842.0
+       },
+       {
+        "key": "checkout_rate_before",
+        "value": 3.9
+       },
+       {
+        "key": "checkout_rate_now",
+        "value": 3.6
+       },
+       {
+        "key": "rollback_time",
+        "value": 12.0
+       }
+      ]
+     },
+     "problems": []
+    },
+    {
+     "who": "against",
+     "said": {
+      "argument": "Don't roll back yet: the other side concedes that the sheet doesn't prove release 42 is the cause and that a rollback's safety is unconfirmed, and the 12 minutes covers only how long it takes, not what it could break, such as database changes. The rise in the error rate from 0.41 % to 2.31 % of requests and in p95 latency from 310 ms to 842 ms is serious, but the sheet has no traffic levels or error breakdown to rule out another cause, in which case reverting would add risk without fixing anything. Checkout has slipped only from 3.9 % to 3.6 % of visits, which the other side admits could be noise, so shoppers are still buying and the team should first do a short, urgent check of the cause and of rollback safety, reverting only if both point that way.",
+      "claims": [
+       {
+        "key": "rollback_time",
+        "value": 12.0
+       },
+       {
+        "key": "error_rate_before",
+        "value": 0.41
+       },
+       {
+        "key": "error_rate_now",
+        "value": 2.31
+       },
+       {
+        "key": "p95_latency_before",
+        "value": 310.0
+       },
+       {
+        "key": "p95_latency_now",
+        "value": 842.0
+       },
+       {
+        "key": "checkout_rate_before",
+        "value": 3.9
+       },
+       {
+        "key": "checkout_rate_now",
+        "value": 3.6
+       }
+      ]
+     },
+     "problems": []
+    },
+    {
+     "who": "for",
+     "said": {
+      "argument": "Roll back as soon as a quick check confirms it is safe, for example that there are no database changes that reverting would break; we agree on that check, but the other side also wants the cause diagnosed first, and that has no time limit while shoppers face an error rate of 2.31 % of requests, up from 0.41 %, and p95 latency of 842 ms, up from 310 ms. The sheet doesn't prove release 42 is the cause, but the timing makes it the prime suspect, and a 12-minute rollback is itself a useful test: if the numbers recover, shoppers are protected and the release is strongly implicated, and if they don't, the team can look elsewhere. The checkout slip from 3.9 % to 3.6 % of visits may be noise, as we said, but the case rests on errors and speed, and the 57 support tickets in the last hour, though the sheet gives no earlier ticket count to compare, are no reason to wait.",
+      "claims": [
+       {
+        "key": "error_rate_before",
+        "value": 0.41
+       },
+       {
+        "key": "error_rate_now",
+        "value": 2.31
+       },
+       {
+        "key": "p95_latency_before",
+        "value": 310.0
+       },
+       {
+        "key": "p95_latency_now",
+        "value": 842.0
+       },
+       {
+        "key": "checkout_rate_before",
+        "value": 3.9
+       },
+       {
+        "key": "checkout_rate_now",
+        "value": 3.6
+       },
+       {
+        "key": "support_tickets",
+        "value": 57.0
+       },
+       {
+        "key": "rollback_time",
+        "value": 12.0
+       }
+      ]
+     },
+     "problems": []
+    },
+    {
+     "who": "against",
+     "said": {
+      "argument": "Don't commit to a rollback yet: both sides now agree that its safety must be checked first, and the sheet says nothing about database changes, so the decision should wait for that answer, and the same short, time-limited check should cover whether the errors actually come from code that release 42 changed. The rollback is not a free test, because the 12 minutes is only how long it takes, and numbers that recover afterwards could also reflect a passing traffic spike or outside fault, which the sheet gives no data to rule out. The error rate of 2.31 % of requests, up from 0.41 %, and p95 latency of 842 ms, up from 310 ms, are serious and justify urgency, but with checkout at 3.6 % of visits against 3.9 % before, shoppers are still buying, so there is room for a brief check, with a rollback to follow if it points to the release and reverting is safe.",
+      "claims": [
+       {
+        "key": "rollback_time",
+        "value": 12.0
+       },
+       {
+        "key": "error_rate_now",
+        "value": 2.31
+       },
+       {
+        "key": "error_rate_before",
+        "value": 0.41
+       },
+       {
+        "key": "p95_latency_now",
+        "value": 842.0
+       },
+       {
+        "key": "p95_latency_before",
+        "value": 310.0
+       },
+       {
+        "key": "checkout_rate_now",
+        "value": 3.6
+       },
+       {
+        "key": "checkout_rate_before",
+        "value": 3.9
+       }
+      ]
+     },
+     "problems": []
+    }
+   ],
+   "second vote": [
+    {
+     "who": "reliability",
+     "said": {
+      "stance": "for",
+      "confidence": 0.87,
+      "summary": "Roll back: the error rate went from 0.41 % to 2.31 % of requests and p95 latency from 310 ms to 842 ms within an hour of release 42, and errors and speed worsening together right after a release make it the prime suspect, though the sheet doesn't prove it. With a rollback time of 12 minutes, reverting is a quick way to limit harm, and finding the exact cause can wait until afterwards. The sheet doesn't say whether reverting is safe, so first confirm that no database change blocks it; if one does, fix forward or switch off the faulty part instead.",
+      "claims": [
+       {
+        "key": "error_rate_before",
+        "value": 0.41
+       },
+       {
+        "key": "error_rate_now",
+        "value": 2.31
+       },
+       {
+        "key": "p95_latency_before",
+        "value": 310.0
+       },
+       {
+        "key": "p95_latency_now",
+        "value": 842.0
+       },
+       {
+        "key": "rollback_time",
+        "value": 12.0
+       }
+      ]
+     },
+     "problems": []
+    },
+    {
+     "who": "product",
+     "said": {
+      "stance": "for",
+      "confidence": 0.8,
+      "summary": "Yes, roll back once a quick check confirms that reverting is safe, for example that no database changes would break. Shoppers are completing fewer purchases, with checkout at 3.6 % of visits against 3.9 % before, and although one hour could be noise, it fits with an error rate up from 0.41 % to 2.31 % of requests and p95 latency up from 310 ms to 842 ms, both of which tend to drive buyers away. The sheet doesn't prove release 42 is the cause and gives no traffic, revenue or earlier ticket figures, but \"shoppers are still buying\" is weak comfort when fewer visits end in a sale, and a 12-minute rollback is a better bet than leaving them on a failing shop while the cause is diagnosed.",
+      "claims": [
+       {
+        "key": "checkout_rate_before",
+        "value": 3.9
+       },
+       {
+        "key": "checkout_rate_now",
+        "value": 3.6
+       },
+       {
+        "key": "error_rate_before",
+        "value": 0.41
+       },
+       {
+        "key": "error_rate_now",
+        "value": 2.31
+       },
+       {
+        "key": "p95_latency_before",
+        "value": 310.0
+       },
+       {
+        "key": "p95_latency_now",
+        "value": 842.0
+       },
+       {
+        "key": "rollback_time",
+        "value": 12.0
+       }
+      ]
+     },
+     "problems": []
+    },
+    {
+     "who": "operations",
+     "said": {
+      "stance": "for",
+      "confidence": 0.8,
+      "summary": "As the one carrying it out, I would roll back once I had confirmed that release 42 made no database or other changes that reverting would break; the sheet doesn't say, and that is the one check that should block us. Acting costs a 12-minute rollback and a delay to whatever the release added, while waiting for a diagnosis leaves shoppers with an error rate of 2.31 % of requests, up from 0.41 %, and p95 latency of 842 ms, up from 310 ms, for an unknown time. The cause is not proven and the checkout slip from 3.9 % to 3.6 % of visits may be noise, so I would save logs first and keep investigating during the rollback, but if reverting turns out to be unsafe, I would switch to a forward fix.",
+      "claims": [
+       {
+        "key": "rollback_time",
+        "value": 12.0
+       },
+       {
+        "key": "error_rate_now",
+        "value": 2.31
+       },
+       {
+        "key": "error_rate_before",
+        "value": 0.41
+       },
+       {
+        "key": "p95_latency_now",
+        "value": 842.0
+       },
+       {
+        "key": "p95_latency_before",
+        "value": 310.0
+       },
+       {
+        "key": "checkout_rate_before",
+        "value": 3.9
+       },
+       {
+        "key": "checkout_rate_now",
+        "value": 3.6
+       }
+      ]
+     },
+     "problems": []
+    }
+   ]
+  },
+  {
+   "example": "rollback",
+   "stance": "for",
+   "for": 2.44,
+   "against": 0.0,
+   "first vote": [
+    {
+     "who": "reliability",
+     "said": {
+      "stance": "for",
+      "confidence": 0.9,
+      "summary": "Roll back: since release 42 the error rate has risen from 0.41 % to 2.31 % of requests, and p95 latency has gone from 310 ms to 842 ms. Both server health signals worsened together within an hour of the release, which makes it the prime suspect. The sheet doesn't show the cause, traffic levels, or whether a rollback is safe (for example, database changes), so check that last point before acting.",
+      "claims": [
+       {
+        "key": "error_rate_before",
+        "value": 0.41
+       },
+       {
+        "key": "error_rate_now",
+        "value": 2.31
+       },
+       {
+        "key": "p95_latency_before",
+        "value": 310.0
+       },
+       {
+        "key": "p95_latency_now",
+        "value": 842.0
+       }
+      ]
+     },
+     "problems": []
+    },
+    {
+     "who": "product",
+     "said": {
+      "stance": "for",
+      "confidence": 0.6,
+      "summary": "Fewer shoppers are checking out since release 42: the checkout rate was 3.9 % of visits before and is 3.6 % now, so I lean towards rolling back to protect sales. My confidence is moderate because this is only one hour of data, and the sheet gives no visit counts, normal hourly variation, error rates or rollback cost, so the drop could be noise or have another cause.",
+      "claims": [
+       {
+        "key": "checkout_rate_before",
+        "value": 3.9
+       },
+       {
+        "key": "checkout_rate_now",
+        "value": 3.6
+       }
+      ]
+     },
+     "problems": []
+    },
+    {
+     "who": "operations",
+     "said": {
+      "stance": "for",
+      "confidence": 0.66,
+      "summary": "Acting is cheap: the rollback takes 12 minutes, while waiting leaves shoppers exposed to an error rate of 2.31 % of requests, with 57 support tickets in the last hour. The sheet gives no error rate or ticket level from before the release, so I can't confirm that release 42 is the cause. It also doesn't say whether the rollback is safe, for example with data migrations, so I would check both quickly before starting.",
+      "claims": [
+       {
+        "key": "rollback_time",
+        "value": 12.0
+       },
+       {
+        "key": "error_rate_now",
+        "value": 2.31
+       },
+       {
+        "key": "support_tickets",
+        "value": 57.0
+       }
+      ]
+     },
+     "problems": []
+    }
+   ],
+   "debate": [
+    {
+     "who": "for",
+     "said": {
+      "argument": "Yes, roll back: within an hour of release 42 the error rate went from 0.41 % to 2.31 % of requests and p95 latency from 310 ms to 842 ms, while the checkout rate slipped from 3.9 % to 3.6 % of visits, so the release is the prime suspect even though the sheet doesn't prove the cause. The rollback takes only 12 minutes, whereas waiting for certainty keeps shoppers on a slower, more error-prone site, and the team can still investigate afterwards. The checkout drop alone could be noise, and the sheet doesn't say whether a rollback is safe, so quickly confirm there are no blocking database changes and then start.",
+      "claims": [
+       {
+        "key": "error_rate_before",
+        "value": 0.41
+       },
+       {
+        "key": "error_rate_now",
+        "value": 2.31
+       },
+       {
+        "key": "p95_latency_before",
+        "value": 310.0
+       },
+       {
+        "key": "p95_latency_now",
+        "value": 842.0
+       },
+       {
+        "key": "checkout_rate_before",
+        "value": 3.9
+       },
+       {
+        "key": "checkout_rate_now",
+        "value": 3.6
+       },
+       {
+        "key": "rollback_time",
+        "value": 12.0
+       }
+      ]
+     },
+     "problems": []
+    },
+    {
+     "who": "against",
+     "said": {
+      "argument": "Don't roll back yet: the error rate of 2.31 % of requests and p95 latency of 842 ms are serious, but the sheet doesn't show that release 42 caused them, and a traffic surge or a failing dependency could look the same and would survive a rollback. The other side calls the rollback cheap because it takes 12 minutes, yet admits nobody knows whether it is safe; if the release changed the database, reverting could turn a degraded shop, where checkout is still 3.6 % of visits against 3.9 % before, into a broken one. First find which requests are failing and whether the release can be reverted safely, then switch off or fix the faulty part if possible, and keep the full rollback for when the evidence points to the release and the safety check passes.",
+      "claims": [
+       {
+        "key": "error_rate_now",
+        "value": 2.31
+       },
+       {
+        "key": "p95_latency_now",
+        "value": 842.0
+       },
+       {
+        "key": "rollback_time",
+        "value": 12.0
+       },
+       {
+        "key": "checkout_rate_now",
+        "value": 3.6
+       },
+       {
+        "key": "checkout_rate_before",
+        "value": 3.9
+       }
+      ]
+     },
+     "problems": []
+    },
+    {
+     "who": "for",
+     "said": {
+      "argument": "Roll back as soon as a quick check finds no blocking database changes: the error rate has gone from 0.41 % to 2.31 % of requests and p95 latency from 310 ms to 842 ms within an hour of release 42, and that timing makes the release the leading suspect, though not a proven cause. The other side is right that safety must be checked first, but its plan to find the failing requests and then switch off or fix the faulty part has no known duration and assumes the fault can be isolated, while the rollback takes 12 minutes and shoppers stay exposed in the meantime. If a traffic surge or a failing dependency is really to blame, a safe rollback that doesn't help would still point the team away from the release, so waiting for proof is the weaker choice.",
+      "claims": [
+       {
+        "key": "error_rate_before",
+        "value": 0.41
+       },
+       {
+        "key": "error_rate_now",
+        "value": 2.31
+       },
+       {
+        "key": "p95_latency_before",
+        "value": 310.0
+       },
+       {
+        "key": "p95_latency_now",
+        "value": 842.0
+       },
+       {
+        "key": "rollback_time",
+        "value": 12.0
+       }
+      ]
+     },
+     "problems": []
+    },
+    {
+     "who": "against",
+     "said": {
+      "argument": "Hold the full rollback for now: the jump to an error rate of 2.31 % of requests and p95 latency of 842 ms is serious and its timing does point at release 42, but timing is all the sheet offers, with no traffic levels, failing endpoints or dependency status. The other side says a rollback that doesn't help would still be informative, but that is a costly test on a live shop: the 12 minutes covers only the rollback itself, and the sheet doesn't say what it would disrupt, whether it can be undone, or whether a \"quick check\" can really rule out database problems. Checkout is still at 3.6 % of visits against 3.9 % before, so most of the buying seems to continue, which leaves room for a short, time-limited look at which requests are failing and whether reverting is safe, with rollback as the next step if the evidence points to the release and the safety check passes.",
+      "claims": [
+       {
+        "key": "error_rate_now",
+        "value": 2.31
+       },
+       {
+        "key": "p95_latency_now",
+        "value": 842.0
+       },
+       {
+        "key": "rollback_time",
+        "value": 12.0
+       },
+       {
+        "key": "checkout_rate_now",
+        "value": 3.6
+       },
+       {
+        "key": "checkout_rate_before",
+        "value": 3.9
+       }
+      ]
+     },
+     "problems": []
+    }
+   ],
+   "second vote": [
+    {
+     "who": "reliability",
+     "said": {
+      "stance": "for",
+      "confidence": 0.85,
+      "summary": "Roll back, after a quick check that no database change blocks it: errors went from 0.41 % to 2.31 % of requests and p95 latency from 310 ms to 842 ms within an hour of release 42, so both server health signals worsened together and the release is the leading suspect, though not a proven cause. The rollback takes 12 minutes, while finding and fixing the faulty part has no known duration and leaves shoppers on a degraded site. The sheet doesn't give traffic levels, dependency status or whether reverting is safe, so if the check finds a blocking database change, switch off or fix the faulty part instead.",
+      "claims": [
+       {
+        "key": "error_rate_before",
+        "value": 0.41
+       },
+       {
+        "key": "error_rate_now",
+        "value": 2.31
+       },
+       {
+        "key": "p95_latency_before",
+        "value": 310.0
+       },
+       {
+        "key": "p95_latency_now",
+        "value": 842.0
+       },
+       {
+        "key": "rollback_time",
+        "value": 12.0
+       }
+      ]
+     },
+     "problems": []
+    },
+    {
+     "who": "product",
+     "said": {
+      "stance": "for",
+      "confidence": 0.77,
+      "summary": "Roll back once a quick check finds no blocking database changes: shoppers are completing checkout on 3.6 % of visits against 3.9 % before, while errors rose from 0.41 % to 2.31 % of requests and p95 latency from 310 ms to 842 ms, and slow or failing pages are what make buyers give up. The checkout dip alone could be noise, and the sheet gives no visit counts, order values or normal ticket level to judge the 57 support tickets against, but waiting risks more lost sales while the rollback takes 12 minutes. The other side is right that the cause isn't proven and the rollback's safety isn't on the sheet, so if that check fails, switch off or fix the faulty part instead.",
+      "claims": [
+       {
+        "key": "checkout_rate_now",
+        "value": 3.6
+       },
+       {
+        "key": "checkout_rate_before",
+        "value": 3.9
+       },
+       {
+        "key": "error_rate_before",
+        "value": 0.41
+       },
+       {
+        "key": "error_rate_now",
+        "value": 2.31
+       },
+       {
+        "key": "p95_latency_before",
+        "value": 310.0
+       },
+       {
+        "key": "p95_latency_now",
+        "value": 842.0
+       },
+       {
+        "key": "support_tickets",
+        "value": 57.0
+       },
+       {
+        "key": "rollback_time",
+        "value": 12.0
+       }
+      ]
+     },
+     "problems": []
+    },
+    {
+     "who": "operations",
+     "said": {
+      "stance": "for",
+      "confidence": 0.82,
+      "summary": "Roll back, provided a brief check first finds no irreversible database or configuration changes: acting costs a 12-minute rollback plus some disruption the sheet doesn't describe, while waiting leaves shoppers on a site where errors have gone from 0.41 % to 2.31 % of requests and p95 latency from 310 ms to 842 ms. The other side is right that timing isn't proof and that the sheet says nothing about rollback safety, but its investigation has no stated end, and the failing requests can be examined from logs during and after the rollback. If the check finds a blocking change, I would stop and switch off or fix the faulty part instead; the checkout dip from 3.9 % to 3.6 % of visits may be noise, so I don't rest the case on it.",
+      "claims": [
+       {
+        "key": "rollback_time",
+        "value": 12.0
+       },
+       {
+        "key": "error_rate_before",
+        "value": 0.41
+       },
+       {
+        "key": "error_rate_now",
+        "value": 2.31
+       },
+       {
+        "key": "p95_latency_before",
+        "value": 310.0
+       },
+       {
+        "key": "p95_latency_now",
+        "value": 842.0
+       },
+       {
+        "key": "checkout_rate_before",
+        "value": 3.9
+       },
+       {
+        "key": "checkout_rate_now",
+        "value": 3.6
+       }
+      ]
+     },
+     "problems": []
+    }
+   ]
+  },
+  {
+   "example": "rollback",
+   "stance": "for",
+   "for": 2.53,
+   "against": 0.0,
+   "first vote": [
+    {
+     "who": "reliability",
+     "said": {
+      "stance": "for",
+      "confidence": 0.9,
+      "summary": "Roll back: since release 42, errors have risen from 0.41 % to 2.31 % of requests, and p95 latency has gone from 310 ms to 842 ms. Both health signals worsened together within an hour of the release, which makes it the prime suspect, though the sheet doesn't prove the cause. It also doesn't cover traffic levels, other changes in that hour, or whether a rollback is safe (for example, database migrations), so check those quickly first.",
+      "claims": [
+       {
+        "key": "error_rate_before",
+        "value": 0.41
+       },
+       {
+        "key": "error_rate_now",
+        "value": 2.31
+       },
+       {
+        "key": "p95_latency_before",
+        "value": 310.0
+       },
+       {
+        "key": "p95_latency_now",
+        "value": 842.0
+       }
+      ]
+     },
+     "problems": []
+    },
+    {
+     "who": "product",
+     "said": {
+      "stance": "for",
+      "confidence": 0.6,
+      "summary": "Shoppers are completing checkout less often since release 42: the rate was 3.9 % of visits before and is 3.6 % now, so I lean towards rolling back to protect sales. My confidence is moderate because this is only one hour of data, and the sheet gives no visit counts, normal hourly variation, error data or rollback cost, so the drop could be noise or have another cause.",
+      "claims": [
+       {
+        "key": "checkout_rate_before",
+        "value": 3.9
+       },
+       {
+        "key": "checkout_rate_now",
+        "value": 3.6
+       }
+      ]
+     },
+     "problems": []
+    },
+    {
+     "who": "operations",
+     "said": {
+      "stance": "for",
+      "confidence": 0.66,
+      "summary": "Acting is cheap: the sheet puts the rollback at 12 minutes, while waiting leaves shoppers exposed to an error rate of 2.31 % of requests, with 57 support tickets in the last hour. The sheet gives no pre-release baseline for errors or tickets, so I can't show that release 42 caused this, and it doesn't say whether the release included data changes that would make a rollback risky. I would roll back once a quick check confirms it is safe to reverse.",
+      "claims": [
+       {
+        "key": "rollback_time",
+        "value": 12.0
+       },
+       {
+        "key": "error_rate_now",
+        "value": 2.31
+       },
+       {
+        "key": "support_tickets",
+        "value": 57.0
+       }
+      ]
+     },
+     "problems": []
+    }
+   ],
+   "debate": [
+    {
+     "who": "for",
+     "said": {
+      "argument": "Roll back release 42: within an hour of it going out, errors rose from 0.41 % to 2.31 % of requests, p95 latency went from 310 ms to 842 ms, and checkout slipped from 3.9 % to 3.6 % of visits, so the release is the prime suspect even though the sheet doesn't prove the cause. The sheet puts a rollback at just 12 minutes, while waiting for certainty leaves shoppers on a slower, more error-prone site. The sheet doesn't say whether the release included data changes that make reversal risky, so confirm that quickly, then roll back and diagnose afterwards.",
+      "claims": [
+       {
+        "key": "error_rate_before",
+        "value": 0.41
+       },
+       {
+        "key": "error_rate_now",
+        "value": 2.31
+       },
+       {
+        "key": "p95_latency_before",
+        "value": 310.0
+       },
+       {
+        "key": "p95_latency_now",
+        "value": 842.0
+       },
+       {
+        "key": "checkout_rate_before",
+        "value": 3.9
+       },
+       {
+        "key": "checkout_rate_now",
+        "value": 3.6
+       },
+       {
+        "key": "rollback_time",
+        "value": 12.0
+       }
+      ]
+     },
+     "problems": []
+    },
+    {
+     "who": "against",
+     "said": {
+      "argument": "Don't roll back yet: errors at 2.31 % of requests and p95 latency at 842 ms are real harm and justify urgent diagnosis, but the other side concedes the sheet doesn't prove release 42 is the cause, and if a traffic surge or another change is to blame, a rollback fixes nothing and muddies the evidence. The 12 minutes covers only the time to reverse, not the risk: the sheet is silent on data changes, and a bad reversal could damage a shop that is still completing checkouts at 3.6 % of visits, against 3.9 % before, a dip that one hour of data can't separate from normal variation. Use the safety check the other side already wants to also trace the errors to their source, then disable or patch the faulty part if possible, and keep a full rollback for when the release is confirmed as the cause and reversal is known to be safe.",
+      "claims": [
+       {
+        "key": "error_rate_now",
+        "value": 2.31
+       },
+       {
+        "key": "p95_latency_now",
+        "value": 842.0
+       },
+       {
+        "key": "rollback_time",
+        "value": 12.0
+       },
+       {
+        "key": "checkout_rate_now",
+        "value": 3.6
+       },
+       {
+        "key": "checkout_rate_before",
+        "value": 3.9
+       }
+      ]
+     },
+     "problems": []
+    },
+    {
+     "who": "for",
+     "said": {
+      "argument": "The other side is right that the cause is unproven and that data changes need a quick check, but tracing the fault first has no time limit on the sheet, while errors at 2.31 % of requests (up from 0.41 %) and p95 latency at 842 ms (up from 310 ms) keep hurting shoppers. Once reversal is confirmed safe, a rollback listed at 12 minutes is also the quickest clear test of the prime suspect: if the signals recover, release 42 is strongly implicated, and if they don't, we have largely ruled it out, with logs saved beforehand to preserve the evidence. Patching a live shop under pressure carries its own untested risk, and nothing on the sheet says a faulty part has been found or can be switched off, so check safety, roll back, then diagnose.",
+      "claims": [
+       {
+        "key": "error_rate_now",
+        "value": 2.31
+       },
+       {
+        "key": "error_rate_before",
+        "value": 0.41
+       },
+       {
+        "key": "p95_latency_now",
+        "value": 842.0
+       },
+       {
+        "key": "p95_latency_before",
+        "value": 310.0
+       },
+       {
+        "key": "rollback_time",
+        "value": 12.0
+       }
+      ]
+     },
+     "problems": []
+    },
+    {
+     "who": "against",
+     "said": {
+      "argument": "A rollback is a poor test of the cause: if a passing traffic surge or an outside fault clears during those 12 minutes, the signals recover anyway and release 42 is wrongly blamed, and if the release left bad data behind, they may stay poor even though it was at fault. The other side is right that open-ended tracing is unacceptable with errors at 2.31 % of requests and p95 latency at 842 ms, so put a short, fixed limit on it and run it alongside the safety check both sides want, looking at whether the errors come from code the release changed and whether they began when it went out. Checkout at 3.6 % of visits, against 3.9 % before, suggests the shop is still largely working, so there is room for that one check before a reversal whose data risk the sheet doesn't cover; roll back only if the evidence points to the release and reversal is confirmed safe.",
+      "claims": [
+       {
+        "key": "rollback_time",
+        "value": 12.0
+       },
+       {
+        "key": "error_rate_now",
+        "value": 2.31
+       },
+       {
+        "key": "p95_latency_now",
+        "value": 842.0
+       },
+       {
+        "key": "checkout_rate_now",
+        "value": 3.6
+       },
+       {
+        "key": "checkout_rate_before",
+        "value": 3.9
+       }
+      ]
+     },
+     "problems": []
+    }
+   ],
+   "second vote": [
+    {
+     "who": "reliability",
+     "said": {
+      "stance": "for",
+      "confidence": 0.88,
+      "summary": "Roll back: errors rose from 0.41 % to 2.31 % of requests and p95 latency from 310 ms to 842 ms within an hour of release 42, and both getting worse together is a clear service regression with the release as prime suspect, though the sheet doesn't prove the cause. With reversal listed at 12 minutes, restoring service comes before finding the root cause, so save the logs and diagnose afterwards. The sheet doesn't mention data changes or traffic levels, so quickly confirm the release can be safely reversed first; if it can't, disable or patch the faulty part instead.",
+      "claims": [
+       {
+        "key": "error_rate_before",
+        "value": 0.41
+       },
+       {
+        "key": "error_rate_now",
+        "value": 2.31
+       },
+       {
+        "key": "p95_latency_before",
+        "value": 310.0
+       },
+       {
+        "key": "p95_latency_now",
+        "value": 842.0
+       },
+       {
+        "key": "rollback_time",
+        "value": 12.0
+       }
+      ]
+     },
+     "problems": []
+    },
+    {
+     "who": "product",
+     "said": {
+      "stance": "for",
+      "confidence": 0.8,
+      "summary": "Shoppers are completing fewer checkouts, 3.6 % of visits against 3.9 % before, and although one hour can't rule out normal variation, the dip fits a site where errors rose from 0.41 % to 2.31 % of requests and p95 latency went from 310 ms to 842 ms. The 57 support tickets in the last hour show people are contacting us, though the sheet gives no earlier ticket count to compare. Confirm quickly that reversal is safe for data, which the sheet doesn't cover, then take the 12-minute rollback rather than make shoppers wait for proof of the cause.",
+      "claims": [
+       {
+        "key": "checkout_rate_now",
+        "value": 3.6
+       },
+       {
+        "key": "checkout_rate_before",
+        "value": 3.9
+       },
+       {
+        "key": "error_rate_before",
+        "value": 0.41
+       },
+       {
+        "key": "error_rate_now",
+        "value": 2.31
+       },
+       {
+        "key": "p95_latency_before",
+        "value": 310.0
+       },
+       {
+        "key": "p95_latency_now",
+        "value": 842.0
+       },
+       {
+        "key": "support_tickets",
+        "value": 57.0
+       },
+       {
+        "key": "rollback_time",
+        "value": 12.0
+       }
+      ]
+     },
+     "problems": []
+    },
+    {
+     "who": "operations",
+     "said": {
+      "stance": "for",
+      "confidence": 0.85,
+      "summary": "As the one carrying it out, I would roll back: acting costs a listed 12 minutes, while waiting leaves shoppers with errors at 2.31 % of requests (0.41 % before) and p95 latency at 842 ms (310 ms before), with no known end. The cause is unproven and the sheet doesn't say whether the release changed data, so I would save the logs and check for irreversible data changes first, and stop only if that check finds one. If the release turns out not to be at fault, we have lost little and can redeploy it, which is a cheaper mistake than leaving a faulty release live while we trace the cause.",
+      "claims": [
+       {
+        "key": "rollback_time",
+        "value": 12.0
+       },
+       {
+        "key": "error_rate_now",
+        "value": 2.31
+       },
+       {
+        "key": "error_rate_before",
+        "value": 0.41
+       },
+       {
+        "key": "p95_latency_now",
+        "value": 842.0
+       },
+       {
+        "key": "p95_latency_before",
+        "value": 310.0
+       }
+      ]
+     },
+     "problems": []
+    }
+   ]
+  },
+  {
+   "example": "library",
+   "stance": "against",
+   "for": 0.62,
+   "against": 1.4,
+   "first vote": [
+    {
+     "who": "visitors",
+     "said": {
+      "stance": "for",
+      "confidence": 0.7,
+      "summary": "Library users want this: 61 % of members in the survey are in favor, based on 312 answers, and 184 people are still visiting in the last hour before the 7 pm close. Later hours would help people who work or study during the day. The sheet doesn't say how many would come after 7 pm, what it would cost, or how representative the survey is, so a trial period would be a sensible way to start.",
+      "claims": [
+       {
+        "key": "survey_in_favor",
+        "value": 61.0
+       },
+       {
+        "key": "survey_answers",
+        "value": 312.0
+       },
+       {
+        "key": "visits_last_hour",
+        "value": 184.0
+       }
+      ]
+     },
+     "problems": []
+    },
+    {
+     "who": "finance",
+     "said": {
+      "stance": "against",
+      "confidence": 0.8,
+      "summary": "Staying open until 10 pm would add 6400 dollars in staff costs every month, while only 21500 dollars is left in the budget this year, so the money would run out well before a full year of late opening. The sheet doesn't say how many people would use the later hours or whether any new funding is coming, and either could change my view.",
+      "claims": [
+       {
+        "key": "extra_staff_cost",
+        "value": 6400.0
+       },
+       {
+        "key": "budget_left",
+        "value": 21500.0
+       }
+      ]
+     },
+     "problems": []
+    },
+    {
+     "who": "staff",
+     "said": {
+      "stance": "against",
+      "confidence": 0.6,
+      "summary": "Speaking for the staff who would work the late shift, I am against committing to 10 pm for now: the 6400 dollars a month for extra staff says nothing about how many people would be on shift, what they would be paid, whether late work is voluntary, or how they would get home safely. The 184 visits in the last hour show real demand around closing time, but the sheet does not say how many people would stay or come later in the evening. Clear answers on staffing levels, late pay, security and consent could change my position.",
+      "claims": [
+       {
+        "key": "visits_last_hour",
+        "value": 184.0
+       },
+       {
+        "key": "extra_staff_cost",
+        "value": 6400.0
+       }
+      ]
+     },
+     "problems": []
+    }
+   ],
+   "debate": [
+    {
+     "who": "for",
+     "said": {
+      "argument": "The library should stay open until 10 pm, starting as a trial: 61 % of members surveyed are in favor, based on 312 answers, and 184 people still visit in the last hour before the 7 pm close, so there is real demand right up to closing time. Finance is right that 6400 dollars a month cannot be sustained indefinitely from the 21500 dollars left this year, but that budget can cover a short trial, which would show how many people come after 7 pm, something the sheet does not tell us. The staff concerns about late pay, consent and safe travel home are fair, and should be settled as conditions before the trial starts rather than treated as reasons to refuse it.",
+      "claims": [
+       {
+        "key": "survey_in_favor",
+        "value": 61.0
+       },
+       {
+        "key": "survey_answers",
+        "value": 312.0
+       },
+       {
+        "key": "visits_last_hour",
+        "value": 184.0
+       },
+       {
+        "key": "extra_staff_cost",
+        "value": 6400.0
+       },
+       {
+        "key": "budget_left",
+        "value": 21500.0
+       }
+      ]
+     },
+     "problems": []
+    },
+    {
+     "who": "against",
+     "said": {
+      "argument": "The library should not stay open until 10 pm: extra staff would cost 6400 dollars every month against only 21500 dollars left this year, and even a short trial would spend scarce money on a service the sheet shows no way to keep funding. The 184 people in the last hour show that the library is used before 7 pm, not that anyone would stay or come back later, and the 61 % in favor comes from 312 answers, with nothing on the sheet to say whether those members are representative or would use the late hours themselves. The other side concedes that late pay, consent and safe travel must be settled first, so the sensible step is to answer those questions and ask users about evening demand before spending anything, not to approve 10 pm now.",
+      "claims": [
+       {
+        "key": "extra_staff_cost",
+        "value": 6400.0
+       },
+       {
+        "key": "budget_left",
+        "value": 21500.0
+       },
+       {
+        "key": "visits_last_hour",
+        "value": 184.0
+       },
+       {
+        "key": "survey_in_favor",
+        "value": 61.0
+       },
+       {
+        "key": "survey_answers",
+        "value": 312.0
+       }
+      ]
+     },
+     "problems": []
+    },
+    {
+     "who": "for",
+     "said": {
+      "argument": "The library should open until 10 pm as a limited trial, because asking users about evening demand, as the other side proposes, would only give us another survey, and we already have one with 61 % in favor from 312 answers; only opening the doors shows who actually comes. It is true that the 184 visits in the last hour do not prove people would stay later, and that the sheet shows no funding beyond this year, but that is the reason for a trial with a fixed end date: 6400 dollars a month for a short period fits within the 21500 dollars left, though it would use a real share of it, and commits the town to nothing afterwards. Late pay, consent and safe travel home should be agreed before the first late shift, and the council can then decide on lasting funding using real attendance figures.",
+      "claims": [
+       {
+        "key": "survey_in_favor",
+        "value": 61.0
+       },
+       {
+        "key": "survey_answers",
+        "value": 312.0
+       },
+       {
+        "key": "visits_last_hour",
+        "value": 184.0
+       },
+       {
+        "key": "extra_staff_cost",
+        "value": 6400.0
+       },
+       {
+        "key": "budget_left",
+        "value": 21500.0
+       }
+      ]
+     },
+     "problems": []
+    },
+    {
+     "who": "against",
+     "said": {
+      "argument": "The library should not stay open until 10 pm, even as a trial: the other side now accepts that the sheet shows no funding beyond this year and that 184 visits in the last hour do not prove anyone would stay later, yet it would still spend 6400 dollars a month from the 21500 dollars left. It is right that real attendance is better evidence than another survey, but its trial has no stated length, no attendance target that would count as success, and no identified money to continue if it succeeds, so the town could pay to confirm a demand it cannot afford to serve. The 61 % in favor, from 312 answers, shows support for the idea but not a willingness to come after 7 pm, so the council should keep the current hours until lasting funding, staff terms and a clear test of success are in place.",
+      "claims": [
+       {
+        "key": "visits_last_hour",
+        "value": 184.0
+       },
+       {
+        "key": "extra_staff_cost",
+        "value": 6400.0
+       },
+       {
+        "key": "budget_left",
+        "value": 21500.0
+       },
+       {
+        "key": "survey_in_favor",
+        "value": 61.0
+       },
+       {
+        "key": "survey_answers",
+        "value": 312.0
+       }
+      ]
+     },
+     "problems": []
+    }
+   ],
+   "second vote": [
+    {
+     "who": "visitors",
+     "said": {
+      "stance": "for",
+      "confidence": 0.62,
+      "summary": "Speaking for library users, I support opening until 10 pm as a short trial with a fixed end date: 61 % of members surveyed are in favor, from 312 answers, and 184 people still visit in the last hour before the 7 pm close. The other side is right that neither figure proves people would come later, and that 6400 dollars a month cannot continue for long on the 21500 dollars left this year, so the trial needs an attendance target agreed in advance, and users should be told plainly that the late hours may end. The sheet does not say who would use the evenings or whether the survey represents all users, and that missing evidence is why I favor a trial over a permanent change.",
+      "claims": [
+       {
+        "key": "survey_in_favor",
+        "value": 61.0
+       },
+       {
+        "key": "survey_answers",
+        "value": 312.0
+       },
+       {
+        "key": "visits_last_hour",
+        "value": 184.0
+       },
+       {
+        "key": "extra_staff_cost",
+        "value": 6400.0
+       },
+       {
+        "key": "budget_left",
+        "value": 21500.0
+       }
+      ]
+     },
+     "problems": []
+    },
+    {
+     "who": "finance",
+     "said": {
+      "stance": "against",
+      "confidence": 0.74,
+      "summary": "As the one responsible for the library's money, I am against staying open until 10 pm now: extra staff would cost 6400 dollars a month against only 21500 dollars left this year, and the sheet shows neither a source of lasting funding nor what else that money must cover. The supporters are right that a short trial would fit within the budget and would give better evidence than the 61 % in favor or the 184 visits in the last hour, neither of which shows that people would come after 7 pm. I would support a trial only if it had a fixed end date, a spending cap, an attendance target and a named source of money to continue if it succeeds.",
+      "claims": [
+       {
+        "key": "extra_staff_cost",
+        "value": 6400.0
+       },
+       {
+        "key": "budget_left",
+        "value": 21500.0
+       },
+       {
+        "key": "survey_in_favor",
+        "value": 61.0
+       },
+       {
+        "key": "visits_last_hour",
+        "value": 184.0
+       }
+      ]
+     },
+     "problems": []
+    },
+    {
+     "who": "staff",
+     "said": {
+      "stance": "against",
+      "confidence": 0.66,
+      "summary": "Speaking for the people who would work the late shift, I am against opening until 10 pm for now: the sheet gives 6400 dollars a month for extra staff, but does not say how many people that covers, whether it includes late pay, or whether anyone has agreed to work those hours. With only 21500 dollars left this year and no later funding shown, staff could rearrange their evenings and family care for shifts that soon disappear, and the 61 % in favor are library members, not the workers. A short trial could win our support if shifts are voluntary, late pay, safe staffing and travel home are agreed in writing first, and the end date is fixed, because only opening late would show who actually comes.",
+      "claims": [
+       {
+        "key": "extra_staff_cost",
+        "value": 6400.0
+       },
+       {
+        "key": "budget_left",
+        "value": 21500.0
+       },
+       {
+        "key": "survey_in_favor",
+        "value": 61.0
+       }
+      ]
+     },
+     "problems": []
+    }
+   ]
+  },
+  {
+   "example": "library",
+   "stance": "against",
+   "for": 0.62,
+   "against": 0.72,
+   "first vote": [
+    {
+     "who": "visitors",
+     "said": {
+      "stance": "for",
+      "confidence": 0.7,
+      "summary": "Library users want this: 61 % of members in the survey favor it, based on 312 answers, and 184 people already visit in the last hour before the 7 pm close. Later hours would help people who work or study during the day. The sheet does not say how many would actually come after 7 pm, what it would cost, or how the survey was run, so my confidence is moderate.",
+      "claims": [
+       {
+        "key": "survey_in_favor",
+        "value": 61.0
+       },
+       {
+        "key": "survey_answers",
+        "value": 312.0
+       },
+       {
+        "key": "visits_last_hour",
+        "value": 184.0
+       }
+      ]
+     },
+     "problems": []
+    },
+    {
+     "who": "finance",
+     "said": {
+      "stance": "against",
+      "confidence": 0.8,
+      "summary": "Staying open until 10 pm would add 6400 dollars a month in staff costs, while only 21500 dollars is left in the budget this year, so the library could not keep the later hours going for a full year without new funding. The sheet says nothing about how many people would use the later hours, other running costs such as heating and security, or any extra income, so I can't see a benefit that would justify the commitment.",
+      "claims": [
+       {
+        "key": "extra_staff_cost",
+        "value": 6400.0
+       },
+       {
+        "key": "budget_left",
+        "value": 21500.0
+       }
+      ]
+     },
+     "problems": []
+    },
+    {
+     "who": "staff",
+     "said": {
+      "stance": "against",
+      "confidence": 0.6,
+      "summary": "Speaking for the people who would work the late shift, I am against the change as it stands: a 10 pm close takes our evenings, and the sheet says nothing about how many staff would be on, whether shifts are voluntary, how we would get home, or whether the 6400 dollars a month covers fair late pay. The 184 visits in the last hour show real demand around the current closing time, but not how many people would stay until 10 pm. We could support a trial if those staffing terms were settled first.",
+      "claims": [
+       {
+        "key": "visits_last_hour",
+        "value": 184.0
+       },
+       {
+        "key": "extra_staff_cost",
+        "value": 6400.0
+       }
+      ]
+     },
+     "problems": []
+    }
+   ],
+   "debate": [
+    {
+     "who": "for",
+     "said": {
+      "argument": "Members want this: 61 % of those surveyed favor it, based on 312 answers, and 184 people are already in the library in the last hour before the 7 pm close, so staying open until 10 pm would serve people whose work or study fills the day. Finance is right that 6400 dollars a month cannot run for a full year on the 21500 dollars left, but that money can start the later hours as a trial while longer-term funding is sought, and staff say they could support a trial once shift terms are settled. The sheet does not say how many people would come after 7 pm or what heating and security would cost, and a trial is the way to find out.",
+      "claims": [
+       {
+        "key": "survey_in_favor",
+        "value": 61.0
+       },
+       {
+        "key": "survey_answers",
+        "value": 312.0
+       },
+       {
+        "key": "visits_last_hour",
+        "value": 184.0
+       },
+       {
+        "key": "extra_staff_cost",
+        "value": 6400.0
+       },
+       {
+        "key": "budget_left",
+        "value": 21500.0
+       }
+      ]
+     },
+     "problems": []
+    },
+    {
+     "who": "against",
+     "said": {
+      "argument": "Staying open until 10 pm would cost 6400 dollars a month in extra staff alone, and with only 21500 dollars left this year, a trial would spend scarce money on a service the library cannot sustain without funding nobody has identified. The other side concedes that evening turnout and heating and security costs are unknown; the 184 visits in the last hour show use before 7 pm, not demand until 10 pm, and the 61 % support comes from just 312 answers, with nothing on whether those members would actually come late. Staff would back a trial only once shift terms are settled, and they are not, so the library should keep its current hours and ask members about late use before committing any money.",
+      "claims": [
+       {
+        "key": "extra_staff_cost",
+        "value": 6400.0
+       },
+       {
+        "key": "budget_left",
+        "value": 21500.0
+       },
+       {
+        "key": "visits_last_hour",
+        "value": 184.0
+       },
+       {
+        "key": "survey_in_favor",
+        "value": 61.0
+       },
+       {
+        "key": "survey_answers",
+        "value": 312.0
+       }
+      ]
+     },
+     "problems": []
+    },
+    {
+     "who": "for",
+     "said": {
+      "argument": "The other side wants to ask members again before acting, but members have already answered: 61 % of the 312 who replied favor later hours, and another survey would only record intentions, while opening the doors shows who actually comes. The 184 people visiting in the last hour do not prove demand until 10 pm, but they do show the library is still in use as closing time nears, which is good reason to test later hours. At 6400 dollars a month in extra staff cost, the 21500 dollars left this year can fund a short trial, though not a full year, so the library should settle shift terms and check heating and security costs first, then open until 10 pm and let real turnout decide whether to seek lasting funding.",
+      "claims": [
+       {
+        "key": "survey_in_favor",
+        "value": 61.0
+       },
+       {
+        "key": "survey_answers",
+        "value": 312.0
+       },
+       {
+        "key": "visits_last_hour",
+        "value": 184.0
+       },
+       {
+        "key": "extra_staff_cost",
+        "value": 6400.0
+       },
+       {
+        "key": "budget_left",
+        "value": 21500.0
+       }
+      ]
+     },
+     "problems": []
+    },
+    {
+     "who": "against",
+     "said": {
+      "argument": "The other side now agrees that shift terms and heating and security costs must be settled before opening late, which concedes that the case for a 10 pm close is not ready: nobody can say what even a short trial would cost beyond the 6400 dollars a month in extra staff. With only 21500 dollars left this year and no lasting funding identified, a trial risks using up scarce money and then withdrawing a service people have begun to rely on. Real turnout does tell more than a survey, but the 61 % support among 312 answers and the 184 visits in the last hour before 7 pm do not show demand until 10 pm, so the library should keep its current hours until costs, staffing and funding are known.",
+      "claims": [
+       {
+        "key": "extra_staff_cost",
+        "value": 6400.0
+       },
+       {
+        "key": "budget_left",
+        "value": 21500.0
+       },
+       {
+        "key": "survey_in_favor",
+        "value": 61.0
+       },
+       {
+        "key": "survey_answers",
+        "value": 312.0
+       },
+       {
+        "key": "visits_last_hour",
+        "value": 184.0
+       }
+      ]
+     },
+     "problems": []
+    }
+   ],
+   "second vote": [
+    {
+     "who": "visitors",
+     "said": {
+      "stance": "for",
+      "confidence": 0.62,
+      "summary": "Library users have said what they want: 61 % of the 312 members who answered favor later hours, and 184 people still visit in the last hour before the 7 pm close, though neither figure proves demand until 10 pm. The other side is right that 6400 dollars a month in extra staff cost cannot be sustained for long on the 21500 dollars left this year, and that the sheet gives no heating or security costs. So I support a short trial, announced as temporary so nobody comes to rely on it, starting once those costs and shift terms are settled and continuing only if turnout and funding justify it.",
+      "claims": [
+       {
+        "key": "survey_in_favor",
+        "value": 61.0
+       },
+       {
+        "key": "survey_answers",
+        "value": 312.0
+       },
+       {
+        "key": "visits_last_hour",
+        "value": 184.0
+       },
+       {
+        "key": "extra_staff_cost",
+        "value": 6400.0
+       },
+       {
+        "key": "budget_left",
+        "value": 21500.0
+       }
+      ]
+     },
+     "problems": []
+    },
+    {
+     "who": "finance",
+     "said": {
+      "stance": "against",
+      "confidence": 0.72,
+      "summary": "From the money side, I cannot support a 10 pm close now: extra staff alone would cost 6400 dollars a month against 21500 dollars left this year, so the money could cover a short trial but not a lasting service. The sheet does not give heating or security costs, any new funding source, or how many people would come after 7 pm; the 61 % support in the survey and the 184 visits in the last hour show interest, not proven late demand. I would reconsider a short trial with a fixed end date and a spending cap once the full cost is known and shift terms are settled.",
+      "claims": [
+       {
+        "key": "extra_staff_cost",
+        "value": 6400.0
+       },
+       {
+        "key": "budget_left",
+        "value": 21500.0
+       },
+       {
+        "key": "survey_in_favor",
+        "value": 61.0
+       },
+       {
+        "key": "visits_last_hour",
+        "value": 184.0
+       }
+      ]
+     },
+     "problems": []
+    },
+    {
+     "who": "staff",
+     "said": {
+      "stance": "neutral",
+      "confidence": 0.6,
+      "summary": "Those of us who would work the late shift could support a trial until 10 pm, but only once the terms are settled: who works it, whether it is voluntary, how evening hours are paid, and how we get home safely. The 6400 dollars a month for extra staff comes with no detail on how many people would be on shift or whether security is included, and the 21500 dollars left this year cannot sustain late hours for a full year, so we could have our schedules upended for a service that is then withdrawn. The 61 % of surveyed members in favor deserve a serious answer, but the sheet says nothing about staff views or safety, so settle those with us first and then decide on a trial with a fixed end date.",
+      "claims": [
+       {
+        "key": "extra_staff_cost",
+        "value": 6400.0
+       },
+       {
+        "key": "budget_left",
+        "value": 21500.0
+       },
+       {
+        "key": "survey_in_favor",
+        "value": 61.0
+       }
+      ]
+     },
+     "problems": []
+    }
+   ]
+  },
+  {
+   "example": "library",
+   "stance": "against",
+   "for": 0.66,
+   "against": 1.38,
+   "first vote": [
+    {
+     "who": "visitors",
+     "said": {
+      "stance": "for",
+      "confidence": 0.7,
+      "summary": "Library users want this: 61% of members in a survey with 312 answers favor staying open until 10 pm, and 184 people already visit in the last hour before the 7 pm closing. Later hours would help people who work or study during the day. The sheet says nothing about costs, staffing or how many people would actually come after 7 pm, so a trial period would be a sensible way to start.",
+      "claims": [
+       {
+        "key": "survey_in_favor",
+        "value": 61.0
+       },
+       {
+        "key": "survey_answers",
+        "value": 312.0
+       },
+       {
+        "key": "visits_last_hour",
+        "value": 184.0
+       }
+      ]
+     },
+     "problems": []
+    },
+    {
+     "who": "finance",
+     "said": {
+      "stance": "against",
+      "confidence": 0.8,
+      "summary": "Staying open until 10 pm would add 6400 dollars a month in staff costs, while only 21500 dollars is left in the budget this year, so the money could not carry the later hours for long. The sheet says nothing about how many people would use the late hours, any new funding, or how many months the budget must cover, so I can't see a benefit that would justify the recurring cost.",
+      "claims": [
+       {
+        "key": "extra_staff_cost",
+        "value": 6400.0
+       },
+       {
+        "key": "budget_left",
+        "value": 21500.0
+       }
+      ]
+     },
+     "problems": []
+    },
+    {
+     "who": "staff",
+     "said": {
+      "stance": "against",
+      "confidence": 0.6,
+      "summary": "Speaking for the people who would work the late shift, I am against staying open until 10 pm as proposed: it would take our evenings, and the sheet says nothing about how many staff would be on, whether shifts are voluntary, or how we would get home safely. The 184 visits in the last hour show real demand near closing, but not how many people would come later, and the 6400 dollars a month for extra staff does not say whether it covers late-shift pay or security. We could change our view if those terms were settled with staff first.",
+      "claims": [
+       {
+        "key": "visits_last_hour",
+        "value": 184.0
+       },
+       {
+        "key": "extra_staff_cost",
+        "value": 6400.0
+       }
+      ]
+     },
+     "problems": []
+    }
+   ],
+   "debate": [
+    {
+     "who": "for",
+     "said": {
+      "argument": "The library should stay open until 10 pm: 61% of members in a survey with 312 answers favor it, and 184 people already visit in the last hour before the 7 pm closing, so the building is in real use when the doors shut on people who work or study by day. Finance is right that 6400 dollars a month cannot run indefinitely on the 21500 dollars left this year, but that money can pay for a time-limited trial, which would also supply what the sheet lacks: how many people actually come after 7 pm. Staff concerns about voluntary shifts, late pay and safe travel are fair and should be settled before the trial starts, but they are terms for doing this well, not reasons to keep closing at 7 pm.",
+      "claims": [
+       {
+        "key": "survey_in_favor",
+        "value": 61.0
+       },
+       {
+        "key": "survey_answers",
+        "value": 312.0
+       },
+       {
+        "key": "visits_last_hour",
+        "value": 184.0
+       },
+       {
+        "key": "extra_staff_cost",
+        "value": 6400.0
+       },
+       {
+        "key": "budget_left",
+        "value": 21500.0
+       }
+      ]
+     },
+     "problems": []
+    },
+    {
+     "who": "against",
+     "said": {
+      "argument": "The library should not commit to 10 pm closing: it would cost 6400 dollars a month in extra staff against only 21500 dollars left this year, and the sheet shows no new funding and does not say what else that money must cover. The other side's trial would spend scarce money to find out whether demand exists, when the 184 people in the last hour show use before 7 pm, not after it, and the 61% support among 312 survey answers shows approval, not a promise to come. It also concedes that voluntary shifts, late pay and safe travel must be settled first, and since the sheet does not say whether the staff cost covers late pay or security, the library should keep its 7 pm closing until those terms and the funding are in place.",
+      "claims": [
+       {
+        "key": "extra_staff_cost",
+        "value": 6400.0
+       },
+       {
+        "key": "budget_left",
+        "value": 21500.0
+       },
+       {
+        "key": "visits_last_hour",
+        "value": 184.0
+       },
+       {
+        "key": "survey_in_favor",
+        "value": 61.0
+       },
+       {
+        "key": "survey_answers",
+        "value": 312.0
+       }
+      ]
+     },
+     "problems": []
+    },
+    {
+     "who": "for",
+     "said": {
+      "argument": "The other side faults us for not knowing how many people would come after 7 pm, but keeping the 7 pm closing guarantees that nobody ever finds out; the best evidence on the sheet points toward demand, with 184 people visiting in the last hour and 61% of the 312 members who answered the survey in favor. Those answers are not a promise to come, which is exactly why the right step is a time-limited trial with an end date, paid at 6400 dollars a month from the 21500 dollars left this year, once the library confirms what else that money must cover. Voluntary shifts, late pay and safe travel should be agreed with staff before the first late evening, and since the other side itself asks for terms and funding to be in place rather than rejecting later hours outright, the library should settle them and open until 10 pm.",
+      "claims": [
+       {
+        "key": "visits_last_hour",
+        "value": 184.0
+       },
+       {
+        "key": "survey_in_favor",
+        "value": 61.0
+       },
+       {
+        "key": "survey_answers",
+        "value": 312.0
+       },
+       {
+        "key": "extra_staff_cost",
+        "value": 6400.0
+       },
+       {
+        "key": "budget_left",
+        "value": 21500.0
+       }
+      ]
+     },
+     "problems": []
+    },
+    {
+     "who": "against",
+     "said": {
+      "argument": "The other side now says the library should open late only once it confirms what else the 21500 dollars must cover and agrees shifts, pay and safe travel with staff; until both are done, that is a case for keeping the 7 pm closing, not for opening until 10 pm. A trial is not the only way to learn about demand: the library could first ask members whether and how often they would come after 7 pm, without taking on 6400 dollars a month, whereas the 184 people in the last hour and the 61% support among 312 survey answers do not tell us that. Even a successful trial would leave the library with a recurring cost and no funding source on the sheet, so it should not start a service it has not shown it can staff or sustain.",
+      "claims": [
+       {
+        "key": "budget_left",
+        "value": 21500.0
+       },
+       {
+        "key": "extra_staff_cost",
+        "value": 6400.0
+       },
+       {
+        "key": "visits_last_hour",
+        "value": 184.0
+       },
+       {
+        "key": "survey_in_favor",
+        "value": 61.0
+       },
+       {
+        "key": "survey_answers",
+        "value": 312.0
+       }
+      ]
+     },
+     "problems": []
+    }
+   ],
+   "second vote": [
+    {
+     "who": "visitors",
+     "said": {
+      "stance": "for",
+      "confidence": 0.66,
+      "summary": "For the people who use the library, later hours matter most to those who work or study by day: 61% of members in a survey with 312 answers favor opening until 10 pm, and 184 people still visit in the last hour before closing. Asking members first how often they would come is a sensible and cheap step, but stated plans cannot replace seeing who actually comes, so it should lead into a time-limited trial, not take its place. The sheet does not show demand after 7 pm or any funding beyond the 21500 dollars left this year, so at 6400 dollars a month the trial needs an end date, agreed staff terms and a check on what else that money must cover, so that daytime services users rely on are not cut.",
+      "claims": [
+       {
+        "key": "survey_in_favor",
+        "value": 61.0
+       },
+       {
+        "key": "survey_answers",
+        "value": 312.0
+       },
+       {
+        "key": "visits_last_hour",
+        "value": 184.0
+       },
+       {
+        "key": "extra_staff_cost",
+        "value": 6400.0
+       },
+       {
+        "key": "budget_left",
+        "value": 21500.0
+       }
+      ]
+     },
+     "problems": []
+    },
+    {
+     "who": "finance",
+     "said": {
+      "stance": "against",
+      "confidence": 0.74,
+      "summary": "I am against committing to 10 pm closing now: extra staff would cost 6400 dollars a month against 21500 dollars left this year, and the sheet shows neither new funding nor what else that money must cover. The 184 people in the last hour and the 61% support among 312 survey answers show real interest, but the sheet does not say how many people would come after 7 pm. I would support a short trial with a fixed end date once the remaining budget is confirmed to be free and a lasting source of funding is found.",
+      "claims": [
+       {
+        "key": "extra_staff_cost",
+        "value": 6400.0
+       },
+       {
+        "key": "budget_left",
+        "value": 21500.0
+       },
+       {
+        "key": "visits_last_hour",
+        "value": 184.0
+       },
+       {
+        "key": "survey_in_favor",
+        "value": 61.0
+       },
+       {
+        "key": "survey_answers",
+        "value": 312.0
+       }
+      ]
+     },
+     "problems": []
+    },
+    {
+     "who": "staff",
+     "said": {
+      "stance": "against",
+      "confidence": 0.64,
+      "summary": "Speaking for the people who would work the late shift, I am against opening until 10 pm for now: both sides say voluntary shifts, late pay and safe travel should be settled first, and the sheet does not show that any of them is, nor whether the 6400 dollars a month covers late pay or security. With 21500 dollars left this year and no later funding shown, staff could rearrange their evenings for a service that may not last, and the 61% support comes from members, not from the workers, whose views the sheet does not give. The 184 people in the last hour show that the library is well used before closing, so a time-limited trial could win our support once staff have agreed written terms and the funding is confirmed.",
+      "claims": [
+       {
+        "key": "extra_staff_cost",
+        "value": 6400.0
+       },
+       {
+        "key": "budget_left",
+        "value": 21500.0
+       },
+       {
+        "key": "survey_in_favor",
+        "value": 61.0
+       },
+       {
+        "key": "visits_last_hour",
+        "value": 184.0
+       }
+      ]
+     },
+     "problems": []
+    }
+   ]
+  },
+  {
+   "example": "smaller-model",
+   "stance": "against",
+   "for": 0.0,
+   "against": 2.2,
+   "first vote": [
+    {
+     "who": "quality",
+     "said": {
+      "stance": "against",
+      "confidence": 0.75,
+      "summary": "Customers are helped less well on the smaller model: they rate it 4.1 out of five against 4.4 for the large one, and 19 % of chats get passed to a person against 14 %. Both measures point the same way, so I oppose the move on service quality. The sheet doesn't give sample sizes, cost, speed or how many issues were actually resolved, so I can't say how firm the gap is or whether other gains would make up for it.",
+      "claims": [
+       {
+        "key": "rating_large",
+        "value": 4.4
+       },
+       {
+        "key": "rating_small",
+        "value": 4.1
+       },
+       {
+        "key": "handoff_large",
+        "value": 14.0
+       },
+       {
+        "key": "handoff_small",
+        "value": 19.0
+       }
+      ]
+     },
+     "problems": []
+    },
+    {
+     "who": "cost",
+     "said": {
+      "stance": "for",
+      "confidence": 0.8,
+      "summary": "On running cost, the smaller model is clearly cheaper: 3.2 dollars per thousand chats against 11.5 for the large one, and at 86000 chats per month that gap recurs every month. The sheet has no figures on answer quality, escalations to human agents or the cost of switching, and any of these could offset the saving, so my support rests on running cost alone.",
+      "claims": [
+       {
+        "key": "cost_large",
+        "value": 11.5
+       },
+       {
+        "key": "cost_small",
+        "value": 3.2
+       },
+       {
+        "key": "chats_per_month",
+        "value": 86000.0
+       }
+      ]
+     },
+     "problems": []
+    },
+    {
+     "who": "support",
+     "said": {
+      "stance": "against",
+      "confidence": 0.75,
+      "summary": "The smaller model passes 19% of chats to a person, against 14% for the larger one, and at 86000 chats per month that means a clearly heavier load for my team. The sheet says nothing about cost savings, team capacity, or customer satisfaction, so I can't tell whether any savings would pay for the extra handoffs. Until those are shown, I oppose the move.",
+      "claims": [
+       {
+        "key": "handoff_large",
+        "value": 14.0
+       },
+       {
+        "key": "handoff_small",
+        "value": 19.0
+       },
+       {
+        "key": "chats_per_month",
+        "value": 86000.0
+       }
+      ]
+     },
+     "problems": []
+    }
+   ],
+   "debate": [
+    {
+     "who": "for",
+     "said": {
+      "argument": "The support bot should move to the smaller model: it costs 3.2 dollars per thousand chats against 11.5 for the large one, and at 86000 chats per month that saving recurs every month. The quality and support analysts are right that service slips, but customers still rate the small model 4.1 out of five against 4.4, and handoffs rise to 19 % from 14 %, so most chats still finish without a person. The sheet doesn't give the cost of a handoff, which could offset some or all of the saving, so that is the figure to check, but on what we have a large, certain cut in running cost outweighs a modest drop in service.",
+      "claims": [
+       {
+        "key": "cost_small",
+        "value": 3.2
+       },
+       {
+        "key": "cost_large",
+        "value": 11.5
+       },
+       {
+        "key": "chats_per_month",
+        "value": 86000.0
+       },
+       {
+        "key": "rating_small",
+        "value": 4.1
+       },
+       {
+        "key": "rating_large",
+        "value": 4.4
+       },
+       {
+        "key": "handoff_small",
+        "value": 19.0
+       },
+       {
+        "key": "handoff_large",
+        "value": 14.0
+       }
+      ]
+     },
+     "problems": []
+    },
+    {
+     "who": "against",
+     "said": {
+      "argument": "The bot should stay on the large model: on the small one, customers rate their chats lower, 4.1 out of five against 4.4, and 19 % of chats land on a person instead of 14 %, a heavier staff load that recurs every month across 86000 chats. The other side is right that the small model is much cheaper to run, at 3.2 dollars per thousand chats against 11.5, but that is only the bot's bill, and they concede that the missing cost of a handoff could offset some or all of the saving. That makes the net saving unproven while the drop in both service measures is already on the sheet, so the move shouldn't go ahead until the handoff cost is known and shown to leave a real gain.",
+      "claims": [
+       {
+        "key": "rating_small",
+        "value": 4.1
+       },
+       {
+        "key": "rating_large",
+        "value": 4.4
+       },
+       {
+        "key": "handoff_small",
+        "value": 19.0
+       },
+       {
+        "key": "handoff_large",
+        "value": 14.0
+       },
+       {
+        "key": "chats_per_month",
+        "value": 86000.0
+       },
+       {
+        "key": "cost_small",
+        "value": 3.2
+       },
+       {
+        "key": "cost_large",
+        "value": 11.5
+       }
+      ]
+     },
+     "problems": []
+    },
+    {
+     "who": "for",
+     "said": {
+      "argument": "The other side is right that the net saving is unproven until we know what a handoff costs, but that gap cuts both ways: nothing on the sheet shows the extra handoffs would use up the saving either. What the sheet does show is a bot bill of 3.2 dollars per thousand chats instead of 11.5, recurring across 86000 chats per month, while customers still rate the small model 4.1 out of five against 4.4. Handoffs do rise, to 19 % from 14 %, and that is a real load on staff, but most chats would still finish without a person, so the move is the better bet on current evidence, with the handoff cost the one figure that could overturn it.",
+      "claims": [
+       {
+        "key": "cost_small",
+        "value": 3.2
+       },
+       {
+        "key": "cost_large",
+        "value": 11.5
+       },
+       {
+        "key": "chats_per_month",
+        "value": 86000.0
+       },
+       {
+        "key": "rating_small",
+        "value": 4.1
+       },
+       {
+        "key": "rating_large",
+        "value": 4.4
+       },
+       {
+        "key": "handoff_small",
+        "value": 19.0
+       },
+       {
+        "key": "handoff_large",
+        "value": 14.0
+       }
+      ]
+     },
+     "problems": []
+    },
+    {
+     "who": "against",
+     "said": {
+      "argument": "The other side calls the move the better bet while naming the handoff cost as the one figure that could overturn it, which is a reason to get that figure before switching, not after. It's true that nothing on the sheet shows the extra handoffs would use up the saving from paying 3.2 dollars per thousand chats instead of 11.5, but the service loss is already measured: ratings of 4.1 out of five against 4.4, and 19 % of chats passed to a person against 14 %, across 86000 chats per month. Most chats finishing without a person is true of both models, so it doesn't favour the small one, and the bot should stay on the large model until the handoff cost is known and a real net saving is shown.",
+      "claims": [
+       {
+        "key": "cost_small",
+        "value": 3.2
+       },
+       {
+        "key": "cost_large",
+        "value": 11.5
+       },
+       {
+        "key": "rating_small",
+        "value": 4.1
+       },
+       {
+        "key": "rating_large",
+        "value": 4.4
+       },
+       {
+        "key": "handoff_small",
+        "value": 19.0
+       },
+       {
+        "key": "handoff_large",
+        "value": 14.0
+       },
+       {
+        "key": "chats_per_month",
+        "value": 86000.0
+       }
+      ]
+     },
+     "problems": []
+    }
+   ],
+   "second vote": [
+    {
+     "who": "quality",
+     "said": {
+      "stance": "against",
+      "confidence": 0.7,
+      "summary": "On how well customers are helped, the small model is worse on both measures we have: ratings of 4.1 out of five against 4.4, and 19 % of chats passed to a person against 14 %, across 86000 chats per month. The other side is right that it is far cheaper to run, at 3.2 dollars per thousand chats against 11.5, and that customers still rate it fairly well, but that saving does nothing for the customers who get a weaker answer or have to start again with a person. The sheet doesn't say what a handoff costs, how long customers wait for one, or whether their problems get solved, so I would stay on the large model until those are known, and a small handoff cost with quick, successful handoffs could change my mind.",
+      "claims": [
+       {
+        "key": "rating_small",
+        "value": 4.1
+       },
+       {
+        "key": "rating_large",
+        "value": 4.4
+       },
+       {
+        "key": "handoff_small",
+        "value": 19.0
+       },
+       {
+        "key": "handoff_large",
+        "value": 14.0
+       },
+       {
+        "key": "chats_per_month",
+        "value": 86000.0
+       },
+       {
+        "key": "cost_small",
+        "value": 3.2
+       },
+       {
+        "key": "cost_large",
+        "value": 11.5
+       }
+      ]
+     },
+     "problems": []
+    },
+    {
+     "who": "cost",
+     "said": {
+      "stance": "against",
+      "confidence": 0.8,
+      "summary": "On running cost alone I'd keep the large model: the small one's bill is lower, at 3.2 dollars against 11.5, but both prices are per thousand chats, so the saving on any single chat is tiny. Handoffs rise to 19 % from 14 % across 86000 chats per month, and each extra one takes paid staff time, so even a very low cost per handoff would wipe out the saving. The sheet doesn't give that cost, so this is a judgement rather than a proven result, and I'd change my mind if a handoff turned out to cost next to nothing.",
+      "claims": [
+       {
+        "key": "cost_small",
+        "value": 3.2
+       },
+       {
+        "key": "cost_large",
+        "value": 11.5
+       },
+       {
+        "key": "handoff_small",
+        "value": 19.0
+       },
+       {
+        "key": "handoff_large",
+        "value": 14.0
+       },
+       {
+        "key": "chats_per_month",
+        "value": 86000.0
+       }
+      ]
+     },
+     "problems": []
+    },
+    {
+     "who": "support",
+     "said": {
+      "stance": "against",
+      "confidence": 0.7,
+      "summary": "My team would take the extra load: 19 % of chats would reach a person on the small model against 14 % on the large one, recurring across 86000 chats per month, and customers also rate the small model lower, at 4.1 out of five against 4.4. The bot's bill does fall a lot, to 3.2 dollars per thousand chats from 11.5, but the sheet gives neither the cost of a handoff nor whether we have the staff to absorb more of them. I'd stay on the large model until both are known, and I'd change my mind if the handoff cost proved low enough to leave a clear saving and the team had room.",
+      "claims": [
+       {
+        "key": "handoff_small",
+        "value": 19.0
+       },
+       {
+        "key": "handoff_large",
+        "value": 14.0
+       },
+       {
+        "key": "chats_per_month",
+        "value": 86000.0
+       },
+       {
+        "key": "rating_small",
+        "value": 4.1
+       },
+       {
+        "key": "rating_large",
+        "value": 4.4
+       },
+       {
+        "key": "cost_small",
+        "value": 3.2
+       },
+       {
+        "key": "cost_large",
+        "value": 11.5
+       }
+      ]
+     },
+     "problems": []
+    }
+   ]
+  },
+  {
+   "example": "smaller-model",
+   "stance": "against",
+   "for": 0.66,
+   "against": 1.36,
+   "first vote": [
+    {
+     "who": "quality",
+     "said": {
+      "stance": "against",
+      "confidence": 0.8,
+      "summary": "Customers are helped less well on the smaller model: they rate it 4.1 out of five against 4.4 for the large one, and it passes 19 % of chats to a person against 14 %. Both measures point the same way, so on quality of help I would stay on the large model. The sheet gives nothing on cost, speed, sample size or whether handed-off chats end well, so a strong gain elsewhere could still change the overall decision.",
+      "claims": [
+       {
+        "key": "rating_large",
+        "value": 4.4
+       },
+       {
+        "key": "rating_small",
+        "value": 4.1
+       },
+       {
+        "key": "handoff_large",
+        "value": 14.0
+       },
+       {
+        "key": "handoff_small",
+        "value": 19.0
+       }
+      ]
+     },
+     "problems": []
+    },
+    {
+     "who": "cost",
+     "said": {
+      "stance": "for",
+      "confidence": 0.8,
+      "summary": "On running cost, the smaller model is clearly cheaper: 3.2 dollars per thousand chats against 11.5 dollars for the large one, and at 86000 chats per month that gap recurs at real volume. The sheet has nothing on answer quality, resolution rates or switching costs, so my support rests on cost alone and would weaken if the smaller model handles chats noticeably worse.",
+      "claims": [
+       {
+        "key": "cost_large",
+        "value": 11.5
+       },
+       {
+        "key": "cost_small",
+        "value": 3.2
+       },
+       {
+        "key": "chats_per_month",
+        "value": 86000.0
+       }
+      ]
+     },
+     "problems": []
+    },
+    {
+     "who": "support",
+     "said": {
+      "stance": "against",
+      "confidence": 0.7,
+      "summary": "I'm against the move: the smaller model passes 19 % of chats to my team, against 14 % for the large one, and at 86000 chats per month that means a clearly heavier load on the people who take over. The sheet doesn't give cost savings, staffing capacity, or answer quality, so I can't rule out that the savings would pay for the extra handoffs. I would reconsider if those figures showed that, and if my team were staffed for it first.",
+      "claims": [
+       {
+        "key": "handoff_large",
+        "value": 14.0
+       },
+       {
+        "key": "handoff_small",
+        "value": 19.0
+       },
+       {
+        "key": "chats_per_month",
+        "value": 86000.0
+       }
+      ]
+     },
+     "problems": []
+    }
+   ],
+   "debate": [
+    {
+     "who": "for",
+     "said": {
+      "argument": "The bot should move to the smaller model: it runs at 3.2 dollars per thousand chats against 11.5 for the large one, a saving that recurs every month across 86000 chats, while customers still rate it 4.1 out of five against 4.4. The quality and support analysts are right that handoffs rise, to 19 % of chats from 14 %, and that is a real cost to the support team, but most chats would still be handled without a person. The sheet doesn't give the cost of a handoff or the team's spare capacity, so whether the savings cover the extra load is unproven, and the move should go ahead with staffing checked first.",
+      "claims": [
+       {
+        "key": "cost_small",
+        "value": 3.2
+       },
+       {
+        "key": "cost_large",
+        "value": 11.5
+       },
+       {
+        "key": "chats_per_month",
+        "value": 86000.0
+       },
+       {
+        "key": "rating_small",
+        "value": 4.1
+       },
+       {
+        "key": "rating_large",
+        "value": 4.4
+       },
+       {
+        "key": "handoff_small",
+        "value": 19.0
+       },
+       {
+        "key": "handoff_large",
+        "value": 14.0
+       }
+      ]
+     },
+     "problems": []
+    },
+    {
+     "who": "against",
+     "said": {
+      "argument": "The bot should stay on the large model: customers rate the smaller one lower, 4.1 out of five against 4.4, and it passes more chats to a person, 19 % against 14 %, a heavier load that recurs across 86000 chats every month. The other side is right that the smaller model is much cheaper to run, at 3.2 dollars per thousand chats against 11.5, but that price leaves out the staff time for the extra handoffs, and they concede it is unproven that the savings cover it. The sheet gives neither the cost of a handoff nor the team's spare capacity, so the sound order is to find those out first and move only if they show a real net saving, rather than accept a measured drop in service for an unproven one.",
+      "claims": [
+       {
+        "key": "rating_small",
+        "value": 4.1
+       },
+       {
+        "key": "rating_large",
+        "value": 4.4
+       },
+       {
+        "key": "handoff_small",
+        "value": 19.0
+       },
+       {
+        "key": "handoff_large",
+        "value": 14.0
+       },
+       {
+        "key": "chats_per_month",
+        "value": 86000.0
+       },
+       {
+        "key": "cost_small",
+        "value": 3.2
+       },
+       {
+        "key": "cost_large",
+        "value": 11.5
+       }
+      ]
+     },
+     "problems": []
+    },
+    {
+     "who": "for",
+     "said": {
+      "argument": "The bot should move to the smaller model: the running-cost gap, 3.2 dollars per thousand chats against 11.5, is measured and recurs across 86000 chats every month, while customers still rate the smaller model 4.1 out of five against 4.4. The other side is right that handoffs rise to 19 % from 14 % and that the sheet gives no cost per handoff, so a net saving is not proven; but that gap leaves their case for staying equally unproven, since nobody has shown the extra staff time outweighs the saving. We agree that handoff cost and team capacity should be checked first, and unless that check shows the extra load eats up the saving, the much cheaper model with a still-solid rating should be the choice.",
+      "claims": [
+       {
+        "key": "cost_small",
+        "value": 3.2
+       },
+       {
+        "key": "cost_large",
+        "value": 11.5
+       },
+       {
+        "key": "chats_per_month",
+        "value": 86000.0
+       },
+       {
+        "key": "rating_small",
+        "value": 4.1
+       },
+       {
+        "key": "rating_large",
+        "value": 4.4
+       },
+       {
+        "key": "handoff_small",
+        "value": 19.0
+       },
+       {
+        "key": "handoff_large",
+        "value": 14.0
+       }
+      ]
+     },
+     "problems": []
+    },
+    {
+     "who": "against",
+     "said": {
+      "argument": "The bot should stay on the large model: both service measures on the sheet favour it, with customers rating it 4.4 out of five against 4.1 and only 14 % of chats passed to a person against 19 %, and across 86000 chats every month that weaker service would reach customers and support staff alike. The other side is right that the running-cost gap is real, 3.2 dollars per thousand chats against 11.5, and that nobody has shown the extra staff time outweighs it; but those prices are only the bot's running cost, and the sheet gives no cost per handoff, so the total saving is unknown while the lower rating and extra handoffs are already measured. Since both sides agree that handoff cost and team capacity should be checked first, the burden falls on the change: stay put unless that check shows a net saving large enough to justify the poorer service.",
+      "claims": [
+       {
+        "key": "rating_large",
+        "value": 4.4
+       },
+       {
+        "key": "rating_small",
+        "value": 4.1
+       },
+       {
+        "key": "handoff_large",
+        "value": 14.0
+       },
+       {
+        "key": "handoff_small",
+        "value": 19.0
+       },
+       {
+        "key": "chats_per_month",
+        "value": 86000.0
+       },
+       {
+        "key": "cost_small",
+        "value": 3.2
+       },
+       {
+        "key": "cost_large",
+        "value": 11.5
+       }
+      ]
+     },
+     "problems": []
+    }
+   ],
+   "second vote": [
+    {
+     "who": "quality",
+     "said": {
+      "stance": "against",
+      "confidence": 0.7,
+      "summary": "For how well customers are helped, the bot should stay on the large model: customers rate it 4.4 out of five against 4.1, and it passes 14 % of chats to a person against 19 %, a gap that would be felt across 86000 chats every month. The other side is right that the smaller model is much cheaper to run, at 3.2 dollars per thousand chats against 11.5, and that its rating is still decent, but the sheet doesn't give the cost of a handoff, the team's spare capacity or how long customers wait for a person. I would change my view if a check showed that the team can absorb the extra handoffs without longer waits and that the saving holds after staff time.",
+      "claims": [
+       {
+        "key": "rating_large",
+        "value": 4.4
+       },
+       {
+        "key": "rating_small",
+        "value": 4.1
+       },
+       {
+        "key": "handoff_large",
+        "value": 14.0
+       },
+       {
+        "key": "handoff_small",
+        "value": 19.0
+       },
+       {
+        "key": "chats_per_month",
+        "value": 86000.0
+       },
+       {
+        "key": "cost_small",
+        "value": 3.2
+       },
+       {
+        "key": "cost_large",
+        "value": 11.5
+       }
+      ]
+     },
+     "problems": []
+    },
+    {
+     "who": "cost",
+     "said": {
+      "stance": "for",
+      "confidence": 0.66,
+      "summary": "On running cost, the bot should move to the smaller model: it costs 3.2 dollars per thousand chats against 11.5, a saving that recurs across 86000 chats every month, and customers still rate it 4.1 out of five against 4.4. The other side is right that handoffs rise to 19 % of chats from 14 %, and that the running price leaves out the staff time this takes; the sheet gives no cost per handoff, and if handoffs are expensive they could outweigh the saving. So I back the move on condition that handoff cost and team capacity are checked first, and I would drop it if that check shows no net saving.",
+      "claims": [
+       {
+        "key": "cost_small",
+        "value": 3.2
+       },
+       {
+        "key": "cost_large",
+        "value": 11.5
+       },
+       {
+        "key": "chats_per_month",
+        "value": 86000.0
+       },
+       {
+        "key": "rating_small",
+        "value": 4.1
+       },
+       {
+        "key": "rating_large",
+        "value": 4.4
+       },
+       {
+        "key": "handoff_small",
+        "value": 19.0
+       },
+       {
+        "key": "handoff_large",
+        "value": 14.0
+       }
+      ]
+     },
+     "problems": []
+    },
+    {
+     "who": "support",
+     "said": {
+      "stance": "against",
+      "confidence": 0.66,
+      "summary": "From the handoff team's side, the bot should stay on the large model for now: the smaller one passes 19 % of chats to a person against 14 %, and across 86000 chats every month that extra work lands on my people, while customers also rate it lower, 4.1 out of five against 4.4. The other side is right that running costs fall sharply, to 3.2 dollars per thousand chats from 11.5, but that price leaves out staff time, and the sheet gives neither the cost of a handoff nor our spare capacity. I would change my mind if those two figures showed a net saving and enough people to take the extra chats.",
+      "claims": [
+       {
+        "key": "handoff_small",
+        "value": 19.0
+       },
+       {
+        "key": "handoff_large",
+        "value": 14.0
+       },
+       {
+        "key": "chats_per_month",
+        "value": 86000.0
+       },
+       {
+        "key": "rating_small",
+        "value": 4.1
+       },
+       {
+        "key": "rating_large",
+        "value": 4.4
+       },
+       {
+        "key": "cost_small",
+        "value": 3.2
+       },
+       {
+        "key": "cost_large",
+        "value": 11.5
+       }
+      ]
+     },
+     "problems": []
+    }
+   ]
+  },
+  {
+   "example": "smaller-model",
+   "stance": "against",
+   "for": 0.0,
+   "against": 2.27,
+   "first vote": [
+    {
+     "who": "quality",
+     "said": {
+      "stance": "against",
+      "confidence": 0.75,
+      "summary": "Customers are helped less well on the smaller model: they rate it 4.1 out of five against 4.4 for the large one, and it passes 19 % of chats to a person against 14 %. Both measures point the same way, so I oppose the move on service quality. The sheet gives no sample sizes, costs, speed or wait times after a handoff, so I can't say how reliable the gap is or whether other gains would make up for it.",
+      "claims": [
+       {
+        "key": "rating_large",
+        "value": 4.4
+       },
+       {
+        "key": "rating_small",
+        "value": 4.1
+       },
+       {
+        "key": "handoff_large",
+        "value": 14.0
+       },
+       {
+        "key": "handoff_small",
+        "value": 19.0
+       }
+      ]
+     },
+     "problems": []
+    },
+    {
+     "who": "cost",
+     "said": {
+      "stance": "for",
+      "confidence": 0.8,
+      "summary": "On running cost, I favor the move: the small model costs 3.2 dollars per thousand chats against 11.5 for the large one, and at 86000 chats per month that gap recurs every month. The sheet has nothing on answer quality, escalations or switching costs, so my confidence is limited: poorer answers that push chats to human staff could eat into the saving.",
+      "claims": [
+       {
+        "key": "cost_large",
+        "value": 11.5
+       },
+       {
+        "key": "cost_small",
+        "value": 3.2
+       },
+       {
+        "key": "chats_per_month",
+        "value": 86000.0
+       }
+      ]
+     },
+     "problems": []
+    },
+    {
+     "who": "support",
+     "said": {
+      "stance": "against",
+      "confidence": 0.7,
+      "summary": "The smaller model passes 19% of chats to a person, against 14% for the large one, and at 86000 chats per month that means noticeably more work landing on my team. The sheet says nothing about cost savings, staffing capacity, wait times or customer satisfaction, so I can't tell whether any savings would cover the extra load. I would reconsider if those figures showed the savings pay for the added staff time.",
+      "claims": [
+       {
+        "key": "handoff_large",
+        "value": 14.0
+       },
+       {
+        "key": "handoff_small",
+        "value": 19.0
+       },
+       {
+        "key": "chats_per_month",
+        "value": 86000.0
+       }
+      ]
+     },
+     "problems": []
+    }
+   ],
+   "debate": [
+    {
+     "who": "for",
+     "said": {
+      "argument": "The small model costs 3.2 dollars per thousand chats against 11.5 for the large one, and at 86000 chats per month that saving comes back every month, while customers still rate it 4.1 out of five against 4.4. The quality and support analysts are right that handoffs rise from 14 % to 19 % of chats, but on either model the large majority of chats never reach a person. The sheet doesn't give the staff cost of a handoff, which could shrink or even outweigh the saving, so that is the figure to check as the move goes ahead.",
+      "claims": [
+       {
+        "key": "cost_small",
+        "value": 3.2
+       },
+       {
+        "key": "cost_large",
+        "value": 11.5
+       },
+       {
+        "key": "chats_per_month",
+        "value": 86000.0
+       },
+       {
+        "key": "rating_small",
+        "value": 4.1
+       },
+       {
+        "key": "rating_large",
+        "value": 4.4
+       },
+       {
+        "key": "handoff_large",
+        "value": 14.0
+       },
+       {
+        "key": "handoff_small",
+        "value": 19.0
+       }
+      ]
+     },
+     "problems": []
+    },
+    {
+     "who": "against",
+     "said": {
+      "argument": "The other side concedes that the staff cost of a handoff could outweigh the saving, yet wants to check it as the move goes ahead; that figure should be settled first, because without it the drop from 11.5 to 3.2 dollars per thousand chats is a saving on the model bill, not a proven saving overall. What the sheet does show is worse service on both measures: customers rate the small model 4.1 out of five against 4.4, and it passes 19 % of chats to a person against 14 %. That most chats never reach a person on either model doesn't answer this, since at 86000 chats per month the higher handoff rate means more staff work every month, so the bot should stay on the large model unless the handoff cost is shown to leave a real saving.",
+      "claims": [
+       {
+        "key": "cost_large",
+        "value": 11.5
+       },
+       {
+        "key": "cost_small",
+        "value": 3.2
+       },
+       {
+        "key": "rating_small",
+        "value": 4.1
+       },
+       {
+        "key": "rating_large",
+        "value": 4.4
+       },
+       {
+        "key": "handoff_small",
+        "value": 19.0
+       },
+       {
+        "key": "handoff_large",
+        "value": 14.0
+       },
+       {
+        "key": "chats_per_month",
+        "value": 86000.0
+       }
+      ]
+     },
+     "problems": []
+    },
+    {
+     "who": "for",
+     "said": {
+      "argument": "The one certain gain on the sheet favors the small model: it costs 3.2 dollars per thousand chats against 11.5, a saving that recurs every month at 86000 chats, and customers still rate it 4.1 out of five against 4.4. The other side is right that handoffs rise from 14 % to 19 % of chats and that the staff cost should be settled first, because even a modest cost per handoff could cancel the saving. But the sheet doesn't give that cost, so it doesn't show that staying on the large model is cheaper overall either; if the extra handoffs prove cheap enough to leave a real saving, the bot should move, provided the slightly lower rating is acceptable.",
+      "claims": [
+       {
+        "key": "cost_small",
+        "value": 3.2
+       },
+       {
+        "key": "cost_large",
+        "value": 11.5
+       },
+       {
+        "key": "chats_per_month",
+        "value": 86000.0
+       },
+       {
+        "key": "rating_small",
+        "value": 4.1
+       },
+       {
+        "key": "rating_large",
+        "value": 4.4
+       },
+       {
+        "key": "handoff_large",
+        "value": 14.0
+       },
+       {
+        "key": "handoff_small",
+        "value": 19.0
+       }
+      ]
+     },
+     "problems": []
+    },
+    {
+     "who": "against",
+     "said": {
+      "argument": "The other side now agrees that the handoff cost should be settled first and that even a modest cost per handoff could cancel the saving, so its case for moving rests on a condition the sheet doesn't show is met. It is right that the sheet doesn't prove the large model is cheaper overall, and the drop from 11.5 to 3.2 dollars per thousand chats is a real cut in the model bill, but the known effects on service all point against the move: customers rate the small model 4.1 out of five against 4.4, and it passes 19 % of chats to a person against 14 %. With 86000 chats per month exposed to that weaker service, the bot should stay on the large model until the staff cost of a handoff is known and shows a saving large enough to justify it.",
+      "claims": [
+       {
+        "key": "cost_large",
+        "value": 11.5
+       },
+       {
+        "key": "cost_small",
+        "value": 3.2
+       },
+       {
+        "key": "rating_small",
+        "value": 4.1
+       },
+       {
+        "key": "rating_large",
+        "value": 4.4
+       },
+       {
+        "key": "handoff_small",
+        "value": 19.0
+       },
+       {
+        "key": "handoff_large",
+        "value": 14.0
+       },
+       {
+        "key": "chats_per_month",
+        "value": 86000.0
+       }
+      ]
+     },
+     "problems": []
+    }
+   ],
+   "second vote": [
+    {
+     "who": "quality",
+     "said": {
+      "stance": "against",
+      "confidence": 0.7,
+      "summary": "On how well customers are helped, both measures on the sheet favor the large model: customers rate it 4.4 out of five against 4.1, and it passes 14 % of chats to a person against 19 %. The small model's cost of 3.2 dollars per thousand chats against 11.5 is a real cut in the model bill, but the sheet doesn't give the staff cost of a handoff, so an overall saving isn't shown. The rating gap is modest and a handoff can still end in good help, and the sheet doesn't say how often problems get solved or how long customers wait for a person, so I would reconsider if those figures held up on the small model.",
+      "claims": [
+       {
+        "key": "rating_large",
+        "value": 4.4
+       },
+       {
+        "key": "rating_small",
+        "value": 4.1
+       },
+       {
+        "key": "handoff_large",
+        "value": 14.0
+       },
+       {
+        "key": "handoff_small",
+        "value": 19.0
+       },
+       {
+        "key": "cost_large",
+        "value": 11.5
+       },
+       {
+        "key": "cost_small",
+        "value": 3.2
+       }
+      ]
+     },
+     "problems": []
+    },
+    {
+     "who": "cost",
+     "said": {
+      "stance": "against",
+      "confidence": 0.85,
+      "summary": "On running cost alone I come down against the move: the model bill falls from 11.5 to 3.2 dollars per thousand chats, but that price is per thousand, while the rise in handoffs from 14 % to 19 % of chats puts many more conversations in front of paid staff at 86000 chats per month. The sheet doesn't give the staff cost of a handoff, but the model saving is so small per extra handoff that even a very brief bit of staff time on each would likely wipe it out. I would change my view only if handoffs turned out to cost almost nothing, for example if they were absorbed by staff who are already paid and idle.",
+      "claims": [
+       {
+        "key": "cost_large",
+        "value": 11.5
+       },
+       {
+        "key": "cost_small",
+        "value": 3.2
+       },
+       {
+        "key": "handoff_large",
+        "value": 14.0
+       },
+       {
+        "key": "handoff_small",
+        "value": 19.0
+       },
+       {
+        "key": "chats_per_month",
+        "value": 86000.0
+       }
+      ]
+     },
+     "problems": []
+    },
+    {
+     "who": "support",
+     "said": {
+      "stance": "against",
+      "confidence": 0.72,
+      "summary": "My team takes every chat the bot passes on, and the small model would raise that from 14 % to 19 % of 86000 chats per month, a recurring load on people that the model bill doesn't show. The cut from 11.5 to 3.2 dollars per thousand chats is real, but it is a small sum per chat, so even a modest staff cost per handoff could cancel it, and customers also rate the small model lower, at 4.1 out of five against 4.4. The sheet doesn't give the staff cost of a handoff or say whether my team has room for more, so I would stay on the large model until both are known, and I would change my mind if they show a real saving.",
+      "claims": [
+       {
+        "key": "handoff_large",
+        "value": 14.0
+       },
+       {
+        "key": "handoff_small",
+        "value": 19.0
+       },
+       {
+        "key": "chats_per_month",
+        "value": 86000.0
+       },
+       {
+        "key": "cost_large",
+        "value": 11.5
+       },
+       {
+        "key": "cost_small",
+        "value": 3.2
+       },
+       {
+        "key": "rating_small",
+        "value": 4.1
+       },
+       {
+        "key": "rating_large",
+        "value": 4.4
+       }
+      ]
+     },
+     "problems": []
+    }
+   ]
+  }
+ ]
+}
