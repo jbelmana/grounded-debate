@@ -89,5 +89,15 @@ def test_the_command_and_what_it_started_are_stopped(claude: Path, how: str) -> 
     started = time.monotonic()
     asyncio.run(scenario())
     assert time.monotonic() - started < 10
-    with pytest.raises(ProcessLookupError):
-        os.kill(int(pid_file.read_text()), 0)
+    assert _is_gone(int(pid_file.read_text()))
+
+
+def _is_gone(pid: int) -> bool:
+    """A killed process stays listed for a moment, until the system has cleared it up."""
+    for _ in range(200):
+        try:
+            os.kill(pid, 0)
+        except ProcessLookupError:
+            return True
+        time.sleep(0.01)
+    return False
