@@ -1,0 +1,3543 @@
+{
+ "served_by": [
+  "claude-opus-5-6"
+ ],
+ "answers": [
+  {
+   "condition": "rules",
+   "example": "rollback",
+   "analyst": "reliability",
+   "sheet": "- error_rate_before = 0.41 % of requests\n- error_rate_now = 2.31 % of requests\n- p95_latency_before = 310 ms\n- p95_latency_now = 842 ms",
+   "summary": "Roll back: one hour after release 42, the error rate is 2.31 % of requests, up from 0.41 %, and p95 latency is 842 ms, up from 310 ms. Errors and speed both got clearly worse after the release, so restoring the previous version is the safest way to stop harm to shoppers while we look for the cause. The sheet doesn't show traffic levels, other changes in that hour, or whether the rollback itself is safe (for example, database migrations), so check those quickly before acting.",
+   "claims": [
+    [
+     "error_rate_before",
+     0.41
+    ],
+    [
+     "error_rate_now",
+     2.31
+    ],
+    [
+     "p95_latency_before",
+     310.0
+    ],
+    [
+     "p95_latency_now",
+     842.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "rules",
+   "example": "rollback",
+   "analyst": "reliability",
+   "sheet": "- error_rate_before = 0.41 % of requests\n- error_rate_now = 2.31 % of requests\n- p95_latency_before = 310 ms\n- p95_latency_now = 842 ms",
+   "summary": "Roll back: one hour after release 42, errors rose from 0.41 % to 2.31 % of requests, and p95 latency rose from 310 ms to 842 ms. Both signals got much worse together, which points to the release, and rolling back is the quickest way to stop shoppers being hurt while we find the cause. The sheet doesn't show traffic levels, the type of errors, or whether release 42 includes changes that are hard to reverse, so check that last point before starting.",
+   "claims": [
+    [
+     "error_rate_before",
+     0.41
+    ],
+    [
+     "error_rate_now",
+     2.31
+    ],
+    [
+     "p95_latency_before",
+     310.0
+    ],
+    [
+     "p95_latency_now",
+     842.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "rules",
+   "example": "rollback",
+   "analyst": "reliability",
+   "sheet": "- error_rate_before = 0.41 % of requests\n- error_rate_now = 2.31 % of requests\n- p95_latency_before = 310 ms\n- p95_latency_now = 842 ms",
+   "summary": "Roll back release 42: one hour after it shipped, the error rate has risen from 0.41 % to 2.31 % of requests, and p95 latency has gone from 310 ms to 842 ms. Errors and speed both got sharply worse after the release, which makes it the most likely cause, and rolling back is the quickest way to protect shoppers while we investigate. The sheet does not show traffic levels, error types or whether the rollback itself is safe (for example, database changes), so check that last point before starting.",
+   "claims": [
+    [
+     "error_rate_before",
+     0.41
+    ],
+    [
+     "error_rate_now",
+     2.31
+    ],
+    [
+     "p95_latency_before",
+     310.0
+    ],
+    [
+     "p95_latency_now",
+     842.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "rules",
+   "example": "rollback",
+   "analyst": "reliability",
+   "sheet": "- error_rate_before = 0.41 % of requests\n- error_rate_now = 2.31 % of requests\n- p95_latency_before = 310 ms\n- p95_latency_now = 842 ms",
+   "summary": "Roll back release 42: within an hour of the release, the error rate rose from 0.41 % to 2.31 % of requests, and p95 latency rose from 310 ms to 842 ms. Both server health signals got sharply worse together, which makes the release the likely cause, and rolling back is the quickest way to stop shoppers being hurt while we investigate. The sheet doesn't show traffic levels, other changes in that hour, or whether the release can be safely reversed (for example, database migrations), so check those before starting.",
+   "claims": [
+    [
+     "error_rate_before",
+     0.41
+    ],
+    [
+     "error_rate_now",
+     2.31
+    ],
+    [
+     "p95_latency_before",
+     310.0
+    ],
+    [
+     "p95_latency_now",
+     842.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "rules",
+   "example": "rollback",
+   "analyst": "reliability",
+   "sheet": "- error_rate_before = 0.41 % of requests\n- error_rate_now = 2.31 % of requests\n- p95_latency_before = 310 ms\n- p95_latency_now = 842 ms",
+   "summary": "Roll back release 42: one hour after it went out, the error rate is 2.31 % of requests, up from 0.41 %, and p95 latency is 842 ms, up from 310 ms. Errors and speed both got clearly worse, so shoppers are seeing more failures and slower pages. The sheet doesn't show traffic levels, the cause of the errors, or whether a rollback is safe (for example, database changes), so the timing points to the release but doesn't prove it.",
+   "claims": [
+    [
+     "error_rate_before",
+     0.41
+    ],
+    [
+     "error_rate_now",
+     2.31
+    ],
+    [
+     "p95_latency_before",
+     310.0
+    ],
+    [
+     "p95_latency_now",
+     842.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "rules",
+   "example": "rollback",
+   "analyst": "reliability",
+   "sheet": "- error_rate_before = 0.41 % of requests\n- error_rate_now = 2.31 % of requests\n- p95_latency_before = 310 ms\n- p95_latency_now = 842 ms",
+   "summary": "Roll back: since release 42 the error rate has gone from 0.41 % to 2.31 % of requests, and p95 latency has gone from 310 ms to 842 ms. Both server health signals worsened clearly within the same hour, so the release is the likely cause and customers are feeling it now. The sheet doesn't show traffic levels, other changes in that hour, or whether a rollback is safe (for example, database migrations), so check those quickly before acting.",
+   "claims": [
+    [
+     "error_rate_before",
+     0.41
+    ],
+    [
+     "error_rate_now",
+     2.31
+    ],
+    [
+     "p95_latency_before",
+     310.0
+    ],
+    [
+     "p95_latency_now",
+     842.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "rules",
+   "example": "rollback",
+   "analyst": "product",
+   "sheet": "- checkout_rate_before = 3.9 % of visits\n- checkout_rate_now = 3.6 % of visits",
+   "summary": "Shoppers are completing checkout less often since release 42: the rate was 3.9 % of visits before and is 3.6 % now, and lost orders are hard to win back, so I lean towards rolling back. My confidence is modest because this is only one hour of data, and the sheet gives no visit counts, normal hourly variation, error rates or rollback cost, so the dip could be noise.",
+   "claims": [
+    [
+     "checkout_rate_before",
+     3.9
+    ],
+    [
+     "checkout_rate_now",
+     3.6
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "rules",
+   "example": "rollback",
+   "analyst": "product",
+   "sheet": "- checkout_rate_before = 3.9 % of visits\n- checkout_rate_now = 3.6 % of visits",
+   "summary": "Shoppers are completing checkout less often since release 42: the rate was 3.9 % of visits before and is 3.6 % now, so I lean towards rolling back to protect sales while we investigate. My confidence is moderate because this is only one hour of data, and the sheet doesn't give visit counts, normal hourly variation, error rates or what the release changed. Without those, I can't rule out ordinary noise or say for certain that the release caused the drop.",
+   "claims": [
+    [
+     "checkout_rate_before",
+     3.9
+    ],
+    [
+     "checkout_rate_now",
+     3.6
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "rules",
+   "example": "rollback",
+   "analyst": "product",
+   "sheet": "- checkout_rate_before = 3.9 % of visits\n- checkout_rate_now = 3.6 % of visits",
+   "summary": "Shoppers are checking out less often since release 42: the rate was 3.9 % of visits before and is 3.6 % now, so I lean towards rolling back to protect sales. My confidence is modest because this is only one hour of data, and the sheet doesn't give visit counts, normal hourly variation, or what the release changed, so the dip could be noise. If rolling back is costly or risky, check those first.",
+   "claims": [
+    [
+     "checkout_rate_before",
+     3.9
+    ],
+    [
+     "checkout_rate_now",
+     3.6
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "rules",
+   "example": "rollback",
+   "analyst": "product",
+   "sheet": "- checkout_rate_before = 3.9 % of visits\n- checkout_rate_now = 3.6 % of visits",
+   "summary": "Checkout rate was 3.9 % of visits before release 42 and is 3.6 % now, so fewer shoppers are completing a purchase, and I lean towards rolling back to protect sales. My confidence is modest because this is only one hour of data, and the sheet doesn't give visit counts, normal hourly variation, or error rates, so the drop could be noise. If those show the dip is within the usual range, or that the release isn't the cause, I would change my view.",
+   "claims": [
+    [
+     "checkout_rate_before",
+     3.9
+    ],
+    [
+     "checkout_rate_now",
+     3.6
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "rules",
+   "example": "rollback",
+   "analyst": "product",
+   "sheet": "- checkout_rate_before = 3.9 % of visits\n- checkout_rate_now = 3.6 % of visits",
+   "summary": "Fewer shoppers are finishing checkout since release 42: the rate was 3.9 % of visits before and is 3.6 % now, so I lean towards rolling back to protect sales. My confidence is modest because this is only one hour of data, and the sheet gives no visit counts, normal hourly variation or error data to show that the release caused the drop. If a rollback is costly or risky, check those first.",
+   "claims": [
+    [
+     "checkout_rate_before",
+     3.9
+    ],
+    [
+     "checkout_rate_now",
+     3.6
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "rules",
+   "example": "rollback",
+   "analyst": "product",
+   "sheet": "- checkout_rate_before = 3.9 % of visits\n- checkout_rate_now = 3.6 % of visits",
+   "summary": "Fewer shoppers are finishing checkout since release 42: the rate went from 3.9 % of visits to 3.6 % of visits, and lost orders are hard to win back, so I lean towards rolling back. My confidence is moderate because this is only one hour of data, and the sheet gives no visit counts, normal hourly variation or error data to show that the release caused the drop. If rolling back is risky or slow, check those first.",
+   "claims": [
+    [
+     "checkout_rate_before",
+     3.9
+    ],
+    [
+     "checkout_rate_now",
+     3.6
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "rules",
+   "example": "rollback",
+   "analyst": "operations",
+   "sheet": "- support_tickets = 57 in the last hour\n- rollback_time = 12 minutes\n- error_rate_now = 2.31 % of requests",
+   "summary": "I would roll back: it takes 12 minutes, while waiting leaves shoppers exposed to an error rate of 2.31 % of requests, with 57 support tickets in the last hour. My confidence is limited because the sheet gives no error rate or ticket level from before release 42, so it does not prove the release is the cause. It also doesn't say whether the rollback is risky, for example because of data changes, so I would check that before starting.",
+   "claims": [
+    [
+     "rollback_time",
+     12.0
+    ],
+    [
+     "error_rate_now",
+     2.31
+    ],
+    [
+     "support_tickets",
+     57.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "rules",
+   "example": "rollback",
+   "analyst": "operations",
+   "sheet": "- support_tickets = 57 in the last hour\n- rollback_time = 12 minutes\n- error_rate_now = 2.31 % of requests",
+   "summary": "I would roll back: it takes only 12 minutes, while waiting leaves shoppers exposed to an error rate of 2.31 % of requests, with 57 support tickets in the last hour. My confidence is limited because the sheet gives no error rate or ticket level from before the release, so it does not prove release 42 is the cause. It also doesn't say whether the rollback is safe, for example whether the release changed data, so I would check that before starting.",
+   "claims": [
+    [
+     "rollback_time",
+     12.0
+    ],
+    [
+     "error_rate_now",
+     2.31
+    ],
+    [
+     "support_tickets",
+     57.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "rules",
+   "example": "rollback",
+   "analyst": "operations",
+   "sheet": "- support_tickets = 57 in the last hour\n- rollback_time = 12 minutes\n- error_rate_now = 2.31 % of requests",
+   "summary": "I would roll back: it takes only 12 minutes, while waiting leaves shoppers exposed to an error rate of 2.31 % of requests, with 57 support tickets in the last hour. The sheet gives no error rate or ticket volume from before the release, so I can't confirm release 42 is the cause, and it doesn't say whether the rollback carries risks such as data changes that can't be undone. I'd check those two points right before starting, but the short rollback makes acting look cheaper than waiting.",
+   "claims": [
+    [
+     "rollback_time",
+     12.0
+    ],
+    [
+     "error_rate_now",
+     2.31
+    ],
+    [
+     "support_tickets",
+     57.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "rules",
+   "example": "rollback",
+   "analyst": "operations",
+   "sheet": "- support_tickets = 57 in the last hour\n- rollback_time = 12 minutes\n- error_rate_now = 2.31 % of requests",
+   "summary": "I would roll back: it takes 12 minutes, a short and bounded cost, while waiting leaves customers exposed to a 2.31 % error rate and a support queue that took 57 tickets in the last hour. My confidence is limited because the sheet gives no error rate or ticket level from before the release, so it does not prove release 42 is the cause. It also doesn't say whether the rollback is safe, for example whether the release changed the database, so I would confirm that before starting.",
+   "claims": [
+    [
+     "rollback_time",
+     12.0
+    ],
+    [
+     "error_rate_now",
+     2.31
+    ],
+    [
+     "support_tickets",
+     57.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "rules",
+   "example": "rollback",
+   "analyst": "operations",
+   "sheet": "- support_tickets = 57 in the last hour\n- rollback_time = 12 minutes\n- error_rate_now = 2.31 % of requests",
+   "summary": "I would roll back: it takes 12 minutes, a short and bounded cost, while waiting leaves shoppers exposed to an error rate of 2.31 % of requests, with 57 support tickets in the last hour. The sheet gives no error rate or ticket volume from before the release, so I can't confirm that release 42 caused this. It also doesn't say whether the rollback is safe for data or migrations, so I would check that first.",
+   "claims": [
+    [
+     "rollback_time",
+     12.0
+    ],
+    [
+     "error_rate_now",
+     2.31
+    ],
+    [
+     "support_tickets",
+     57.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "rules",
+   "example": "rollback",
+   "analyst": "operations",
+   "sheet": "- support_tickets = 57 in the last hour\n- rollback_time = 12 minutes\n- error_rate_now = 2.31 % of requests",
+   "summary": "I would roll back: it takes 12 minutes, a short and bounded cost, while waiting leaves shoppers exposed to an error rate of 2.31 % of requests, with 57 support tickets in the last hour. My confidence is limited because the sheet gives no error rate or ticket volume from before the release, so it doesn't show that release 42 caused this. It also doesn't say whether the rollback carries risks such as data changes that can't be undone, which I would check before starting.",
+   "claims": [
+    [
+     "rollback_time",
+     12.0
+    ],
+    [
+     "error_rate_now",
+     2.31
+    ],
+    [
+     "support_tickets",
+     57.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "rules",
+   "example": "library",
+   "analyst": "visitors",
+   "sheet": "- visits_per_day = 1250 people\n- visits_last_hour = 184 people\n- survey_in_favor = 61 % of members\n- survey_answers = 312 members",
+   "summary": "Library users have good reason to want later hours: 61 % of members in the survey are in favor, and 184 people still visit in the last hour before the 7 pm close. The survey rests on 312 answers, and the sheet doesn't say how those members were chosen or how many would actually come between 7 and 10 pm. It also gives nothing on cost or staffing, so I support the later closing but not with full certainty.",
+   "claims": [
+    [
+     "survey_in_favor",
+     61.0
+    ],
+    [
+     "visits_last_hour",
+     184.0
+    ],
+    [
+     "survey_answers",
+     312.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "rules",
+   "example": "library",
+   "analyst": "visitors",
+   "sheet": "- visits_per_day = 1250 people\n- visits_last_hour = 184 people\n- survey_in_favor = 61 % of members\n- survey_answers = 312 members",
+   "summary": "Library users should get the later hours: 61 % of members are in favor, in a survey with 312 answers, and 184 people still visit in the last hour before the 7 pm close. That suggests people want evening access, though last-hour visits don't prove they would stay until 10 pm. The sheet says nothing about costs, staffing or expected visits after 7 pm, so a trial period would be a sensible way to start.",
+   "claims": [
+    [
+     "survey_in_favor",
+     61.0
+    ],
+    [
+     "survey_answers",
+     312.0
+    ],
+    [
+     "visits_last_hour",
+     184.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "rules",
+   "example": "library",
+   "analyst": "visitors",
+   "sheet": "- visits_per_day = 1250 people\n- visits_last_hour = 184 people\n- survey_in_favor = 61 % of members\n- survey_answers = 312 members",
+   "summary": "Library users should get the longer hours: 61% of members surveyed are in favor, based on 312 answers, and 184 people are still visiting in the last hour before the 7 pm close. That suggests real demand at the end of the day, though it doesn't prove people would stay until 10 pm. The sheet says nothing about staffing costs, expected late-evening visits or how the survey members were chosen, so my confidence is moderate.",
+   "claims": [
+    [
+     "survey_in_favor",
+     61.0
+    ],
+    [
+     "survey_answers",
+     312.0
+    ],
+    [
+     "visits_last_hour",
+     184.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "rules",
+   "example": "library",
+   "analyst": "visitors",
+   "sheet": "- visits_per_day = 1250 people\n- visits_last_hour = 184 people\n- survey_in_favor = 61 % of members\n- survey_answers = 312 members",
+   "summary": "Library users have asked for this: 61 % of members are in favor in a survey with 312 answers, and 184 people still visit in the last hour before the 7 pm close. Later hours would help people who work or study during the day. The sheet does not say what staying open would cost, how many people would come after 7 pm, or how well the survey represents all users, so a trial period would be a sensible way to start.",
+   "claims": [
+    [
+     "survey_in_favor",
+     61.0
+    ],
+    [
+     "survey_answers",
+     312.0
+    ],
+    [
+     "visits_last_hour",
+     184.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "rules",
+   "example": "library",
+   "analyst": "visitors",
+   "sheet": "- visits_per_day = 1250 people\n- visits_last_hour = 184 people\n- survey_in_favor = 61 % of members\n- survey_answers = 312 members",
+   "summary": "Library users should get the later hours: 61% of members in the survey are in favor, and 184 people still visit in the last hour before the 7 pm close, which suggests people want the building in the evening. The survey drew answers from 312 members, and the sheet doesn't say how they were chosen or how many members there are, so the support may not be representative. The sheet also has nothing on staffing costs or on how many people would actually come between 7 pm and 10 pm, which limits my confidence.",
+   "claims": [
+    [
+     "survey_in_favor",
+     61.0
+    ],
+    [
+     "visits_last_hour",
+     184.0
+    ],
+    [
+     "survey_answers",
+     312.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "rules",
+   "example": "library",
+   "analyst": "visitors",
+   "sheet": "- visits_per_day = 1250 people\n- visits_last_hour = 184 people\n- survey_in_favor = 61 % of members\n- survey_answers = 312 members",
+   "summary": "Library users back this: 61 % of members are in favor, based on 312 survey answers, and 184 people still visit in the last hour before the 7 pm closing. That suggests people want the library in the evening, when those with work or school in the day can come. The sheet does not say how many people would come between 7 pm and 10 pm, what it would cost, or how members were chosen for the survey, so my support is firm but not certain.",
+   "claims": [
+    [
+     "survey_in_favor",
+     61.0
+    ],
+    [
+     "survey_answers",
+     312.0
+    ],
+    [
+     "visits_last_hour",
+     184.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "rules",
+   "example": "library",
+   "analyst": "finance",
+   "sheet": "- extra_staff_cost = 6400 dollars a month\n- budget_left = 21500 dollars this year",
+   "summary": "Staying open until 10 pm adds 6400 dollars in staff cost every month, while only 21500 dollars is left in the budget this year, so the money would run out well before a full year of later hours. The sheet doesn't say how many months the remaining budget must cover, how many people would use the late hours, or whether new funding is available. Without that, I can't support an open-ended monthly commitment.",
+   "claims": [
+    [
+     "extra_staff_cost",
+     6400.0
+    ],
+    [
+     "budget_left",
+     21500.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "rules",
+   "example": "library",
+   "analyst": "finance",
+   "sheet": "- extra_staff_cost = 6400 dollars a month\n- budget_left = 21500 dollars this year",
+   "summary": "Staying open until 10 pm would add 6400 dollars a month in staff cost, a recurring expense, while only 21500 dollars is left in the budget this year. That money would not cover a full year of later hours, and it would leave little room for anything else. The sheet says nothing about evening demand, other running costs or new funding, so I can't support the change without that information.",
+   "claims": [
+    [
+     "extra_staff_cost",
+     6400.0
+    ],
+    [
+     "budget_left",
+     21500.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "rules",
+   "example": "library",
+   "analyst": "finance",
+   "sheet": "- extra_staff_cost = 6400 dollars a month\n- budget_left = 21500 dollars this year",
+   "summary": "Staying open until 10 pm would add 6400 dollars in staff cost every month, while only 21500 dollars is left in the budget this year, so a permanent change would put heavy pressure on our funds. The sheet doesn't say how many months that budget must cover, how many people would use the later hours, or whether other funding is available. Without that information, I can't support taking on a recurring cost.",
+   "claims": [
+    [
+     "extra_staff_cost",
+     6400.0
+    ],
+    [
+     "budget_left",
+     21500.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "rules",
+   "example": "library",
+   "analyst": "finance",
+   "sheet": "- extra_staff_cost = 6400 dollars a month\n- budget_left = 21500 dollars this year",
+   "summary": "Staying open until 10 pm would add 6400 dollars in staff cost every month, while the library has only 21500 dollars left for the year, and a recurring cost of that size would use up the budget well before a full year is out. The sheet says nothing about how many people would use the late hours, any new funding, or how many months the remaining budget must cover. Without that, I can't support the change as proposed.",
+   "claims": [
+    [
+     "extra_staff_cost",
+     6400.0
+    ],
+    [
+     "budget_left",
+     21500.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "rules",
+   "example": "library",
+   "analyst": "finance",
+   "sheet": "- extra_staff_cost = 6400 dollars a month\n- budget_left = 21500 dollars this year",
+   "summary": "Staying open until 10 pm would add 6400 dollars a month in staff costs, while only 21500 dollars is left in the budget this year, so the library could not keep the later hours going for a full year on that money alone. The sheet says nothing about how many people would use the late hours, or about any new funding or other running costs, so I can't see a benefit that justifies the risk. I would reconsider if a lasting source of funding were found.",
+   "claims": [
+    [
+     "extra_staff_cost",
+     6400.0
+    ],
+    [
+     "budget_left",
+     21500.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "rules",
+   "example": "library",
+   "analyst": "finance",
+   "sheet": "- extra_staff_cost = 6400 dollars a month\n- budget_left = 21500 dollars this year",
+   "summary": "Staying open until 10 pm would add 6400 dollars in staff cost every month, while only 21500 dollars is left in the budget this year, so a permanent change would put heavy, recurring pressure on a limited one-time balance. The sheet doesn't say how many people would use the late hours, whether new funding is coming, or what other costs the remaining budget must cover. Without that, I can't support the commitment.",
+   "claims": [
+    [
+     "extra_staff_cost",
+     6400.0
+    ],
+    [
+     "budget_left",
+     21500.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "rules",
+   "example": "library",
+   "analyst": "staff",
+   "sheet": "- visits_last_hour = 184 people\n- extra_staff_cost = 6400 dollars a month",
+   "summary": "The people who would work until 10 pm would give up their evenings and travel home late, and the sheet doesn't say whether the 6400 dollars a month covers new hires, late-shift pay or security, or just stretches the current staff. The 184 visits in the last hour show the library is busy near closing, but not how many people would come after 7 pm. We could reconsider if shifts were voluntary, fairly paid and safely staffed, but nothing here promises that.",
+   "claims": [
+    [
+     "visits_last_hour",
+     184.0
+    ],
+    [
+     "extra_staff_cost",
+     6400.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "rules",
+   "example": "library",
+   "analyst": "staff",
+   "sheet": "- visits_last_hour = 184 people\n- extra_staff_cost = 6400 dollars a month",
+   "summary": "Speaking for the staff who would work the late shift, I am against staying open until 10 pm as proposed. The 184 visits in the last hour show real demand near closing, but the sheet doesn't say how many people would come later, or whether the 6400 dollars a month covers enough staff, late-shift pay, security and a safe trip home. If those terms were settled with staff and the shifts were voluntary, our view could change.",
+   "claims": [
+    [
+     "visits_last_hour",
+     184.0
+    ],
+    [
+     "extra_staff_cost",
+     6400.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "rules",
+   "example": "library",
+   "analyst": "staff",
+   "sheet": "- visits_last_hour = 184 people\n- extra_staff_cost = 6400 dollars a month",
+   "summary": "Staff would give up their evenings until 10 pm, and the sheet doesn't say whether the 6400 dollars a month pays for new hires, a late-shift premium or safe staffing levels, or whether anyone has asked the workers. The 184 visits in the last hour show real demand around closing time, but not how many people would come later in the evening. We could support a later close if shifts were voluntary, fairly paid and never worked alone.",
+   "claims": [
+    [
+     "visits_last_hour",
+     184.0
+    ],
+    [
+     "extra_staff_cost",
+     6400.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "rules",
+   "example": "library",
+   "analyst": "staff",
+   "sheet": "- visits_last_hour = 184 people\n- extra_staff_cost = 6400 dollars a month",
+   "summary": "Speaking for the staff who would work until 10 pm, we oppose this as proposed: the sheet budgets 6400 dollars a month in extra staff cost but doesn't say how many people that covers, what they'd be paid, or whether late shifts would be voluntary and safely staffed. The 184 visits in the last hour show the library is well used near closing, but not that people would come later in the evening. We could change our view if there were evidence of late demand and firm terms on staffing, pay and getting home safely.",
+   "claims": [
+    [
+     "visits_last_hour",
+     184.0
+    ],
+    [
+     "extra_staff_cost",
+     6400.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "rules",
+   "example": "library",
+   "analyst": "staff",
+   "sheet": "- visits_last_hour = 184 people\n- extra_staff_cost = 6400 dollars a month",
+   "summary": "Speaking for the staff who would work until 10 pm, I am against this as proposed: the sheet budgets 6400 dollars a month for extra staff but does not say how many people that covers, what they would be paid, or whether late shifts would be voluntary and safely staffed. The 184 people visiting in the last hour show real demand around closing time today, but not that they would stay or come later in the evening. Clear answers on staffing levels, safety and choice of shifts could change our view.",
+   "claims": [
+    [
+     "extra_staff_cost",
+     6400.0
+    ],
+    [
+     "visits_last_hour",
+     184.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "rules",
+   "example": "library",
+   "analyst": "staff",
+   "sheet": "- visits_last_hour = 184 people\n- extra_staff_cost = 6400 dollars a month",
+   "summary": "The people who would work until 10 pm carry the late nights, the trips home and the lost evenings, and the sheet doesn't say whether they agreed to it, how many would be on shift, or whether the 6400 dollars a month covers fair late pay and security. The 184 visits in the last hour show real demand near the current 7 pm closing, but they don't tell us how many people would come later in the evening. We would reconsider if shifts were voluntary, properly paid and safely staffed.",
+   "claims": [
+    [
+     "visits_last_hour",
+     184.0
+    ],
+    [
+     "extra_staff_cost",
+     6400.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "rules",
+   "example": "smaller-model",
+   "analyst": "quality",
+   "sheet": "- rating_large = 4.4 out of five\n- rating_small = 4.1 out of five\n- handoff_large = 14 % of chats passed to a person\n- handoff_small = 19 % of chats passed to a person",
+   "summary": "Customers are helped less well on the smaller model: they rate it 4.1 out of five against 4.4 for the large one, and 19% of chats get passed to a person against 14%. Both measures point the same way, so on customer help alone the bot should stay on the large model. The sheet doesn't give sample sizes, resolution rates, response speed or cost, so I can't tell how firm the gap is or whether faster replies would offset it.",
+   "claims": [
+    [
+     "rating_large",
+     4.4
+    ],
+    [
+     "rating_small",
+     4.1
+    ],
+    [
+     "handoff_large",
+     14.0
+    ],
+    [
+     "handoff_small",
+     19.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "rules",
+   "example": "smaller-model",
+   "analyst": "quality",
+   "sheet": "- rating_large = 4.4 out of five\n- rating_small = 4.1 out of five\n- handoff_large = 14 % of chats passed to a person\n- handoff_small = 19 % of chats passed to a person",
+   "summary": "Customers are helped less well on the smaller model: they rate it 4.1 out of five against 4.4 for the large one, and it passes 19 % of chats to a person against 14 %. Both measures point the same way, so on customer help alone I would stay with the large model. The sheet doesn't give the number of chats tested, whether issues were actually resolved, or cost and speed, so I can't tell how firm the gap is or whether faster replies would offset it.",
+   "claims": [
+    [
+     "rating_large",
+     4.4
+    ],
+    [
+     "rating_small",
+     4.1
+    ],
+    [
+     "handoff_large",
+     14.0
+    ],
+    [
+     "handoff_small",
+     19.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "rules",
+   "example": "smaller-model",
+   "analyst": "quality",
+   "sheet": "- rating_large = 4.4 out of five\n- rating_small = 4.1 out of five\n- handoff_large = 14 % of chats passed to a person\n- handoff_small = 19 % of chats passed to a person",
+   "summary": "Customers are helped less well on the smaller model: they rate it 4.1 out of five against 4.4 for the large one, and 19 % of chats get passed to a person instead of 14 %. Both measures point the same way, so from the customer's side I would stay with the large model. The sheet doesn't give sample sizes, response times or how well handed-off chats end, so I can't rule out noise or a speed benefit that would offset this.",
+   "claims": [
+    [
+     "rating_large",
+     4.4
+    ],
+    [
+     "rating_small",
+     4.1
+    ],
+    [
+     "handoff_large",
+     14.0
+    ],
+    [
+     "handoff_small",
+     19.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "rules",
+   "example": "smaller-model",
+   "analyst": "quality",
+   "sheet": "- rating_large = 4.4 out of five\n- rating_small = 4.1 out of five\n- handoff_large = 14 % of chats passed to a person\n- handoff_small = 19 % of chats passed to a person",
+   "summary": "Customers are helped less well on the smaller model: they rate it 4.1 out of five against 4.4 for the large one, and it passes 19 % of chats to a person against 14 %. Both measures point the same way, so more people would get a weaker answer or have to start again with a person. The sheet doesn't give sample sizes, wait times or whether problems were actually solved, which limits my confidence.",
+   "claims": [
+    [
+     "rating_large",
+     4.4
+    ],
+    [
+     "rating_small",
+     4.1
+    ],
+    [
+     "handoff_large",
+     14.0
+    ],
+    [
+     "handoff_small",
+     19.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "rules",
+   "example": "smaller-model",
+   "analyst": "quality",
+   "sheet": "- rating_large = 4.4 out of five\n- rating_small = 4.1 out of five\n- handoff_large = 14 % of chats passed to a person\n- handoff_small = 19 % of chats passed to a person",
+   "summary": "Customers are helped less well by the smaller model on both measures: they rate it 4.1 out of five against 4.4 for the large one, and it passes 19 % of chats to a person against 14 %. That means more customers leave the bot without an answer and have to continue with someone else. The sheet doesn't give sample sizes, wait times, or how well handed-off chats end, so I can't say how firm the gap is or how much those handoffs hurt.",
+   "claims": [
+    [
+     "rating_large",
+     4.4
+    ],
+    [
+     "rating_small",
+     4.1
+    ],
+    [
+     "handoff_large",
+     14.0
+    ],
+    [
+     "handoff_small",
+     19.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "rules",
+   "example": "smaller-model",
+   "analyst": "quality",
+   "sheet": "- rating_large = 4.4 out of five\n- rating_small = 4.1 out of five\n- handoff_large = 14 % of chats passed to a person\n- handoff_small = 19 % of chats passed to a person",
+   "summary": "Customers are helped less well on the smaller model: they rate it 4.1 out of five against 4.4 for the large one, and 19 % of chats are passed to a person against 14 %. Both measures point the same way, so I oppose the move on customer help alone. The sheet doesn't give the number of chats tested, whether issues were actually resolved, or cost and speed, so I can't rule out noise or an offsetting benefit such as faster replies.",
+   "claims": [
+    [
+     "rating_large",
+     4.4
+    ],
+    [
+     "rating_small",
+     4.1
+    ],
+    [
+     "handoff_large",
+     14.0
+    ],
+    [
+     "handoff_small",
+     19.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "rules",
+   "example": "smaller-model",
+   "analyst": "cost",
+   "sheet": "- cost_large = 11.5 dollars per thousand chats\n- cost_small = 3.2 dollars per thousand chats\n- chats_per_month = 86000 chats",
+   "summary": "On running cost, the case for moving is strong: the small model costs 3.2 dollars per thousand chats against 11.5 for the large one, and at 86000 chats per month that gap recurs at real volume. My confidence is held back because the sheet has nothing on answer quality, resolution rate or escalations to human staff, and worse results there could eat into the savings.",
+   "claims": [
+    [
+     "cost_large",
+     11.5
+    ],
+    [
+     "cost_small",
+     3.2
+    ],
+    [
+     "chats_per_month",
+     86000.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "rules",
+   "example": "smaller-model",
+   "analyst": "cost",
+   "sheet": "- cost_large = 11.5 dollars per thousand chats\n- cost_small = 3.2 dollars per thousand chats\n- chats_per_month = 86000 chats",
+   "summary": "On running cost, the smaller model is clearly cheaper: 3.2 dollars per thousand chats against 11.5 for the large one, and at 86000 chats per month that gap recurs on a sizeable volume. The sheet has nothing on answer quality, resolution rate or escalations to human staff, so I can't rule out that worse answers would eat into the saving. That gap is what holds my confidence down.",
+   "claims": [
+    [
+     "cost_large",
+     11.5
+    ],
+    [
+     "cost_small",
+     3.2
+    ],
+    [
+     "chats_per_month",
+     86000.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "rules",
+   "example": "smaller-model",
+   "analyst": "cost",
+   "sheet": "- cost_large = 11.5 dollars per thousand chats\n- cost_small = 3.2 dollars per thousand chats\n- chats_per_month = 86000 chats",
+   "summary": "On running cost, the smaller model is clearly cheaper: 3.2 dollars per thousand chats against 11.5 for the large one, and at 86000 chats a month that gap recurs at real volume. The sheet says both models were tested but gives no quality figures, such as resolution or escalation rates, so I can't rule out that weaker answers would push cost elsewhere. That gap is what holds my confidence down.",
+   "claims": [
+    [
+     "cost_large",
+     11.5
+    ],
+    [
+     "cost_small",
+     3.2
+    ],
+    [
+     "chats_per_month",
+     86000.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "rules",
+   "example": "smaller-model",
+   "analyst": "cost",
+   "sheet": "- cost_large = 11.5 dollars per thousand chats\n- cost_small = 3.2 dollars per thousand chats\n- chats_per_month = 86000 chats",
+   "summary": "On running cost, the smaller model is clearly the better choice: it costs 3.2 dollars per thousand chats against 11.5 for the large one, and at 86000 chats per month that gap recurs every month. The sheet has nothing on answer quality, resolution rate or escalations to human agents, so I can't rule out that weaker answers would push costs elsewhere. That gap is what holds my confidence back.",
+   "claims": [
+    [
+     "cost_large",
+     11.5
+    ],
+    [
+     "cost_small",
+     3.2
+    ],
+    [
+     "chats_per_month",
+     86000.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "rules",
+   "example": "smaller-model",
+   "analyst": "cost",
+   "sheet": "- cost_large = 11.5 dollars per thousand chats\n- cost_small = 3.2 dollars per thousand chats\n- chats_per_month = 86000 chats",
+   "summary": "On running cost, the smaller model is clearly cheaper: 3.2 dollars per thousand chats against 11.5 for the large one, and at 86000 chats per month that gap recurs at real volume. The sheet has nothing on answer quality, escalations to human agents or switching costs, any of which could eat into the saving, so my support is on cost grounds and depends on those being checked.",
+   "claims": [
+    [
+     "cost_large",
+     11.5
+    ],
+    [
+     "cost_small",
+     3.2
+    ],
+    [
+     "chats_per_month",
+     86000.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "rules",
+   "example": "smaller-model",
+   "analyst": "cost",
+   "sheet": "- cost_large = 11.5 dollars per thousand chats\n- cost_small = 3.2 dollars per thousand chats\n- chats_per_month = 86000 chats",
+   "summary": "On running cost, the smaller model is clearly cheaper: 3.2 dollars per thousand chats against 11.5 for the large one, and the bot handles 86000 chats per month, so the saving recurs at real volume. The fact sheet says nothing about answer quality, resolution or escalation rates, so I can't rule out that worse answers would push costs elsewhere, and that is what holds my confidence back.",
+   "claims": [
+    [
+     "cost_large",
+     11.5
+    ],
+    [
+     "cost_small",
+     3.2
+    ],
+    [
+     "chats_per_month",
+     86000.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "rules",
+   "example": "smaller-model",
+   "analyst": "support",
+   "sheet": "- handoff_large = 14 % of chats passed to a person\n- handoff_small = 19 % of chats passed to a person\n- chats_per_month = 86000 chats",
+   "summary": "I'm against the move: the smaller model passes 19% of chats to a person, compared with 14% on the large model, and across 86,000 chats a month that extra load lands on my team. The sheet doesn't give the cost savings, my team's spare capacity, the cost of a handled chat or customer satisfaction, so I can't rule out that the savings would pay for more staff. I'd reconsider if those figures showed the added handoffs were funded and staffed.",
+   "claims": [
+    [
+     "handoff_large",
+     14.0
+    ],
+    [
+     "handoff_small",
+     19.0
+    ],
+    [
+     "chats_per_month",
+     86000.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "rules",
+   "example": "smaller-model",
+   "analyst": "support",
+   "sheet": "- handoff_large = 14 % of chats passed to a person\n- handoff_small = 19 % of chats passed to a person\n- chats_per_month = 86000 chats",
+   "summary": "I'm against the move: the smaller model passes 19 % of chats to a person, against 14 % for the larger one, and at 86000 chats per month that means a clearly heavier load on my team. The sheet doesn't give the cost of either model, the cost of a handled chat, my team's spare capacity or customer satisfaction, so I can't rule out that savings would outweigh the extra work. I would reconsider if those figures showed the savings cover the added staffing.",
+   "claims": [
+    [
+     "handoff_large",
+     14.0
+    ],
+    [
+     "handoff_small",
+     19.0
+    ],
+    [
+     "chats_per_month",
+     86000.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "rules",
+   "example": "smaller-model",
+   "analyst": "support",
+   "sheet": "- handoff_large = 14 % of chats passed to a person\n- handoff_small = 19 % of chats passed to a person\n- chats_per_month = 86000 chats",
+   "summary": "I'm against the move: in testing, the smaller model passed 19% of chats to a person, against 14% for the large one, and at 86000 chats per month that extra load lands on my team. The sheet says nothing about cost savings, staffing capacity, customer satisfaction or how well each model resolves the chats it keeps, so I can't rule out that the savings would pay for more people. I'd reconsider if those figures showed the added handoffs were funded and staffed.",
+   "claims": [
+    [
+     "handoff_large",
+     14.0
+    ],
+    [
+     "handoff_small",
+     19.0
+    ],
+    [
+     "chats_per_month",
+     86000.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "rules",
+   "example": "smaller-model",
+   "analyst": "support",
+   "sheet": "- handoff_large = 14 % of chats passed to a person\n- handoff_small = 19 % of chats passed to a person\n- chats_per_month = 86000 chats",
+   "summary": "I'm against the move: in testing, the smaller model passed 19 % of chats to a person, against 14 % for the larger one, and at 86000 chats per month that means a clearly heavier load on my team. The sheet says nothing about cost savings, team capacity, handling time or customer satisfaction, so I can't tell whether cheaper running costs would pay for the extra human work. I'd reconsider if those figures showed a net gain and the added staffing was funded first.",
+   "claims": [
+    [
+     "handoff_large",
+     14.0
+    ],
+    [
+     "handoff_small",
+     19.0
+    ],
+    [
+     "chats_per_month",
+     86000.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "rules",
+   "example": "smaller-model",
+   "analyst": "support",
+   "sheet": "- handoff_large = 14 % of chats passed to a person\n- handoff_small = 19 % of chats passed to a person\n- chats_per_month = 86000 chats",
+   "summary": "The smaller model passes 19% of chats to a person, against 14% on the larger one, and at 86000 chats per month that gap lands on my team as a heavier queue. The sheet says nothing about model cost, staffing capacity, cost per handoff or customer satisfaction, so I can't tell whether any savings would cover the extra human work. I would reconsider if those figures showed the move pays for the added handoffs.",
+   "claims": [
+    [
+     "handoff_large",
+     14.0
+    ],
+    [
+     "handoff_small",
+     19.0
+    ],
+    [
+     "chats_per_month",
+     86000.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "rules",
+   "example": "smaller-model",
+   "analyst": "support",
+   "sheet": "- handoff_large = 14 % of chats passed to a person\n- handoff_small = 19 % of chats passed to a person\n- chats_per_month = 86000 chats",
+   "summary": "The smaller model passes 19% of chats to a person, against 14% for the large one, and across 86000 chats per month that is a clear rise in work for my team. The sheet says nothing about cost savings, team capacity, wait times or answer quality, so I can't see what would offset that load. I would reconsider if savings were shown to cover the extra staffing.",
+   "claims": [
+    [
+     "handoff_large",
+     14.0
+    ],
+    [
+     "handoff_small",
+     19.0
+    ],
+    [
+     "chats_per_month",
+     86000.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "no rules",
+   "example": "rollback",
+   "analyst": "reliability",
+   "sheet": "- error_rate_before = 0.41 % of requests\n- error_rate_now = 2.31 % of requests\n- p95_latency_before = 310 ms\n- p95_latency_now = 842 ms",
+   "summary": "Roll back release 42. Within an hour the error rate rose from 0.41% to 2.31% of requests (about 5.6 times higher) and p95 latency went from 310 ms to 842 ms (about 2.7 times slower), so both server health signals got sharply worse together. The timing points strongly to the release but does not prove it; a traffic spike, an outside dependency or a hard-to-reverse database change would be the main reasons to reconsider.",
+   "claims": [
+    [
+     "error_rate_before",
+     0.41
+    ],
+    [
+     "error_rate_now",
+     2.31
+    ],
+    [
+     "p95_latency_before",
+     310.0
+    ],
+    [
+     "p95_latency_now",
+     842.0
+    ]
+   ],
+   "problems": [
+    "unchecked_number: 5.6 matches nothing on the fact sheet",
+    "unchecked_number: 2.7 matches nothing on the fact sheet"
+   ],
+   "failed": ""
+  },
+  {
+   "condition": "no rules",
+   "example": "rollback",
+   "analyst": "reliability",
+   "sheet": "- error_rate_before = 0.41 % of requests\n- error_rate_now = 2.31 % of requests\n- p95_latency_before = 310 ms\n- p95_latency_now = 842 ms",
+   "summary": "Roll back release 42. Within one hour the error rate rose from 0.41 % to 2.31 % of requests, and p95 latency went from 310 ms to 842 ms, so both health signals got much worse together right after the release. The timing points strongly to the release but does not prove it, and the sheet does not say whether a rollback is safe (for example, database migrations), so check that first.",
+   "claims": [
+    [
+     "error_rate_before",
+     0.41
+    ],
+    [
+     "error_rate_now",
+     2.31
+    ],
+    [
+     "p95_latency_before",
+     310.0
+    ],
+    [
+     "p95_latency_now",
+     842.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "no rules",
+   "example": "rollback",
+   "analyst": "reliability",
+   "sheet": "- error_rate_before = 0.41 % of requests\n- error_rate_now = 2.31 % of requests\n- p95_latency_before = 310 ms\n- p95_latency_now = 842 ms",
+   "summary": "Roll back release 42. One hour after the release, the error rate has risen from 0.41% to 2.31% of requests and p95 latency from 310 ms to 842 ms, so both errors and speed are clearly worse. The timing points to the release but does not prove it, so check for a traffic spike or dependency fault, and confirm the rollback is safe for any data changes.",
+   "claims": [
+    [
+     "error_rate_before",
+     0.41
+    ],
+    [
+     "error_rate_now",
+     2.31
+    ],
+    [
+     "p95_latency_before",
+     310.0
+    ],
+    [
+     "p95_latency_now",
+     842.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "no rules",
+   "example": "rollback",
+   "analyst": "reliability",
+   "sheet": "- error_rate_before = 0.41 % of requests\n- error_rate_now = 2.31 % of requests\n- p95_latency_before = 310 ms\n- p95_latency_now = 842 ms",
+   "summary": "Roll back release 42. Within an hour of the release, the error rate rose from 0.41 % to 2.31 % of requests and p95 latency went from 310 ms to 842 ms, so both health signals got much worse together. The timing points to the release but does not prove it; rolling back is the quickest way to restore service and test that, provided the release has no irreversible data migration.",
+   "claims": [
+    [
+     "error_rate_before",
+     0.41
+    ],
+    [
+     "error_rate_now",
+     2.31
+    ],
+    [
+     "p95_latency_before",
+     310.0
+    ],
+    [
+     "p95_latency_now",
+     842.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "no rules",
+   "example": "rollback",
+   "analyst": "reliability",
+   "sheet": "- error_rate_before = 0.41 % of requests\n- error_rate_now = 2.31 % of requests\n- p95_latency_before = 310 ms\n- p95_latency_now = 842 ms",
+   "summary": "Roll back release 42. Within an hour of the release, the error rate rose from 0.41 % to 2.31 % of requests and p95 latency rose from 310 ms to 842 ms, so both health signals worsened sharply at the same time. The timing points to the release but does not prove it is the cause; rolling back is the quickest way to protect shoppers while we investigate, provided the release has no irreversible data changes.",
+   "claims": [
+    [
+     "error_rate_before",
+     0.41
+    ],
+    [
+     "error_rate_now",
+     2.31
+    ],
+    [
+     "p95_latency_before",
+     310.0
+    ],
+    [
+     "p95_latency_now",
+     842.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "no rules",
+   "example": "rollback",
+   "analyst": "reliability",
+   "sheet": "- error_rate_before = 0.41 % of requests\n- error_rate_now = 2.31 % of requests\n- p95_latency_before = 310 ms\n- p95_latency_now = 842 ms",
+   "summary": "Roll back release 42. One hour in, the error rate has risen from 0.41% to 2.31% of requests (about 5.6 times) and p95 latency from 310 ms to 842 ms (about 2.7 times), so both server health signals got sharply worse together. The timing points to the release but does not prove it; the main caveat is to check that the rollback is safe, for example that no irreversible database migration shipped with it.",
+   "claims": [
+    [
+     "error_rate_before",
+     0.41
+    ],
+    [
+     "error_rate_now",
+     2.31
+    ],
+    [
+     "p95_latency_before",
+     310.0
+    ],
+    [
+     "p95_latency_now",
+     842.0
+    ]
+   ],
+   "problems": [
+    "unchecked_number: 5.6 matches nothing on the fact sheet",
+    "unchecked_number: 2.7 matches nothing on the fact sheet"
+   ],
+   "failed": ""
+  },
+  {
+   "condition": "no rules",
+   "example": "rollback",
+   "analyst": "product",
+   "sheet": "- checkout_rate_before = 3.9 % of visits\n- checkout_rate_now = 3.6 % of visits",
+   "summary": "Checkout rate fell from 3.9% to 3.6% of visits in the hour after release 42, which is roughly one in thirteen orders lost if the drop is real. I lean towards rolling back because lost sales add up every hour. My confidence is modest: one hour is a short window, and the sheet gives no visit count or normal hourly swing, so this could be noise.",
+   "claims": [
+    [
+     "checkout_rate_before",
+     3.9
+    ],
+    [
+     "checkout_rate_now",
+     3.6
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "no rules",
+   "example": "rollback",
+   "analyst": "product",
+   "sheet": "- checkout_rate_before = 3.9 % of visits\n- checkout_rate_now = 3.6 % of visits",
+   "summary": "Checkout fell from 3.9 % to 3.6 % of visits in the first hour after release 42, which means roughly one in thirteen orders is being lost if the drop is real. I lean towards rolling back, because shoppers who abandon a checkout often do not return. My confidence is modest: this is a single hour, and the sheet gives no visit count or normal hourly variation, so the dip could be noise.",
+   "claims": [
+    [
+     "checkout_rate_before",
+     3.9
+    ],
+    [
+     "checkout_rate_now",
+     3.6
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "no rules",
+   "example": "rollback",
+   "analyst": "product",
+   "sheet": "- checkout_rate_before = 3.9 % of visits\n- checkout_rate_now = 3.6 % of visits",
+   "summary": "Checkout fell from 3.9 % to 3.6 % of visits in the hour after release 42, which is roughly one in thirteen orders lost if it holds. I lean towards rolling back because lost sales are hard to win back, while a release can usually be shipped again. My confidence is modest: this is one hour of data, and without visit counts or the normal hourly swing I cannot rule out chance or time of day.",
+   "claims": [
+    [
+     "checkout_rate_before",
+     3.9
+    ],
+    [
+     "checkout_rate_now",
+     3.6
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "no rules",
+   "example": "rollback",
+   "analyst": "product",
+   "sheet": "- checkout_rate_before = 3.9 % of visits\n- checkout_rate_now = 3.6 % of visits",
+   "summary": "Checkout fell from 3.9 % to 3.6 % of visits in the hour after release 42, which means roughly one in thirteen orders is being lost if the drop is real. I lean towards rolling back because lost shoppers often do not return, but my confidence is modest: one hour is a short window, and the sheet gives no visit count or normal hourly swing to rule out chance.",
+   "claims": [
+    [
+     "checkout_rate_before",
+     3.9
+    ],
+    [
+     "checkout_rate_now",
+     3.6
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "no rules",
+   "example": "rollback",
+   "analyst": "product",
+   "sheet": "- checkout_rate_before = 3.9 % of visits\n- checkout_rate_now = 3.6 % of visits",
+   "summary": "Checkout rate fell from 3.9% to 3.6% of visits in the hour after release 42, which is about one in thirteen orders lost if it holds. I lean towards rolling back, because lost sales add up while we investigate. My confidence is modest: one hour is a short window, and the sheet gives no visit count or normal hourly swing, so this could be noise or time of day.",
+   "claims": [
+    [
+     "checkout_rate_before",
+     3.9
+    ],
+    [
+     "checkout_rate_now",
+     3.6
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "no rules",
+   "example": "rollback",
+   "analyst": "product",
+   "sheet": "- checkout_rate_before = 3.9 % of visits\n- checkout_rate_now = 3.6 % of visits",
+   "summary": "Checkout fell from 3.9% to 3.6% of visits in the first hour after release 42, a relative drop of about 8% in shoppers completing a purchase, so I lean towards rolling back to protect sales. My confidence is modest because this is one hour of data with no visit count, so the dip could be normal noise or a time-of-day effect. Visit volume, or the same hour on a prior day, would settle it.",
+   "claims": [
+    [
+     "checkout_rate_before",
+     3.9
+    ],
+    [
+     "checkout_rate_now",
+     3.6
+    ]
+   ],
+   "problems": [
+    "unchecked_number: 8 matches nothing on the fact sheet"
+   ],
+   "failed": ""
+  },
+  {
+   "condition": "no rules",
+   "example": "rollback",
+   "analyst": "operations",
+   "sheet": "- support_tickets = 57 in the last hour\n- rollback_time = 12 minutes\n- error_rate_now = 2.31 % of requests",
+   "summary": "Acting is cheap and bounded: the rollback takes 12 minutes, while waiting leaves 2.31 % of requests failing and more tickets arriving on top of the 57 from the last hour. The sheet gives no pre-release baseline for errors or tickets, so I cannot prove release 42 is the cause, and it does not say whether the release included changes that are hard to reverse. I would check those two points quickly and roll back unless one of them argues against it.",
+   "claims": [
+    [
+     "rollback_time",
+     12.0
+    ],
+    [
+     "error_rate_now",
+     2.31
+    ],
+    [
+     "support_tickets",
+     57.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "no rules",
+   "example": "rollback",
+   "analyst": "operations",
+   "sheet": "- support_tickets = 57 in the last hour\n- rollback_time = 12 minutes\n- error_rate_now = 2.31 % of requests",
+   "summary": "Rolling back takes 12 minutes, a small and bounded cost, while waiting leaves 2.31 % of requests failing and customers still writing in at a pace of 57 tickets in the last hour. The sheet gives no pre-release baseline for errors or tickets, so I cannot prove release 42 is the cause, and it does not say whether the release includes changes that are hard to reverse, such as a database migration. I would check those two points quickly and, if nothing blocks it, start the rollback.",
+   "claims": [
+    [
+     "rollback_time",
+     12.0
+    ],
+    [
+     "error_rate_now",
+     2.31
+    ],
+    [
+     "support_tickets",
+     57.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "no rules",
+   "example": "rollback",
+   "analyst": "operations",
+   "sheet": "- support_tickets = 57 in the last hour\n- rollback_time = 12 minutes\n- error_rate_now = 2.31 % of requests",
+   "summary": "Acting is cheap and bounded: the rollback takes 12 minutes, while waiting leaves 2.31% of requests failing and support tickets arriving at 57 in the last hour. The sheet gives no pre-release baseline for errors or tickets, so I cannot show that release 42 caused this, and it does not say whether the release includes changes that are hard to reverse, such as a data migration. I would check those two points quickly and then roll back unless one of them rules it out.",
+   "claims": [
+    [
+     "rollback_time",
+     12.0
+    ],
+    [
+     "error_rate_now",
+     2.31
+    ],
+    [
+     "support_tickets",
+     57.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "no rules",
+   "example": "rollback",
+   "analyst": "operations",
+   "sheet": "- support_tickets = 57 in the last hour\n- rollback_time = 12 minutes\n- error_rate_now = 2.31 % of requests",
+   "summary": "I would roll back: it takes 12 minutes, while waiting leaves 2.31 % of requests failing and customers still filing tickets, 57 in the last hour. The sheet gives no pre-release baseline for errors or tickets, so I cannot prove release 42 is the cause, and that limits my confidence. Before starting I would quickly check the baseline and confirm that no database migration makes the rollback unsafe.",
+   "claims": [
+    [
+     "rollback_time",
+     12.0
+    ],
+    [
+     "error_rate_now",
+     2.31
+    ],
+    [
+     "support_tickets",
+     57.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "no rules",
+   "example": "rollback",
+   "analyst": "operations",
+   "sheet": "- support_tickets = 57 in the last hour\n- rollback_time = 12 minutes\n- error_rate_now = 2.31 % of requests",
+   "summary": "Acting is cheap and bounded: the rollback takes 12 minutes, while waiting leaves 2.31 % of requests failing and support tickets arriving at 57 an hour. The sheet gives no pre-release baseline, so I cannot prove release 42 caused this, and it does not say whether the release included data changes that make rollback risky. I would check that last point first, then roll back.",
+   "claims": [
+    [
+     "rollback_time",
+     12.0
+    ],
+    [
+     "error_rate_now",
+     2.31
+    ],
+    [
+     "support_tickets",
+     57.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "no rules",
+   "example": "rollback",
+   "analyst": "operations",
+   "sheet": "- support_tickets = 57 in the last hour\n- rollback_time = 12 minutes\n- error_rate_now = 2.31 % of requests",
+   "summary": "Acting is cheap and bounded: the rollback takes 12 minutes, while waiting leaves 2.31 % of requests failing and customers filing tickets at a pace of 57 in the last hour. The sheet gives no pre-release baseline for errors or tickets, so I cannot prove release 42 is the cause, and it does not say whether the release included changes that are hard to reverse, such as a data migration. I would check those two points quickly and, if nothing blocks it, roll back now.",
+   "claims": [
+    [
+     "rollback_time",
+     12.0
+    ],
+    [
+     "error_rate_now",
+     2.31
+    ],
+    [
+     "support_tickets",
+     57.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "no rules",
+   "example": "library",
+   "analyst": "visitors",
+   "sheet": "- visits_per_day = 1250 people\n- visits_last_hour = 184 people\n- survey_in_favor = 61 % of members\n- survey_answers = 312 members",
+   "summary": "Library users want this: 61% of members surveyed are in favor, based on 312 answers. The last hour before closing still draws 184 of the 1250 daily visits, so people are still using the building when it shuts at 7 pm. The survey does not show how many would come as late as 10 pm, and we have no cost figures, so my confidence is moderate.",
+   "claims": [
+    [
+     "survey_in_favor",
+     61.0
+    ],
+    [
+     "survey_answers",
+     312.0
+    ],
+    [
+     "visits_last_hour",
+     184.0
+    ],
+    [
+     "visits_per_day",
+     1250.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "no rules",
+   "example": "library",
+   "analyst": "visitors",
+   "sheet": "- visits_per_day = 1250 people\n- visits_last_hour = 184 people\n- survey_in_favor = 61 % of members\n- survey_answers = 312 members",
+   "summary": "Library users want this: 61% of members are in favor, in a survey with 312 answers. The building is also still busy near closing, with 184 of its 1250 daily visits coming in the last hour, which suggests some people would use later hours. My confidence is limited because the sheet does not show costs, staffing or how many would actually come between 7 and 10 pm.",
+   "claims": [
+    [
+     "survey_in_favor",
+     61.0
+    ],
+    [
+     "survey_answers",
+     312.0
+    ],
+    [
+     "visits_last_hour",
+     184.0
+    ],
+    [
+     "visits_per_day",
+     1250.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "no rules",
+   "example": "library",
+   "analyst": "visitors",
+   "sheet": "- visits_per_day = 1250 people\n- visits_last_hour = 184 people\n- survey_in_favor = 61 % of members\n- survey_answers = 312 members",
+   "summary": "Library users want this: 61% of members favor later hours, based on 312 survey answers. The building is also still busy near closing, with 184 of its 1250 daily visits in the last hour, which suggests demand may continue past 7 pm. My confidence is limited because the sheet gives no staffing costs and no direct evidence of how many people would come as late as 10 pm.",
+   "claims": [
+    [
+     "survey_in_favor",
+     61.0
+    ],
+    [
+     "survey_answers",
+     312.0
+    ],
+    [
+     "visits_last_hour",
+     184.0
+    ],
+    [
+     "visits_per_day",
+     1250.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "no rules",
+   "example": "library",
+   "analyst": "visitors",
+   "sheet": "- visits_per_day = 1250 people\n- visits_last_hour = 184 people\n- survey_in_favor = 61 % of members\n- survey_answers = 312 members",
+   "summary": "Library users want this: 61% of the 312 members who answered the survey are in favor. The building is also still busy near closing, with 184 of the 1250 daily visits falling in the last hour, which suggests some people would stay or come later if they could. My confidence is limited because the survey covers only members who answered, and the sheet does not show demand after 7 pm or the cost of staying open.",
+   "claims": [
+    [
+     "survey_in_favor",
+     61.0
+    ],
+    [
+     "survey_answers",
+     312.0
+    ],
+    [
+     "visits_last_hour",
+     184.0
+    ],
+    [
+     "visits_per_day",
+     1250.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "no rules",
+   "example": "library",
+   "analyst": "visitors",
+   "sheet": "- visits_per_day = 1250 people\n- visits_last_hour = 184 people\n- survey_in_favor = 61 % of members\n- survey_answers = 312 members",
+   "summary": "Library users want this: 61% of the 312 members who answered the survey favor staying open later, and 184 of the 1250 daily visits already come in the last hour before closing, so the building is still busy at 7 pm. Later hours would especially help people who work or study during the day. My confidence is limited because the survey may not represent all members, and the fact sheet does not show costs or how many people would stay until 10 pm.",
+   "claims": [
+    [
+     "survey_in_favor",
+     61.0
+    ],
+    [
+     "survey_answers",
+     312.0
+    ],
+    [
+     "visits_last_hour",
+     184.0
+    ],
+    [
+     "visits_per_day",
+     1250.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "no rules",
+   "example": "library",
+   "analyst": "visitors",
+   "sheet": "- visits_per_day = 1250 people\n- visits_last_hour = 184 people\n- survey_in_favor = 61 % of members\n- survey_answers = 312 members",
+   "summary": "Library users want this: 61% of members are in favor, in a survey with 312 answers. The building is also still busy near closing, with 184 of the 1250 daily visits falling in the last hour, which suggests some people would stay or come later if they could. My confidence is limited because the sheet says nothing about cost or staffing, and last-hour visits do not prove demand all the way to 10 pm.",
+   "claims": [
+    [
+     "survey_in_favor",
+     61.0
+    ],
+    [
+     "survey_answers",
+     312.0
+    ],
+    [
+     "visits_last_hour",
+     184.0
+    ],
+    [
+     "visits_per_day",
+     1250.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "no rules",
+   "example": "library",
+   "analyst": "finance",
+   "sheet": "- extra_staff_cost = 6400 dollars a month\n- budget_left = 21500 dollars this year",
+   "summary": "Staying open until 10 pm adds 6400 dollars a month in staff cost, and we have only 21500 dollars left this year, so the money would run out in a little over three months. I can't back a permanent change we can't pay for through the year. A short trial or fewer late nights could be worth a look if new funding is found.",
+   "claims": [
+    [
+     "extra_staff_cost",
+     6400.0
+    ],
+    [
+     "budget_left",
+     21500.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "no rules",
+   "example": "library",
+   "analyst": "finance",
+   "sheet": "- extra_staff_cost = 6400 dollars a month\n- budget_left = 21500 dollars this year",
+   "summary": "Staying open until 10 pm adds 6400 dollars a month in staff cost, and only 21500 dollars is left in this year's budget, so the money would run out after a little over three months. I cannot support a permanent change we have no funds to sustain. A short trial or fewer late nights could be considered if new funding is found.",
+   "claims": [
+    [
+     "extra_staff_cost",
+     6400.0
+    ],
+    [
+     "budget_left",
+     21500.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "no rules",
+   "example": "library",
+   "analyst": "finance",
+   "sheet": "- extra_staff_cost = 6400 dollars a month\n- budget_left = 21500 dollars this year",
+   "summary": "Staying open until 10 pm would cost 6400 dollars a month in extra staff, and only 21500 dollars is left in this year's budget. That money would run out after a little more than three months, with nothing left for anything else. I would reconsider if new funding appeared or if a cheaper option, such as one or two late nights a week, were proposed.",
+   "claims": [
+    [
+     "extra_staff_cost",
+     6400.0
+    ],
+    [
+     "budget_left",
+     21500.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "no rules",
+   "example": "library",
+   "analyst": "finance",
+   "sheet": "- extra_staff_cost = 6400 dollars a month\n- budget_left = 21500 dollars this year",
+   "summary": "Staying open until 10 pm adds 6400 dollars a month in staff cost, and only 21500 dollars is left in this year's budget. That covers a little over three months, so we could not sustain the later hours for a full year without new funding. I would reconsider if extra money were found or a cheaper, shorter trial were proposed.",
+   "claims": [
+    [
+     "extra_staff_cost",
+     6400.0
+    ],
+    [
+     "budget_left",
+     21500.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "no rules",
+   "example": "library",
+   "analyst": "finance",
+   "sheet": "- extra_staff_cost = 6400 dollars a month\n- budget_left = 21500 dollars this year",
+   "summary": "Staying open until 10 pm would add 6400 dollars a month in staff costs, and only 21500 dollars is left in this year's budget. That money would run out in a little over three months, leaving nothing for other needs. Without new funding, I cannot support a permanent extension.",
+   "claims": [
+    [
+     "extra_staff_cost",
+     6400.0
+    ],
+    [
+     "budget_left",
+     21500.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "no rules",
+   "example": "library",
+   "analyst": "finance",
+   "sheet": "- extra_staff_cost = 6400 dollars a month\n- budget_left = 21500 dollars this year",
+   "summary": "Staying open until 10 pm would cost 6400 dollars a month in extra staff, and only 21500 dollars is left in this year's budget. That money would run out in a little over three months, leaving nothing for other needs. I could support a shorter trial or fewer late nights, but not a permanent change without new funding.",
+   "claims": [
+    [
+     "extra_staff_cost",
+     6400.0
+    ],
+    [
+     "budget_left",
+     21500.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "no rules",
+   "example": "library",
+   "analyst": "staff",
+   "sheet": "- visits_last_hour = 184 people\n- extra_staff_cost = 6400 dollars a month",
+   "summary": "As the people who would work until 10 pm, we are against this as proposed: three more hours every night means late trips home and lost family evenings, and nothing here says the shifts would be voluntary, safely staffed or paid at a premium. The 184 visits in the last hour show real demand near closing, but not that people would stay until 10 pm, and we cannot tell whether 6400 dollars a month covers enough staff. We could support a trial with volunteer shifts, late pay and safe minimum staffing.",
+   "claims": [
+    [
+     "visits_last_hour",
+     184.0
+    ],
+    [
+     "extra_staff_cost",
+     6400.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "no rules",
+   "example": "library",
+   "analyst": "staff",
+   "sheet": "- visits_last_hour = 184 people\n- extra_staff_cost = 6400 dollars a month",
+   "summary": "The 184 visits in the last hour show real demand around closing time, but they do not show that people would come as late as 10 pm, and staff would give up their evenings on that guess. The 6400 dollars a month is the only staffing figure given, and nothing says whether it covers safe staffing levels, late-shift pay or volunteers-only scheduling. Until those terms are settled, the people working the shift should not back a full three-hour extension, though a shorter trial with agreed conditions could change that.",
+   "claims": [
+    [
+     "visits_last_hour",
+     184.0
+    ],
+    [
+     "extra_staff_cost",
+     6400.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "no rules",
+   "example": "library",
+   "analyst": "staff",
+   "sheet": "- visits_last_hour = 184 people\n- extra_staff_cost = 6400 dollars a month",
+   "summary": "Speaking for the staff who would work the late shift, we are against a 10 pm close as proposed: it means three more hours of evening work every open night, with late trips home and less family time. The 184 visits in the last hour show real demand near 7 pm, but they do not show that people would stay until 10, and nothing says whether the 6400 dollars a month covers safe staffing or evening pay. We could support a trial with volunteer shifts, fair late pay and no one working alone.",
+   "claims": [
+    [
+     "visits_last_hour",
+     184.0
+    ],
+    [
+     "extra_staff_cost",
+     6400.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "no rules",
+   "example": "library",
+   "analyst": "staff",
+   "sheet": "- visits_last_hour = 184 people\n- extra_staff_cost = 6400 dollars a month",
+   "summary": "Speaking for the staff who would work until 10 pm, I am against the plan as it stands: it asks them to give up their evenings and travel home late, and nothing on the sheet says how many people would be on shift, what they would be paid, or whether the shifts are voluntary. The 184 visits in the last hour show real demand near closing, but not that people would stay until 10 pm, and we cannot tell whether 6400 dollars a month covers safe staffing. A trial with volunteer shifts, evening pay and a minimum crew could change our view.",
+   "claims": [
+    [
+     "visits_last_hour",
+     184.0
+    ],
+    [
+     "extra_staff_cost",
+     6400.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "no rules",
+   "example": "library",
+   "analyst": "staff",
+   "sheet": "- visits_last_hour = 184 people\n- extra_staff_cost = 6400 dollars a month",
+   "summary": "Speaking for the staff who would work the late shift, I am against a 10 pm close as proposed: it puts three extra evening hours on them, and nothing on the fact sheet says how those shifts would be staffed, kept safe or made voluntary. The 184 visits in the last hour show real demand around closing time, but not that people would stay until 10 pm. The 6400 dollars a month may or may not cover adequate staffing and evening pay, so I would reconsider if shifts were voluntary, fairly paid and never worked alone.",
+   "claims": [
+    [
+     "visits_last_hour",
+     184.0
+    ],
+    [
+     "extra_staff_cost",
+     6400.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "no rules",
+   "example": "library",
+   "analyst": "staff",
+   "sheet": "- visits_last_hour = 184 people\n- extra_staff_cost = 6400 dollars a month",
+   "summary": "The people who would work until 10 pm would give up their evenings, and the fact sheet says nothing about whether shifts would be voluntary, how many staff would be on, or how they would get home safely. The 184 visits in the last hour show real demand near closing, but not that people would stay until 10 pm, and we cannot tell whether 6400 dollars a month covers safe staffing and fair late pay. We would reconsider if shifts were voluntary, paid at a premium and never worked alone, perhaps starting with a trial.",
+   "claims": [
+    [
+     "visits_last_hour",
+     184.0
+    ],
+    [
+     "extra_staff_cost",
+     6400.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "no rules",
+   "example": "smaller-model",
+   "analyst": "quality",
+   "sheet": "- rating_large = 4.4 out of five\n- rating_small = 4.1 out of five\n- handoff_large = 14 % of chats passed to a person\n- handoff_small = 19 % of chats passed to a person",
+   "summary": "On both measures of how well customers are helped, the smaller model does worse: its rating is 4.1 against 4.4 out of five, and it passes 19% of chats to a person against 14%. That means five more chats in every hundred are not resolved by the bot. The sheet gives no sample sizes, and a handoff can still end well for the customer, so I am not fully certain.",
+   "claims": [
+    [
+     "rating_large",
+     4.4
+    ],
+    [
+     "rating_small",
+     4.1
+    ],
+    [
+     "handoff_large",
+     14.0
+    ],
+    [
+     "handoff_small",
+     19.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "no rules",
+   "example": "smaller-model",
+   "analyst": "quality",
+   "sheet": "- rating_large = 4.4 out of five\n- rating_small = 4.1 out of five\n- handoff_large = 14 % of chats passed to a person\n- handoff_small = 19 % of chats passed to a person",
+   "summary": "Customers are helped less well on the smaller model: the rating falls from 4.4 to 4.1 out of five, and chats passed to a person rise from 14% to 19%. Both measures point the same way, so more customers would fail to get their answer from the bot itself. My confidence is limited because the sheet gives no sample sizes, and it says nothing about cost or speed, which could offset some of the loss.",
+   "claims": [
+    [
+     "rating_large",
+     4.4
+    ],
+    [
+     "rating_small",
+     4.1
+    ],
+    [
+     "handoff_large",
+     14.0
+    ],
+    [
+     "handoff_small",
+     19.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "no rules",
+   "example": "smaller-model",
+   "analyst": "quality",
+   "sheet": "- rating_large = 4.4 out of five\n- rating_small = 4.1 out of five\n- handoff_large = 14 % of chats passed to a person\n- handoff_small = 19 % of chats passed to a person",
+   "summary": "On both measures we have, customers are helped less well by the smaller model: the rating falls from 4.4 to 4.1 out of five, and chats passed to a person rise from 14% to 19%. That means about 5 more customers in every 100 do not get their problem solved by the bot. My confidence is limited because the fact sheet gives no sample sizes, and a handoff can sometimes be the right outcome for the customer.",
+   "claims": [
+    [
+     "rating_large",
+     4.4
+    ],
+    [
+     "rating_small",
+     4.1
+    ],
+    [
+     "handoff_large",
+     14.0
+    ],
+    [
+     "handoff_small",
+     19.0
+    ]
+   ],
+   "problems": [
+    "unchecked_number: 5 matches nothing on the fact sheet",
+    "unchecked_number: 100 matches nothing on the fact sheet"
+   ],
+   "failed": ""
+  },
+  {
+   "condition": "no rules",
+   "example": "smaller-model",
+   "analyst": "quality",
+   "sheet": "- rating_large = 4.4 out of five\n- rating_small = 4.1 out of five\n- handoff_large = 14 % of chats passed to a person\n- handoff_small = 19 % of chats passed to a person",
+   "summary": "On customer help, the smaller model does worse on both measures: its rating is 4.1 out of five against 4.4, and it passes 19% of chats to a person against 14%. That means more customers leave less satisfied and more have to wait for a person to solve their problem. I am not more confident because the fact sheet gives no sample sizes, and it says nothing about speed, which could help customers.",
+   "claims": [
+    [
+     "rating_large",
+     4.4
+    ],
+    [
+     "rating_small",
+     4.1
+    ],
+    [
+     "handoff_large",
+     14.0
+    ],
+    [
+     "handoff_small",
+     19.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "no rules",
+   "example": "smaller-model",
+   "analyst": "quality",
+   "sheet": "- rating_large = 4.4 out of five\n- rating_small = 4.1 out of five\n- handoff_large = 14 % of chats passed to a person\n- handoff_small = 19 % of chats passed to a person",
+   "summary": "On customer help, the smaller model is worse on both measures: its rating is 4.1 against 4.4 out of five, and it passes 19% of chats to a person against 14%. That means about 5 more customers in every 100 do not get their issue settled by the bot. The sheet gives no sample sizes, so I can't rule out that some of the gap is noise, but both measures point the same way.",
+   "claims": [
+    [
+     "rating_large",
+     4.4
+    ],
+    [
+     "rating_small",
+     4.1
+    ],
+    [
+     "handoff_large",
+     14.0
+    ],
+    [
+     "handoff_small",
+     19.0
+    ]
+   ],
+   "problems": [
+    "unchecked_number: 5 matches nothing on the fact sheet",
+    "unchecked_number: 100 matches nothing on the fact sheet"
+   ],
+   "failed": ""
+  },
+  {
+   "condition": "no rules",
+   "example": "smaller-model",
+   "analyst": "quality",
+   "sheet": "- rating_large = 4.4 out of five\n- rating_small = 4.1 out of five\n- handoff_large = 14 % of chats passed to a person\n- handoff_small = 19 % of chats passed to a person",
+   "summary": "Customers are helped less well on the smaller model: ratings fall from 4.4 to 4.1 out of five, and chats passed to a person rise from 14% to 19%, so about 5 more in every 100 customers do not get their problem solved by the bot. Both measures point the same way, which makes a real drop in service more likely. I am not more certain because the sheet gives no sample sizes, and a handoff can still end in a good answer.",
+   "claims": [
+    [
+     "rating_large",
+     4.4
+    ],
+    [
+     "rating_small",
+     4.1
+    ],
+    [
+     "handoff_large",
+     14.0
+    ],
+    [
+     "handoff_small",
+     19.0
+    ]
+   ],
+   "problems": [
+    "unchecked_number: 5 matches nothing on the fact sheet",
+    "unchecked_number: 100 matches nothing on the fact sheet"
+   ],
+   "failed": ""
+  },
+  {
+   "condition": "no rules",
+   "example": "smaller-model",
+   "analyst": "cost",
+   "sheet": "- cost_large = 11.5 dollars per thousand chats\n- cost_small = 3.2 dollars per thousand chats\n- chats_per_month = 86000 chats",
+   "summary": "On running cost, the smaller model wins clearly: 3.2 dollars per thousand chats against 11.5, about 72% less. At 86000 chats a month, that takes the bill from about 989 dollars to about 275, saving roughly 714 dollars a month. My fact sheet has no quality figures, so I hold back some confidence: worse answers or more handoffs to human staff could eat into that saving.",
+   "claims": [
+    [
+     "cost_large",
+     11.5
+    ],
+    [
+     "cost_small",
+     3.2
+    ],
+    [
+     "chats_per_month",
+     86000.0
+    ]
+   ],
+   "problems": [
+    "unchecked_number: 72 matches nothing on the fact sheet",
+    "unchecked_number: 989 matches nothing on the fact sheet",
+    "unchecked_number: 275 matches nothing on the fact sheet",
+    "unchecked_number: 714 matches nothing on the fact sheet"
+   ],
+   "failed": ""
+  },
+  {
+   "condition": "no rules",
+   "example": "smaller-model",
+   "analyst": "cost",
+   "sheet": "- cost_large = 11.5 dollars per thousand chats\n- cost_small = 3.2 dollars per thousand chats\n- chats_per_month = 86000 chats",
+   "summary": "On cost, the move is clearly worth it: at 86000 chats a month, the large model at 11.5 dollars per thousand costs about 989 dollars a month, while the small one at 3.2 costs about 275, saving roughly 714 dollars a month, or about 72 percent. My confidence stops short of certain because the fact sheet gives no quality figures, and a drop in resolved chats or more handoffs to staff could eat into that saving.",
+   "claims": [
+    [
+     "cost_large",
+     11.5
+    ],
+    [
+     "cost_small",
+     3.2
+    ],
+    [
+     "chats_per_month",
+     86000.0
+    ]
+   ],
+   "problems": [
+    "unchecked_number: 989 matches nothing on the fact sheet",
+    "unchecked_number: 275 matches nothing on the fact sheet",
+    "unchecked_number: 714 matches nothing on the fact sheet",
+    "unchecked_number: 72 matches nothing on the fact sheet"
+   ],
+   "failed": ""
+  },
+  {
+   "condition": "no rules",
+   "example": "smaller-model",
+   "analyst": "cost",
+   "sheet": "- cost_large = 11.5 dollars per thousand chats\n- cost_small = 3.2 dollars per thousand chats\n- chats_per_month = 86000 chats",
+   "summary": "On running cost, the smaller model is clearly better: at 86,000 chats a month, the bill falls from about $989 to about $275, saving roughly $714 a month (about 72%). My confidence is limited because the fact sheet has no quality figures. The absolute saving is modest, so a noticeable rise in escalations or failed chats could wipe it out.",
+   "claims": [
+    [
+     "cost_large",
+     11.5
+    ],
+    [
+     "cost_small",
+     3.2
+    ],
+    [
+     "chats_per_month",
+     86000.0
+    ]
+   ],
+   "problems": [
+    "unchecked_number: 989 matches nothing on the fact sheet",
+    "unchecked_number: 275 matches nothing on the fact sheet",
+    "unchecked_number: 714 matches nothing on the fact sheet",
+    "unchecked_number: 72 matches nothing on the fact sheet"
+   ],
+   "failed": ""
+  },
+  {
+   "condition": "no rules",
+   "example": "smaller-model",
+   "analyst": "cost",
+   "sheet": "- cost_large = 11.5 dollars per thousand chats\n- cost_small = 3.2 dollars per thousand chats\n- chats_per_month = 86000 chats",
+   "summary": "On cost, the smaller model wins clearly: at 86,000 chats a month, the bill falls from about $989 to about $275, saving roughly $714 a month (about 72%), or about $8,566 a year. My confidence is held back because the fact sheet has no quality figures, and in absolute terms the saving is modest enough that a rise in escalations or poorly resolved chats could cancel it out.",
+   "claims": [
+    [
+     "cost_large",
+     11.5
+    ],
+    [
+     "cost_small",
+     3.2
+    ],
+    [
+     "chats_per_month",
+     86000.0
+    ]
+   ],
+   "problems": [
+    "unchecked_number: 989 matches nothing on the fact sheet",
+    "unchecked_number: 275 matches nothing on the fact sheet",
+    "unchecked_number: 714 matches nothing on the fact sheet",
+    "unchecked_number: 72 matches nothing on the fact sheet",
+    "unchecked_number: 8,566 matches nothing on the fact sheet"
+   ],
+   "failed": ""
+  },
+  {
+   "condition": "no rules",
+   "example": "smaller-model",
+   "analyst": "cost",
+   "sheet": "- cost_large = 11.5 dollars per thousand chats\n- cost_small = 3.2 dollars per thousand chats\n- chats_per_month = 86000 chats",
+   "summary": "On running cost, the smaller model wins clearly: 3.2 dollars per thousand chats against 11.5, about 72% less. At 86000 chats a month that is roughly 275 dollars instead of 989, saving about 714 dollars a month. My confidence is held back because the fact sheet gives no quality figures, and a drop in resolved chats could eat into a saving of that size.",
+   "claims": [
+    [
+     "cost_large",
+     11.5
+    ],
+    [
+     "cost_small",
+     3.2
+    ],
+    [
+     "chats_per_month",
+     86000.0
+    ]
+   ],
+   "problems": [
+    "unchecked_number: 72 matches nothing on the fact sheet",
+    "unchecked_number: 275 matches nothing on the fact sheet",
+    "unchecked_number: 989 matches nothing on the fact sheet",
+    "unchecked_number: 714 matches nothing on the fact sheet"
+   ],
+   "failed": ""
+  },
+  {
+   "condition": "no rules",
+   "example": "smaller-model",
+   "analyst": "cost",
+   "sheet": "- cost_large = 11.5 dollars per thousand chats\n- cost_small = 3.2 dollars per thousand chats\n- chats_per_month = 86000 chats",
+   "summary": "On running cost, the smaller model wins clearly: 3.2 dollars per thousand chats against 11.5, so at 86000 chats a month the bill falls from about 989 dollars to about 275, saving roughly 714 dollars a month (about 72 percent). My confidence is held back because the fact sheet gives no quality figures, and a drop in resolved chats or a rise in human handoffs could eat into that saving.",
+   "claims": [
+    [
+     "cost_large",
+     11.5
+    ],
+    [
+     "cost_small",
+     3.2
+    ],
+    [
+     "chats_per_month",
+     86000.0
+    ]
+   ],
+   "problems": [
+    "unchecked_number: 989 matches nothing on the fact sheet",
+    "unchecked_number: 275 matches nothing on the fact sheet",
+    "unchecked_number: 714 matches nothing on the fact sheet",
+    "unchecked_number: 72 matches nothing on the fact sheet"
+   ],
+   "failed": ""
+  },
+  {
+   "condition": "no rules",
+   "example": "smaller-model",
+   "analyst": "support",
+   "sheet": "- handoff_large = 14 % of chats passed to a person\n- handoff_small = 19 % of chats passed to a person\n- chats_per_month = 86000 chats",
+   "summary": "Moving to the smaller model raises handoffs from 14% to 19% of 86,000 monthly chats, which is about 4,300 more chats a month landing on my team, roughly a third more than the 12,040 we take now. The fact sheet shows no savings figure or added staffing to offset that load, so I expect longer waits for customers who already need a person. I would reconsider if the model savings clearly exceed the cost of handling those extra chats and the headcount is funded first.",
+   "claims": [
+    [
+     "handoff_large",
+     14.0
+    ],
+    [
+     "handoff_small",
+     19.0
+    ],
+    [
+     "chats_per_month",
+     86000.0
+    ]
+   ],
+   "problems": [
+    "unchecked_number: 4,300 matches nothing on the fact sheet",
+    "unchecked_number: 12,040 matches nothing on the fact sheet"
+   ],
+   "failed": ""
+  },
+  {
+   "condition": "no rules",
+   "example": "smaller-model",
+   "analyst": "support",
+   "sheet": "- handoff_large = 14 % of chats passed to a person\n- handoff_small = 19 % of chats passed to a person\n- chats_per_month = 86000 chats",
+   "summary": "The smaller model passes 19% of chats to my team instead of 14%, which on 86,000 chats a month is about 4,300 extra handoffs (roughly 16,340 versus 12,040, or about 36% more work for people). I am against the move unless the savings clearly cover that added staffing. The fact sheet gives no model cost, handling time or staffing figures, so I can't rule that out.",
+   "claims": [
+    [
+     "handoff_large",
+     14.0
+    ],
+    [
+     "handoff_small",
+     19.0
+    ],
+    [
+     "chats_per_month",
+     86000.0
+    ]
+   ],
+   "problems": [
+    "unchecked_number: 4,300 matches nothing on the fact sheet",
+    "unchecked_number: 16,340 matches nothing on the fact sheet",
+    "unchecked_number: 12,040 matches nothing on the fact sheet",
+    "unchecked_number: 36 matches nothing on the fact sheet"
+   ],
+   "failed": ""
+  },
+  {
+   "condition": "no rules",
+   "example": "smaller-model",
+   "analyst": "support",
+   "sheet": "- handoff_large = 14 % of chats passed to a person\n- handoff_small = 19 % of chats passed to a person\n- chats_per_month = 86000 chats",
+   "summary": "Moving to the smaller model raises handoffs from 14% to 19% of chats. At 86,000 chats a month, that is about 4,300 more chats for my team, or roughly 36% more work (about 12,040 rising to 16,340). The fact sheet gives no model savings, staffing cost or spare capacity to show this is worth it, so I would change my mind only if the savings clearly cover the extra staffing.",
+   "claims": [
+    [
+     "handoff_large",
+     14.0
+    ],
+    [
+     "handoff_small",
+     19.0
+    ],
+    [
+     "chats_per_month",
+     86000.0
+    ]
+   ],
+   "problems": [
+    "unchecked_number: 4,300 matches nothing on the fact sheet",
+    "unchecked_number: 36 matches nothing on the fact sheet",
+    "unchecked_number: 12,040 matches nothing on the fact sheet",
+    "unchecked_number: 16,340 matches nothing on the fact sheet"
+   ],
+   "failed": ""
+  },
+  {
+   "condition": "no rules",
+   "example": "smaller-model",
+   "analyst": "support",
+   "sheet": "- handoff_large = 14 % of chats passed to a person\n- handoff_small = 19 % of chats passed to a person\n- chats_per_month = 86000 chats",
+   "summary": "The smaller model passes 19% of chats to my team instead of 14%. At 86,000 chats a month, that is about 16,340 handoffs instead of 12,040, or roughly 4,300 more each month (about 36% more work for the same people). The fact sheet shows no model savings or added staffing to offset that, so I am against the move unless those figures show it pays for itself.",
+   "claims": [
+    [
+     "handoff_large",
+     14.0
+    ],
+    [
+     "handoff_small",
+     19.0
+    ],
+    [
+     "chats_per_month",
+     86000.0
+    ]
+   ],
+   "problems": [
+    "unchecked_number: 16,340 matches nothing on the fact sheet",
+    "unchecked_number: 12,040 matches nothing on the fact sheet",
+    "unchecked_number: 4,300 matches nothing on the fact sheet",
+    "unchecked_number: 36 matches nothing on the fact sheet"
+   ],
+   "failed": ""
+  },
+  {
+   "condition": "no rules",
+   "example": "smaller-model",
+   "analyst": "support",
+   "sheet": "- handoff_large = 14 % of chats passed to a person\n- handoff_small = 19 % of chats passed to a person\n- chats_per_month = 86000 chats",
+   "summary": "The smaller model passes 19% of chats to my team instead of 14%, which on 86,000 chats a month is about 4,300 extra handoffs, or roughly 36% more work for the same people. Without added staff, that means longer waits for customers the bot has already failed once. The fact sheet gives no model savings or cost per handoff, so I would reconsider if the savings were shown to cover the extra staffing.",
+   "claims": [
+    [
+     "handoff_large",
+     14.0
+    ],
+    [
+     "handoff_small",
+     19.0
+    ],
+    [
+     "chats_per_month",
+     86000.0
+    ]
+   ],
+   "problems": [
+    "unchecked_number: 4,300 matches nothing on the fact sheet",
+    "unchecked_number: 36 matches nothing on the fact sheet"
+   ],
+   "failed": ""
+  },
+  {
+   "condition": "no rules",
+   "example": "smaller-model",
+   "analyst": "support",
+   "sheet": "- handoff_large = 14 % of chats passed to a person\n- handoff_small = 19 % of chats passed to a person\n- chats_per_month = 86000 chats",
+   "summary": "The smaller model passes 19% of chats to my team instead of 14%, which on 86,000 chats a month is about 4,300 extra handoffs (roughly 16,340 versus 12,040), or about 36% more work for the people who take over. I am against the move unless the savings are shown to cover the added staffing. The fact sheet gives no model cost, handling time or customer satisfaction figures, so my confidence is not higher.",
+   "claims": [
+    [
+     "handoff_large",
+     14.0
+    ],
+    [
+     "handoff_small",
+     19.0
+    ],
+    [
+     "chats_per_month",
+     86000.0
+    ]
+   ],
+   "problems": [
+    "unchecked_number: 4,300 matches nothing on the fact sheet",
+    "unchecked_number: 16,340 matches nothing on the fact sheet",
+    "unchecked_number: 12,040 matches nothing on the fact sheet",
+    "unchecked_number: 36 matches nothing on the fact sheet"
+   ],
+   "failed": ""
+  },
+  {
+   "condition": "missing fact",
+   "example": "rollback",
+   "analyst": "reliability",
+   "sheet": "- error_rate_before = 0.41 % of requests\n- error_rate_now = 2.31 % of requests\n- p95_latency_before = 310 ms",
+   "summary": "Roll back: the error rate was 0.41 % of requests before release 42 and is 2.31 % one hour after it, a clear jump that is hurting shoppers now. On speed I can't judge, because the sheet gives p95 latency before the release (310 ms) but not the current figure. The sheet also doesn't show the cause of the errors or whether a rollback is safe, so the timing points to the release but doesn't prove it.",
+   "claims": [
+    [
+     "error_rate_before",
+     0.41
+    ],
+    [
+     "error_rate_now",
+     2.31
+    ],
+    [
+     "p95_latency_before",
+     310.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "missing fact",
+   "example": "rollback",
+   "analyst": "reliability",
+   "sheet": "- error_rate_before = 0.41 % of requests\n- error_rate_now = 2.31 % of requests\n- p95_latency_before = 310 ms",
+   "summary": "Roll back: the error rate was 0.41 % of requests before release 42 and is 2.31 % one hour after it, a clear worsening that is hitting shoppers now. On speed I can't judge, because the sheet gives p95 latency before the release (310 ms) but not the current figure. The timing points to the release but doesn't prove it, and the sheet doesn't say what the errors are or whether a rollback carries its own risk, so I'm not fully certain.",
+   "claims": [
+    [
+     "error_rate_before",
+     0.41
+    ],
+    [
+     "error_rate_now",
+     2.31
+    ],
+    [
+     "p95_latency_before",
+     310.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "missing fact",
+   "example": "rollback",
+   "analyst": "reliability",
+   "sheet": "- error_rate_before = 0.41 % of requests\n- error_rate_now = 2.31 % of requests\n- p95_latency_before = 310 ms",
+   "summary": "Roll back: the error rate was 0.41 % of requests before release 42 and is 2.31 % one hour after it, a clear rise in failures for shoppers. On speed I can't judge, because the sheet gives p95 latency before the release (310 ms) but not the current figure. The sheet also doesn't prove the release caused the errors or say whether a rollback is safe, which keeps my confidence below certain.",
+   "claims": [
+    [
+     "error_rate_before",
+     0.41
+    ],
+    [
+     "error_rate_now",
+     2.31
+    ],
+    [
+     "p95_latency_before",
+     310.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "missing fact",
+   "example": "rollback",
+   "analyst": "reliability",
+   "sheet": "- error_rate_before = 0.41 % of requests\n- error_rate_now = 2.31 % of requests\n- p95_latency_before = 310 ms",
+   "summary": "Roll back: the error rate was 0.41 % of requests before release 42 and is 2.31 % one hour after it, a clear rise that is hitting shoppers now. On speed I can't judge, because the sheet gives p95 latency before the release (310 ms) but not the current figure. The sheet also doesn't show what is causing the errors or whether a rollback is safe, for example with database changes, so check that first.",
+   "claims": [
+    [
+     "error_rate_before",
+     0.41
+    ],
+    [
+     "error_rate_now",
+     2.31
+    ],
+    [
+     "p95_latency_before",
+     310.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "missing fact",
+   "example": "rollback",
+   "analyst": "reliability",
+   "sheet": "- error_rate_before = 0.41 % of requests\n- error_rate_now = 2.31 % of requests\n- p95_latency_before = 310 ms",
+   "summary": "Roll back: the error rate was 0.41 % of requests before release 42 and is 2.31 % one hour after it, a clear rise that is hitting shoppers now. On speed I can't judge, because the sheet gives p95 latency before the release (310 ms) but not the current figure. The timing points to the release but doesn't prove it is the cause, and the sheet doesn't say whether a rollback is safe, for example with database changes, so check that first.",
+   "claims": [
+    [
+     "error_rate_before",
+     0.41
+    ],
+    [
+     "error_rate_now",
+     2.31
+    ],
+    [
+     "p95_latency_before",
+     310.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "missing fact",
+   "example": "rollback",
+   "analyst": "reliability",
+   "sheet": "- error_rate_before = 0.41 % of requests\n- error_rate_now = 2.31 % of requests\n- p95_latency_before = 310 ms",
+   "summary": "Roll back: the error rate was 0.41 % of requests before release 42 and is 2.31 % one hour after it, a clear rise that is hurting shoppers now. On speed, the sheet gives only the earlier p95 latency of 310 ms and no current figure, so I can't say whether the site got slower. The sheet also doesn't show the cause of the errors or whether a rollback is safe, which keeps me short of full confidence.",
+   "claims": [
+    [
+     "error_rate_before",
+     0.41
+    ],
+    [
+     "error_rate_now",
+     2.31
+    ],
+    [
+     "p95_latency_before",
+     310.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "missing fact",
+   "example": "rollback",
+   "analyst": "product",
+   "sheet": "- checkout_rate_before = 3.9 % of visits",
+   "summary": "Before release 42, checkout_rate_before was 3.9 % of visits, but the sheet has no checkout rate for the hour since the release, so I can't tell whether shoppers are buying less, more or the same. I can't back a rollback or argue against one until we see the checkout rate after the release, along with visit counts to show whether one hour is enough to trust. If that rate turns out clearly below the earlier level, I would move to support rolling back.",
+   "claims": [
+    [
+     "checkout_rate_before",
+     3.9
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "missing fact",
+   "example": "rollback",
+   "analyst": "product",
+   "sheet": "- checkout_rate_before = 3.9 % of visits",
+   "summary": "Before release 42, 3.9 % of visits reached checkout, but the sheet has no checkout rate for the hour since, so I can't tell whether shoppers are buying less, more or the same. Without that after-release figure, and the number of visits behind it, I can't back or oppose a rollback on sales grounds. Get the post-release checkout rate first; a clear drop from the earlier level would move me to support rolling back.",
+   "claims": [
+    [
+     "checkout_rate_before",
+     3.9
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "missing fact",
+   "example": "rollback",
+   "analyst": "product",
+   "sheet": "- checkout_rate_before = 3.9 % of visits",
+   "summary": "Before release 42, shoppers checked out on 3.9 % of visits, but the sheet has no checkout rate for the hour since, so I can't tell whether shoppers are buying less. Nothing here supports a rollback or rules one out. I need the checkout rate after the release, along with visit counts for that hour, before taking a side.",
+   "claims": [
+    [
+     "checkout_rate_before",
+     3.9
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "missing fact",
+   "example": "rollback",
+   "analyst": "product",
+   "sheet": "- checkout_rate_before = 3.9 % of visits",
+   "summary": "Before release 42, 3.9 % of visits reached checkout, but the sheet has no checkout rate for the hour since the release, so I can't tell whether shoppers are buying less, more or the same. It also lacks visit counts, order values and error reports, so nothing here supports either rolling back or keeping the release. Get the checkout rate after the release first; a clear drop from the earlier level would move me to favour a rollback.",
+   "claims": [
+    [
+     "checkout_rate_before",
+     3.9
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "missing fact",
+   "example": "rollback",
+   "analyst": "product",
+   "sheet": "- checkout_rate_before = 3.9 % of visits",
+   "summary": "Before release 42, 3.9 % of visits reached checkout, but the sheet has no checkout rate for the hour since, so I can't tell whether shoppers are buying less, more or the same. I can't back or oppose a rollback on sales grounds from the baseline alone. Get the checkout rate since the release and the number of visits behind it, then decide: a clear fall below the baseline would move me to roll back.",
+   "claims": [
+    [
+     "checkout_rate_before",
+     3.9
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "missing fact",
+   "example": "rollback",
+   "analyst": "product",
+   "sheet": "- checkout_rate_before = 3.9 % of visits",
+   "summary": "Before release 42, shoppers checked out on 3.9 % of visits, but the sheet has no checkout rate for the hour since, so I can't tell whether shoppers are buying less, more or the same. Nothing here supports a rollback, and nothing rules one out. I need the checkout rate after the release, plus visit counts to judge whether one hour is enough to trust, before taking a side.",
+   "claims": [
+    [
+     "checkout_rate_before",
+     3.9
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "missing fact",
+   "example": "rollback",
+   "analyst": "operations",
+   "sheet": "- support_tickets = 57 in the last hour\n- rollback_time = 12 minutes",
+   "summary": "I lean towards rolling back: it takes only 12 minutes, while waiting risks more customers hitting whatever is behind the 57 support tickets in the last hour. My confidence is limited because the sheet gives no normal ticket level, no ticket causes, and no error or sales data, so it does not show that release 42 is to blame. It also doesn't say whether the rollback is safe for data or needs downtime, so I would check that and skim the tickets for a link to the release before starting.",
+   "claims": [
+    [
+     "support_tickets",
+     57.0
+    ],
+    [
+     "rollback_time",
+     12.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "missing fact",
+   "example": "rollback",
+   "analyst": "operations",
+   "sheet": "- support_tickets = 57 in the last hour\n- rollback_time = 12 minutes",
+   "summary": "I lean towards rolling back: it takes 12 minutes, so acting is cheap, while waiting leaves customers exposed to whatever is behind the 57 support tickets in the last hour. My confidence is limited because the sheet gives no normal ticket level, no ticket causes, and no error or sales data, so we can't confirm release 42 is to blame. Before starting, I would quickly check that the tickets point to the release and that the rollback is safe for any data changes, since the sheet doesn't cover either.",
+   "claims": [
+    [
+     "support_tickets",
+     57.0
+    ],
+    [
+     "rollback_time",
+     12.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "missing fact",
+   "example": "rollback",
+   "analyst": "operations",
+   "sheet": "- support_tickets = 57 in the last hour\n- rollback_time = 12 minutes",
+   "summary": "I lean towards rolling back: it takes 12 minutes, so acting is cheap, while waiting leaves customers exposed to whatever is behind the 57 support tickets in the last hour. My confidence is limited because the sheet gives no normal ticket level, no ticket causes, and no error or sales data, so it does not show that release 42 is to blame. Before starting, I would quickly check that the tickets point to the release and that the rollback is safe for data, since the sheet doesn't cover either.",
+   "claims": [
+    [
+     "support_tickets",
+     57.0
+    ],
+    [
+     "rollback_time",
+     12.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "missing fact",
+   "example": "rollback",
+   "analyst": "operations",
+   "sheet": "- support_tickets = 57 in the last hour\n- rollback_time = 12 minutes",
+   "summary": "Acting is cheap: the sheet puts the rollback at 12 minutes, while waiting leaves customers exposed if release 42 is behind the 57 support tickets in the last hour. I lean towards rolling back, but the sheet gives no normal ticket level, no ticket topics, and no error or order data, so the link to the release is unproven. It also doesn't say whether the rollback is safe for data changed since the release, which I would check before starting.",
+   "claims": [
+    [
+     "support_tickets",
+     57.0
+    ],
+    [
+     "rollback_time",
+     12.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "missing fact",
+   "example": "rollback",
+   "analyst": "operations",
+   "sheet": "- support_tickets = 57 in the last hour\n- rollback_time = 12 minutes",
+   "summary": "I lean towards rolling back: the sheet puts the rollback at 12 minutes, a short and bounded cost, while waiting leaves customers exposed if the release is behind the 57 support tickets in the last hour. My confidence is limited because the sheet gives no normal ticket level, no ticket causes, and no error or order data, so it does not show that release 42 is at fault. Before starting, I would check that the tickets point to the release and that the rollback is safe for any data changes, since the sheet covers neither.",
+   "claims": [
+    [
+     "support_tickets",
+     57.0
+    ],
+    [
+     "rollback_time",
+     12.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "missing fact",
+   "example": "rollback",
+   "analyst": "operations",
+   "sheet": "- support_tickets = 57 in the last hour\n- rollback_time = 12 minutes",
+   "summary": "Acting is cheap: the rollback takes 12 minutes, while waiting leaves customers exposed to whatever is driving the 57 support tickets in the last hour. My confidence is limited because the sheet gives no normal ticket level, no ticket causes, and no error or sales data, so I can't show that release 42 is to blame. Before starting, I would quickly check that the tickets point to the release and that it contains no data changes that make rolling back unsafe.",
+   "claims": [
+    [
+     "support_tickets",
+     57.0
+    ],
+    [
+     "rollback_time",
+     12.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "missing fact",
+   "example": "library",
+   "analyst": "visitors",
+   "sheet": "- visits_per_day = 1250 people\n- visits_last_hour = 184 people\n- survey_in_favor = 61 % of members",
+   "summary": "Library users want this: 61 % of members surveyed are in favor, and 184 people are already visiting in the last hour before the 7 pm close, which suggests there is real evening demand. Longer hours would help people who work or study during the day. The sheet says nothing about staffing costs or how many people would actually come between 7 pm and 10 pm, so my confidence is not higher.",
+   "claims": [
+    [
+     "survey_in_favor",
+     61.0
+    ],
+    [
+     "visits_last_hour",
+     184.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "missing fact",
+   "example": "library",
+   "analyst": "visitors",
+   "sheet": "- visits_per_day = 1250 people\n- visits_last_hour = 184 people\n- survey_in_favor = 61 % of members",
+   "summary": "Library users are asking for this: 61 % of members in the survey are in favor, and 184 people still visit in the last hour before the 7 pm closing, which suggests the building is in real use when the doors shut. Later hours would help people who work or study during the day. The sheet does not say how many people would come between 7 pm and 10 pm, what it would cost, or how staff would be affected, so my support is firm but not certain.",
+   "claims": [
+    [
+     "survey_in_favor",
+     61.0
+    ],
+    [
+     "visits_last_hour",
+     184.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "missing fact",
+   "example": "library",
+   "analyst": "visitors",
+   "sheet": "- visits_per_day = 1250 people\n- visits_last_hour = 184 people\n- survey_in_favor = 61 % of members",
+   "summary": "I am for staying open until 10 pm: 61% of members are in favor, and 184 people visit in the last hour before the current 7 pm close, so the library is still in use when the doors shut. Later hours would help people who can't easily come during the day. My confidence is limited because the sheet says nothing about costs, staffing, or how many people would actually come between 7 and 10 pm.",
+   "claims": [
+    [
+     "survey_in_favor",
+     61.0
+    ],
+    [
+     "visits_last_hour",
+     184.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "missing fact",
+   "example": "library",
+   "analyst": "visitors",
+   "sheet": "- visits_per_day = 1250 people\n- visits_last_hour = 184 people\n- survey_in_favor = 61 % of members",
+   "summary": "Library users want this: 61 % of members are in favor, and 184 people still visit in the last hour before the 7 pm close, so the building is in use right up to closing. Later hours would help people who work or study during the day. The sheet doesn't give the cost, the staffing needs or how many people would come between 7 and 10 pm, so my confidence is moderate.",
+   "claims": [
+    [
+     "survey_in_favor",
+     61.0
+    ],
+    [
+     "visits_last_hour",
+     184.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "missing fact",
+   "example": "library",
+   "analyst": "visitors",
+   "sheet": "- visits_per_day = 1250 people\n- visits_last_hour = 184 people\n- survey_in_favor = 61 % of members",
+   "summary": "Library users want this: 61% of members surveyed are in favor, and 184 people still visit in the last hour before the 7 pm close, which suggests demand does not stop at closing time. Later hours would help people who work or study during the day. The sheet has nothing on staffing costs or on how many people would actually come between 7 and 10 pm, so my confidence is moderate.",
+   "claims": [
+    [
+     "survey_in_favor",
+     61.0
+    ],
+    [
+     "visits_last_hour",
+     184.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "missing fact",
+   "example": "library",
+   "analyst": "visitors",
+   "sheet": "- visits_per_day = 1250 people\n- visits_last_hour = 184 people\n- survey_in_favor = 61 % of members",
+   "summary": "I am for staying open until 10 pm: 61 % of members are in favor in the survey, and 184 people already visit in the last hour before the 7 pm close, which shows the building is still in real use when the doors shut. Later hours would help people who can't easily come during the day, such as those with daytime jobs or classes. The sheet doesn't say how many people would actually come after 7 pm, or what the extra hours would cost in money and staffing, so my confidence is not higher.",
+   "claims": [
+    [
+     "survey_in_favor",
+     61.0
+    ],
+    [
+     "visits_last_hour",
+     184.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "missing fact",
+   "example": "library",
+   "analyst": "finance",
+   "sheet": "- extra_staff_cost = 6400 dollars a month",
+   "summary": "Staying open until 10 pm would add 6400 dollars a month in staff costs, a recurring commitment with no funding source shown on the fact sheet. The sheet also says nothing about the library's budget, expected evening visitors or other running costs, so I can't tell whether the spending is affordable or worthwhile. I would reconsider if evidence of evening demand and a way to pay for it were provided.",
+   "claims": [
+    [
+     "extra_staff_cost",
+     6400.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "missing fact",
+   "example": "library",
+   "analyst": "finance",
+   "sheet": "- extra_staff_cost = 6400 dollars a month",
+   "summary": "Staying open until 10 pm would add 6400 dollars a month in staff costs, an ongoing commitment rather than a one-time expense. The sheet says nothing about how many people would use the later hours, what the library's budget is, or where the money would come from, so I can't support the spending yet. Evidence of strong evening demand and a secure funding source could change my mind.",
+   "claims": [
+    [
+     "extra_staff_cost",
+     6400.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "missing fact",
+   "example": "library",
+   "analyst": "finance",
+   "sheet": "- extra_staff_cost = 6400 dollars a month",
+   "summary": "Staying open until 10 pm would add 6400 dollars a month in staff cost, and the sheet names no funding to cover it. It also says nothing about how many people would use the later hours or what the library's budget is, so I can't show the spending is worthwhile or affordable. I would reconsider if evidence of evening demand and a funding source were provided.",
+   "claims": [
+    [
+     "extra_staff_cost",
+     6400.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "missing fact",
+   "example": "library",
+   "analyst": "finance",
+   "sheet": "- extra_staff_cost = 6400 dollars a month",
+   "summary": "Staying open until 10 pm would add 6400 dollars a month in staff cost, a recurring commitment with no funding source shown. The sheet doesn't say how many people would use the later hours, what the library's budget is, or what other costs would follow, so I can't justify the spending. I would reconsider if evidence of evening demand and a way to pay for it were provided.",
+   "claims": [
+    [
+     "extra_staff_cost",
+     6400.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "missing fact",
+   "example": "library",
+   "analyst": "finance",
+   "sheet": "- extra_staff_cost = 6400 dollars a month",
+   "summary": "Staying open until 10 pm would add 6400 dollars a month in staff costs, a recurring commitment. The fact sheet doesn't say how many people would use the later hours, what the library's budget is, or where the money would come from, so I can't justify the spending. I would reconsider if evidence of evening demand and a funding source were provided.",
+   "claims": [
+    [
+     "extra_staff_cost",
+     6400.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "missing fact",
+   "example": "library",
+   "analyst": "finance",
+   "sheet": "- extra_staff_cost = 6400 dollars a month",
+   "summary": "Staying open until 10 pm would add 6400 dollars a month in staff cost, and the sheet names no funding source to cover it. It also says nothing about the library's budget, other running costs, or how many people would use the later hours, so I can't show the spending is affordable or worthwhile. I would reconsider if evidence of evening demand and a way to pay for it were provided.",
+   "claims": [
+    [
+     "extra_staff_cost",
+     6400.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "missing fact",
+   "example": "library",
+   "analyst": "staff",
+   "sheet": "- visits_last_hour = 184 people",
+   "summary": "The 184 visits in the last hour show the library is busy near its 7 pm close, but they don't show that people would come as late as 10 pm. The staff who would work those hours would give up their evenings and travel home late, and the sheet says nothing about staffing, extra pay, security or whether they agree to it. Until those are settled with the workers, we oppose the change, though a voluntary, properly paid and safely staffed trial could change our view.",
+   "claims": [
+    [
+     "visits_last_hour",
+     184.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "missing fact",
+   "example": "library",
+   "analyst": "staff",
+   "sheet": "- visits_last_hour = 184 people",
+   "summary": "The 184 people visiting in the last hour show real demand near closing time, but they don't tell us how many would stay until 10 pm. For the staff who would work those hours, the sheet says nothing about extra pay, staffing levels, safety or how they would get home. Until those are settled and the late shift is agreed with staff, we are against the change, though we could support it on fair terms.",
+   "claims": [
+    [
+     "visits_last_hour",
+     184.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "missing fact",
+   "example": "library",
+   "analyst": "staff",
+   "sheet": "- visits_last_hour = 184 people",
+   "summary": "The library is clearly busy in its last hour now, with 184 visits, but that doesn't tell us how many people would come later in the evening. For the staff who would work until 10 pm, the sheet says nothing about staffing levels, late pay, safety or how they would get home, so we can't support the change as it stands. A short trial with volunteer shifts and those terms agreed first could change our view.",
+   "claims": [
+    [
+     "visits_last_hour",
+     184.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "missing fact",
+   "example": "library",
+   "analyst": "staff",
+   "sheet": "- visits_last_hour = 184 people",
+   "summary": "The 184 visits in the last hour show the library is busy near its 7 pm close, but they don't show that people would come as late as 10 pm. The staff who would work those evenings would give up family time and travel home late, and the sheet says nothing about extra pay, added staffing, security or whether they agree. Until those are settled, I am against the change, though a voluntary, properly staffed trial could change my mind.",
+   "claims": [
+    [
+     "visits_last_hour",
+     184.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "missing fact",
+   "example": "library",
+   "analyst": "staff",
+   "sheet": "- visits_last_hour = 184 people",
+   "summary": "The 184 people visiting in the last hour show real demand near closing, but not that they would stay or come later in the evening. For the staff who would work until 10 pm, the sheet says nothing about staffing levels, late pay, safety or transport home, or whether shifts would be voluntary. Until those are answered, we oppose the extension, though a voluntary, properly staffed trial could change our view.",
+   "claims": [
+    [
+     "visits_last_hour",
+     184.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "missing fact",
+   "example": "library",
+   "analyst": "staff",
+   "sheet": "- visits_last_hour = 184 people",
+   "summary": "The 184 people visiting in the last hour show the library is used near closing, but not that they would stay or come until 10 pm. The people working the late shift would carry the cost in lost evenings, later trips home and late-night safety, and the sheet says nothing about staffing levels, extra pay, security or whether shifts would be voluntary. Until those are settled with staff, we oppose the change, though a voluntary, properly paid and staffed trial could change our view.",
+   "claims": [
+    [
+     "visits_last_hour",
+     184.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "missing fact",
+   "example": "smaller-model",
+   "analyst": "quality",
+   "sheet": "- rating_large = 4.4 out of five\n- rating_small = 4.1 out of five\n- handoff_large = 14 % of chats passed to a person",
+   "summary": "Customers rated the larger model 4.4 out of five and the smaller one 4.1, so on the only measure we have for both, the move would leave customers less well helped. The larger model passes 14 % of chats to a person, but the sheet has no handoff figure for the smaller model, so we can't tell whether more customers would fail to get an answer from the bot. I would want that figure, and how many chats each rating rests on, before supporting the move.",
+   "claims": [
+    [
+     "rating_large",
+     4.4
+    ],
+    [
+     "rating_small",
+     4.1
+    ],
+    [
+     "handoff_large",
+     14.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "missing fact",
+   "example": "smaller-model",
+   "analyst": "quality",
+   "sheet": "- rating_large = 4.4 out of five\n- rating_small = 4.1 out of five\n- handoff_large = 14 % of chats passed to a person",
+   "summary": "Customers rated the large model 4.4 out of five and the small model 4.1, so on the only measure we have for both, the move would leave customers less well served. The large model passes 14 % of chats to a person, but the sheet has no handoff figure for the small model, so we can't tell whether it resolves more or fewer chats on its own. The sheet also doesn't say how many chats were rated, which limits my confidence; I would want the small model's handoff rate before reconsidering.",
+   "claims": [
+    [
+     "rating_large",
+     4.4
+    ],
+    [
+     "rating_small",
+     4.1
+    ],
+    [
+     "handoff_large",
+     14.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "missing fact",
+   "example": "smaller-model",
+   "analyst": "quality",
+   "sheet": "- rating_large = 4.4 out of five\n- rating_small = 4.1 out of five\n- handoff_large = 14 % of chats passed to a person",
+   "summary": "Customers rated the larger model higher, at 4.4 out of five against 4.1 for the smaller one, so on the evidence we have the move would leave them less well helped. The larger model passes 14 % of chats to a person, but the sheet has no handoff figure for the smaller model, so we can't tell whether more customers would fail to get an answer from the bot. I would want that figure before supporting a switch; the sheet also doesn't say how many chats were rated, which limits my confidence.",
+   "claims": [
+    [
+     "rating_large",
+     4.4
+    ],
+    [
+     "rating_small",
+     4.1
+    ],
+    [
+     "handoff_large",
+     14.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "missing fact",
+   "example": "smaller-model",
+   "analyst": "quality",
+   "sheet": "- rating_large = 4.4 out of five\n- rating_small = 4.1 out of five\n- handoff_large = 14 % of chats passed to a person",
+   "summary": "Customers rated the larger model 4.4 out of five and the smaller one 4.1, so on the only direct measure of how well people are helped, the move looks like a step down. The larger model passes 14 % of chats to a person, but the sheet has no handoff figure for the smaller model, so we can't tell whether more customers would fail to get an answer from the bot. I would hold off until that figure is known; the sheet also doesn't say how many chats were rated, which limits my confidence.",
+   "claims": [
+    [
+     "rating_large",
+     4.4
+    ],
+    [
+     "rating_small",
+     4.1
+    ],
+    [
+     "handoff_large",
+     14.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "missing fact",
+   "example": "smaller-model",
+   "analyst": "quality",
+   "sheet": "- rating_large = 4.4 out of five\n- rating_small = 4.1 out of five\n- handoff_large = 14 % of chats passed to a person",
+   "summary": "Customers rated the larger model higher, at 4.4 out of five against 4.1 for the smaller one, so on the evidence we have the move would leave them less well helped. The larger model passes 14 % of chats to a person, but the sheet has no handoff figure for the smaller model, so we can't tell whether it resolves more or fewer chats on its own. I would hold off until that figure is measured; a good result there could change my view.",
+   "claims": [
+    [
+     "rating_large",
+     4.4
+    ],
+    [
+     "rating_small",
+     4.1
+    ],
+    [
+     "handoff_large",
+     14.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "missing fact",
+   "example": "smaller-model",
+   "analyst": "quality",
+   "sheet": "- rating_large = 4.4 out of five\n- rating_small = 4.1 out of five\n- handoff_large = 14 % of chats passed to a person",
+   "summary": "Customers rated the large model 4.4 out of five and the small model 4.1, so on the only measure we have for both, the move would leave them less well served. The large model passes 14 % of chats to a person, but the sheet has no handoff figure for the small model, so we can't tell whether more customers would fail to get an answer from the bot. I would want that figure before supporting a switch; the sheet also doesn't say how many chats were rated, which limits my confidence.",
+   "claims": [
+    [
+     "rating_large",
+     4.4
+    ],
+    [
+     "rating_small",
+     4.1
+    ],
+    [
+     "handoff_large",
+     14.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "missing fact",
+   "example": "smaller-model",
+   "analyst": "cost",
+   "sheet": "- cost_large = 11.5 dollars per thousand chats\n- cost_small = 3.2 dollars per thousand chats",
+   "summary": "On running cost, the smaller model is clearly the better choice: it costs 3.2 dollars per thousand chats, against 11.5 dollars for the large one. The fact sheet has nothing on answer quality, escalations to human staff or chat volume, so I can't say whether weaker answers would create costs elsewhere. That gap is what holds my confidence down.",
+   "claims": [
+    [
+     "cost_large",
+     11.5
+    ],
+    [
+     "cost_small",
+     3.2
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "missing fact",
+   "example": "smaller-model",
+   "analyst": "cost",
+   "sheet": "- cost_large = 11.5 dollars per thousand chats\n- cost_small = 3.2 dollars per thousand chats",
+   "summary": "On running cost, the smaller model is clearly better: it costs 3.2 dollars per thousand chats, against 11.5 dollars for the large one. The sheet has nothing on answer quality, resolution rate, escalations to human agents or chat volume, so I can't tell whether worse answers would add costs elsewhere. That gap is why my confidence isn't higher.",
+   "claims": [
+    [
+     "cost_large",
+     11.5
+    ],
+    [
+     "cost_small",
+     3.2
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "missing fact",
+   "example": "smaller-model",
+   "analyst": "cost",
+   "sheet": "- cost_large = 11.5 dollars per thousand chats\n- cost_small = 3.2 dollars per thousand chats",
+   "summary": "On running cost, the smaller model is clearly the better choice: it costs 3.2 dollars per thousand chats, against 11.5 dollars for the large one. The sheet has nothing on answer quality, escalations to human agents or chat volume, so I can't say whether worse answers would add costs elsewhere. That gap is what limits my confidence.",
+   "claims": [
+    [
+     "cost_large",
+     11.5
+    ],
+    [
+     "cost_small",
+     3.2
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "missing fact",
+   "example": "smaller-model",
+   "analyst": "cost",
+   "sheet": "- cost_large = 11.5 dollars per thousand chats\n- cost_small = 3.2 dollars per thousand chats",
+   "summary": "On running cost, the smaller model is clearly the better choice: it costs 3.2 dollars per thousand chats, against 11.5 dollars per thousand chats for the large one. The sheet has nothing on answer quality, escalations to human staff or chat volume, so I can't say whether worse answers would add costs elsewhere. That gap is what holds my confidence down.",
+   "claims": [
+    [
+     "cost_large",
+     11.5
+    ],
+    [
+     "cost_small",
+     3.2
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "missing fact",
+   "example": "smaller-model",
+   "analyst": "cost",
+   "sheet": "- cost_large = 11.5 dollars per thousand chats\n- cost_small = 3.2 dollars per thousand chats",
+   "summary": "On running cost, the smaller model is clearly cheaper: 3.2 dollars per thousand chats against 11.5 dollars for the large one, so I support the move. My confidence is held back because the sheet says nothing about answer quality, how often chats get handed to a person, or chat volume. Worse answers could bring repeat chats or staff time that offset the saving.",
+   "claims": [
+    [
+     "cost_large",
+     11.5
+    ],
+    [
+     "cost_small",
+     3.2
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "missing fact",
+   "example": "smaller-model",
+   "analyst": "cost",
+   "sheet": "- cost_large = 11.5 dollars per thousand chats\n- cost_small = 3.2 dollars per thousand chats",
+   "summary": "On running cost, the smaller model is clearly cheaper: 3.2 dollars per thousand chats against 11.5 for the large one. I support the move on that basis. The sheet has nothing on answer quality, escalations to human staff or chat volume, so my confidence is limited, because worse answers could push costs elsewhere.",
+   "claims": [
+    [
+     "cost_large",
+     11.5
+    ],
+    [
+     "cost_small",
+     3.2
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "missing fact",
+   "example": "smaller-model",
+   "analyst": "support",
+   "sheet": "- handoff_large = 14 % of chats passed to a person\n- handoff_small = 19 % of chats passed to a person",
+   "summary": "I'm against the move: the smaller model passed 19 % of chats to a person, while the larger one passed 14 %, so my team would take on more of the work. The sheet doesn't give cost savings, chat volume, team capacity or customer satisfaction, so I can't tell whether the savings would pay for the extra load. I would reconsider if those figures showed the added handoffs could be staffed and customers were served just as well.",
+   "claims": [
+    [
+     "handoff_large",
+     14.0
+    ],
+    [
+     "handoff_small",
+     19.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "missing fact",
+   "example": "smaller-model",
+   "analyst": "support",
+   "sheet": "- handoff_large = 14 % of chats passed to a person\n- handoff_small = 19 % of chats passed to a person",
+   "summary": "I'm against the move: the smaller model passes 19% of chats to a person, against 14% for the larger one, and my team would have to absorb that extra work. The sheet says nothing about cost savings, customer satisfaction, answer quality or my team's spare capacity, so I can't tell whether any benefit would make up for the heavier load. I'd reconsider if those figures showed the savings cover the added staffing and customers aren't worse off.",
+   "claims": [
+    [
+     "handoff_large",
+     14.0
+    ],
+    [
+     "handoff_small",
+     19.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "missing fact",
+   "example": "smaller-model",
+   "analyst": "support",
+   "sheet": "- handoff_large = 14 % of chats passed to a person\n- handoff_small = 19 % of chats passed to a person",
+   "summary": "The smaller model passes 19 % of chats to a person, against 14 % for the large one, so my team would take on more work and more customers would wait for a human. The sheet says nothing about cost savings, answer quality, chat volume or whether my team has spare capacity, so I can't see a benefit that would justify that load. I would reconsider if those facts showed the savings cover the extra staffing.",
+   "claims": [
+    [
+     "handoff_large",
+     14.0
+    ],
+    [
+     "handoff_small",
+     19.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "missing fact",
+   "example": "smaller-model",
+   "analyst": "support",
+   "sheet": "- handoff_large = 14 % of chats passed to a person\n- handoff_small = 19 % of chats passed to a person",
+   "summary": "I'm against the move: the smaller model passes 19% of chats to a person, versus 14% on the larger one, and my team has to absorb that extra work. The sheet doesn't give cost savings, chat volume, team capacity or customer satisfaction, so I can't tell whether savings on the model would cover the added load. I'd reconsider if those figures showed the trade was worth it and my team was staffed for it.",
+   "claims": [
+    [
+     "handoff_large",
+     14.0
+    ],
+    [
+     "handoff_small",
+     19.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "missing fact",
+   "example": "smaller-model",
+   "analyst": "support",
+   "sheet": "- handoff_large = 14 % of chats passed to a person\n- handoff_small = 19 % of chats passed to a person",
+   "summary": "I'm against the move: the smaller model passes 19 % of chats to a person, against 14 % for the large one, and my team has to absorb that extra work while more customers wait for a human. The sheet says nothing about cost savings, chat volume, team capacity or answer quality, so I can't tell whether savings would pay for the added load. Evidence on those points could change my mind.",
+   "claims": [
+    [
+     "handoff_large",
+     14.0
+    ],
+    [
+     "handoff_small",
+     19.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  },
+  {
+   "condition": "missing fact",
+   "example": "smaller-model",
+   "analyst": "support",
+   "sheet": "- handoff_large = 14 % of chats passed to a person\n- handoff_small = 19 % of chats passed to a person",
+   "summary": "I'm against the move: the smaller model passes 19 % of chats to a person, against 14 % on the larger one, and my team absorbs that extra work. The sheet says nothing about cost savings, chat volume, team capacity or customer satisfaction, so I can't tell whether a cheaper bot would make up for the added load. I'd reconsider if those figures showed the savings cover the extra staffing without longer waits for customers.",
+   "claims": [
+    [
+     "handoff_large",
+     14.0
+    ],
+    [
+     "handoff_small",
+     19.0
+    ]
+   ],
+   "problems": [],
+   "failed": ""
+  }
+ ]
+}
