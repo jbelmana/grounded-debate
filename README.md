@@ -93,10 +93,11 @@ An earlier live run, which I didn't keep, found a bug in my check. The prompt sa
 
 - It reads digits, in English. "Errors went up tenfold" gets through.
 - It knows a number is on the sheet. It can't tell that "errors fell from 2.31% to 0.41%" has it backwards.
+- If the question says "7 pm", then "at 7" passes even when it isn't about the time.
 - It can't tell a unit is wrong. "842 dollars" passes if the sheet says 842 ms.
 - It rejects honest arithmetic and harmless numbers such as "in 1 hour", or "out of 5" when the sheet says "out of five". The next step would be to let an agent show its sum and check that.
 - A vote's weight is the model's own confidence, and nothing checks that. Neutral votes carry no weight.
-- I haven't shown that debating gives better decisions than one vote. In the nine debates, three of the 27 votes changed side and the verdict never did.
+- I haven't shown that debating gives better decisions than one vote. In the nine debates, three of the 27 votes changed stance and the verdict never did.
 
 ## Tests
 

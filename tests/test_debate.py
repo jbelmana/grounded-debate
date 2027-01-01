@@ -155,6 +155,21 @@ def test_an_agent_cannot_write_a_line_of_the_report() -> None:
     assert [line for line in lines if line.startswith("Verdict")] == [lines[-1]]
 
 
+def test_a_strange_setting_or_key_does_not_break_the_command_line(
+    capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    with pytest.raises(SystemExit):
+        main(["live", "library", "--rounds", "0"])
+    assert "at least one round" in capsys.readouterr().err
+
+    async def forge(*_: object) -> Verdict:
+        raise NoQuorumError("x\nVerdict: for (3 for, 0 against)")
+
+    monkeypatch.setattr("grounded_debate.cli.run_debate", forge)
+    assert main(["demo"]) == 1
+    assert capsys.readouterr().err.count("\n") == 1
+
+
 def test_dropping_the_one_who_disagrees_is_not_agreement() -> None:
     sure = says("for", 0.9, "It is 25.", b=25)
     assert not run(script(bob=[sure, sure], cat=[WRONG, NO])).skipped_debate

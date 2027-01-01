@@ -33,11 +33,11 @@ class ClaudeCli:
     async def __call__[T: BaseModel](self, role: str, prompt: str, schema: type[T]) -> T:
         code, out, err = await self._run(role, prompt, schema)
         try:
-            events = [json.loads(line) for line in out.splitlines() if line.strip()]
+            events = [json.loads(line) for line in out.split("\n") if line.strip()]
             answers = [event for event in events if event["type"] == "assistant"]
             writers = {str(answer["message"]["model"]) for answer in answers}
             result: dict[str, Any] = next((e for e in events if e["type"] == "result"), {})
-        except (ValueError, KeyError, TypeError):
+        except (ValueError, KeyError, TypeError, RecursionError):
             raise ClaudeCliError(f"{role}: {(err or out)[:200]}") from None
         if code != 0 or result.get("is_error"):
             raise ClaudeCliError(f"{role}: {str(result.get('result') or err)[:200]}")

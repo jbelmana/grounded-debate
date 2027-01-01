@@ -13,9 +13,10 @@ from collections.abc import Iterator
 from dataclasses import dataclass
 
 SCALES = {
+    **dict.fromkeys(("dozen", "dozens"), 12),
     **dict.fromkeys(("hundred", "hundreds"), 1e2),
     **dict.fromkeys(("k", "thousand", "thousands"), 1e3),
-    **dict.fromkeys(("m", "mm", "mn", "mln", "million", "millions"), 1e6),
+    **dict.fromkeys(("m", "mm", "mn", "mln", "mil", "million", "millions"), 1e6),
     **dict.fromkeys(("b", "bn", "bln", "billion", "billions"), 1e9),
     **dict.fromkeys(("t", "tn", "trn", "trillion", "trillions"), 1e12),
 }
@@ -32,10 +33,12 @@ NUMBER = re.compile(
 LONGEST = 30  # a longer run of digits isn't a number anyone measured
 NEARBY = 60  # how far to look for the words around a number
 
-SCALE_WORDS = re.compile(rf"(?:[ _-]*(?:{'|'.join(SCALES)})(?!\w))*")
-WORD_AFTER = re.compile(r"[ _-]*(%|[^\W\d_]+)")
-WORD_BEFORE = re.compile(r"(out of|[^\W\d_]+)[ _#-]*$")
-# In "7 to 10 pm" and "3 to 5 million", what follows the second number counts for both.
+SCALE_WORDS = re.compile(rf"(?:[ +-]*(?:{'|'.join(SCALES)})(?!\w))*")
+WORD_AFTER = re.compile(r"[ +-]*(%|[^\W\d_]+)")
+# What stands around a pair counts for both, as in "from 7 to 10" and "3 to 5 million".
+WORD_BEFORE = re.compile(
+    r"(out of|[^\W\d_]+)[ #-]*(?:[\d.,]+ ?(?:and|to|or|-|–) ?)?$"  # noqa: RUF001
+)
 JOINED_TO = re.compile(r" ?(?:and|to|or|-|–) ?[\d.,]+")  # noqa: RUF001
 
 
@@ -64,9 +67,12 @@ def find_numbers(text: str) -> Iterator[Written]:
             continue
         earlier = WORD_BEFORE.search(text[max(0, match.start() - NEARBY) : match.start()])
         later = text[match.end() : match.end() + NEARBY]
-        if not found["tail"] and match.group()[-1].isdigit() and (joined := JOINED_TO.match(later)):
+        ends = match.group()[-1]
+        if ends.isdigit() and (joined := JOINED_TO.match(later)):
             later = later[joined.end() :]
         scale, after = _what_follows(found["tail"] + later)
+        if ends in ".," and not found["tail"]:
+            after = ""  # the sentence moved on, so the next word isn't about this number
         scale *= 10.0 ** int(found["power"] or 0)
         part = found["part"] or ""
         yield Written(
@@ -80,14 +86,17 @@ def find_numbers(text: str) -> Iterator[Written]:
 
 def _clean(text: str) -> str:
     """Take away everything that only changes how a number looks."""
-    text = unicodedata.normalize("NFKC", text).lower()  # turns ⁹⁹ into 99, and ½ into 1/2
+    text = unicodedata.normalize("NFKC", text)  # turns ⁹⁹ into 99, and ½ into 1/2
+    text = re.sub(r"(?<=\d) ?M\b", " million", text).lower()  # only a small m can be minutes
     text = "".join(c for c in text if unicodedata.category(c) != "Cf")  # invisible characters
     text = re.sub(r"(?<!\d)[*`~\\]|[*`~\\](?!\d)", "", text)  # bold and code marks, not 5*7
+    text = re.sub(r"(?<![^\W_])_+|_+(?![^\W_])", " ", text)  # _57_ but not p95_latency
     text = re.sub(r'\.{2,}|[()\[\]{}"“”]', " ", text)
     text = " ".join(text.split())
     text = re.sub(r" ?\b(?:percent|per cent|pct)\b", "%", text)
     text = re.sub(r"\b([01]?\d|2[0-4]):00(?!\d)", r"\1 ", text)
-    return re.sub(r"\b(\d{1,3})th percentile", r"p\1", text)
+    text = re.sub(r"\b([ap])\.m\b\.?", r"\1m", text)
+    return re.sub(r"\b(\d{1,3})th[ -]percentile", r"p\1", text)
 
 
 def _what_follows(text: str) -> tuple[float, str]:

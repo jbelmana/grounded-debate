@@ -34,13 +34,17 @@ def main(argv: Sequence[str] | None = None) -> int:
         example, settings = ROLLBACK, Settings(rounds=1)
     else:
         ask = ClaudeCli(args.model)
-        example, settings = EXAMPLES[args.example], Settings(rounds=args.rounds)
+        example = EXAMPLES[args.example]
+        try:
+            settings = Settings(rounds=args.rounds)
+        except ValueError as error:
+            parser.error(str(error))
     try:
         verdict = asyncio.run(
             run_debate(example.question, example.sheet(), example.panel, ask, settings)
         )
     except (NoQuorumError, StaleFactsError) as error:
-        print(f"No verdict. {error}", file=sys.stderr)
+        print(one_line(f"No verdict. {error}"), file=sys.stderr)
         return 1
     print(report(example.question, verdict))
     return 0

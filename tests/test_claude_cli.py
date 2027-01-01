@@ -10,7 +10,7 @@ import pytest
 from grounded_debate.claude_cli import ClaudeCli, ClaudeCliError
 from grounded_debate.models import Argument
 
-ANSWER = {"argument": "Yes.", "claims": []}
+ANSWER = {"argument": "Yes.\u2028", "claims": []}
 
 
 @pytest.fixture
@@ -23,6 +23,11 @@ def claude(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     return script
 
 
+def _json(event: object) -> str:
+    """The real command doesn't escape these, and Python can take them for line breaks."""
+    return json.dumps(event, ensure_ascii=False)
+
+
 def prints(writer: str = "m", **result: object) -> str:
     """One event per line, as the real command prints them."""
     events = [
@@ -30,7 +35,7 @@ def prints(writer: str = "m", **result: object) -> str:
         {"type": "assistant", "message": {"model": writer}},
         {"type": "result", "modelUsage": {writer: {}, "helper": {}}, **result},
     ]
-    lines = "\n".join(map(json.dumps, events))
+    lines = "\n".join(map(_json, events))
     return f"#!/bin/sh\ncat > /dev/null\ncat <<'END'\n{lines}\nEND\n"
 
 
@@ -40,7 +45,7 @@ def ask(timeout: float = 5) -> Argument:
 
 def test_the_answer_comes_back_as_the_schema(claude: Path) -> None:
     claude.write_text(prints(structured_output=ANSWER))
-    assert ask() == Argument(argument="Yes.", claims=[])
+    assert ask() == Argument(argument="Yes.\u2028", claims=[])
 
 
 @pytest.mark.parametrize(

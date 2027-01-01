@@ -19,7 +19,7 @@ MAX_ROUNDING_PCT = 5.0
 # Too common to tie a number to its meaning.
 COMMON_WORDS = {"", "a", "an", "and", "at", "by", "for", "in", "is", "of", "on", "the", "to"}
 # After "7 pm", these are enough to say 7 again, as in "closes at 7" or "from 7 to 10".
-TIME_WORDS = {"after", "and", "at", "before", "by", "from", "past", "since", "till", "to", "until"}
+TIME_WORDS = {"at", "before", "between", "from", "past", "since", "till", "until"}
 
 
 def check(
@@ -52,7 +52,7 @@ def check_prose(text: str, sheet: FactSheet, told: Sequence[str] = ()) -> list[P
     given = [n for part in (*told, *sheet.words()) for n in find_numbers(part)]
     unmatched = [
         number.raw
-        for number in find_numbers(text)
+        for number in dict.fromkeys(find_numbers(text))
         if not any(_repeats(number, other, units) for other in given)
         and not any(_same_number(number, fact) for fact in sheet.facts.values())
     ]
@@ -73,7 +73,7 @@ def _repeats(number: Written, given: Written, units: set[str]) -> bool:
     if number.after in units:  # "after release 42% of orders failed" is about something else
         return False
     if given.after in {"am", "pm"} and number.before in TIME_WORDS:
-        return True
+        return number.after not in {"am", "pm", "times", "x"}
     return number.before == given.before and number.before not in COMMON_WORDS
 
 
