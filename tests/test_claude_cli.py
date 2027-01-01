@@ -2,6 +2,7 @@ import asyncio
 import json
 import os
 import stat
+import time
 from pathlib import Path
 
 import pytest
@@ -22,8 +23,15 @@ def claude(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     return script
 
 
-def prints(reply: object) -> str:
-    return f"#!/bin/sh\ncat > /dev/null\ncat <<'END'\n{json.dumps(reply)}\nEND\n"
+def prints(writer: str = "m", **result: object) -> str:
+    """One event per line, as the real command prints them."""
+    events = [
+        {"type": "system"},
+        {"type": "assistant", "message": {"model": writer}},
+        {"type": "result", "modelUsage": {writer: {}, "helper": {}}, **result},
+    ]
+    lines = "\n".join(map(json.dumps, events))
+    return f"#!/bin/sh\ncat > /dev/null\ncat <<'END'\n{lines}\nEND\n"
 
 
 def ask(timeout: float = 5) -> Argument:
@@ -31,20 +39,22 @@ def ask(timeout: float = 5) -> Argument:
 
 
 def test_the_answer_comes_back_as_the_schema(claude: Path) -> None:
-    claude.write_text(prints({"modelUsage": {"m": {}}, "structured_output": ANSWER}))
+    claude.write_text(prints(structured_output=ANSWER))
     assert ask() == Argument(argument="Yes.", claims=[])
 
 
 @pytest.mark.parametrize(
-    ("reply", "message"),
+    ("script", "message"),
     [
-        ({"modelUsage": {"big": {}}, "structured_output": ANSWER}, "asked for m, got big"),
-        ({"modelUsage": {"m": {}}}, "no structured output"),
-        ({"is_error": True, "result": "usage limit reached"}, "usage limit reached"),
+        (prints("big", structured_output=ANSWER), "asked for m, got .'big'."),
+        (prints(), "no structured output"),
+        (prints(is_error=True, result="usage limit reached"), "usage limit reached"),
+        ("#!/bin/sh\necho 5\n", "ann: 5"),
+        ("#!/bin/sh\necho '{}'\n", "ann: {}"),
     ],
 )
-def test_a_bad_reply_says_what_was_wrong(claude: Path, reply: object, message: str) -> None:
-    claude.write_text(prints(reply))
+def test_a_bad_reply_says_what_was_wrong(claude: Path, script: str, message: str) -> None:
+    claude.write_text(script)
     with pytest.raises(ClaudeCliError, match=message):
         ask()
 
@@ -56,9 +66,10 @@ def test_plain_text_is_an_error_too(claude: Path) -> None:
 
 
 @pytest.mark.parametrize("how", ["timeout", "cancel"])
-def test_the_command_is_stopped(claude: Path, how: str) -> None:
+def test_the_command_and_what_it_started_are_stopped(claude: Path, how: str) -> None:
     pid_file = claude.parent / "pid"
-    claude.write_text(f"#!/bin/sh\necho $$ > {pid_file}\nexec sleep 30\n")
+    # The sleep is a second process, and it holds the output open.
+    claude.write_text(f"#!/bin/sh\nsleep 30 &\necho $! > {pid_file}\nwait\n")
 
     async def scenario() -> None:
         call = ClaudeCli("m", 2 if how == "timeout" else 30)("ann", "prompt", Argument)
@@ -70,6 +81,8 @@ def test_the_command_is_stopped(claude: Path, how: str) -> None:
         with pytest.raises((ClaudeCliError, asyncio.CancelledError)):
             await task
 
+    started = time.monotonic()
     asyncio.run(scenario())
+    assert time.monotonic() - started < 10
     with pytest.raises(ProcessLookupError):
         os.kill(int(pid_file.read_text()), 0)

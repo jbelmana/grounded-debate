@@ -46,12 +46,15 @@ class Settings:
     rounds: int = 2
     quorum: int = 2
     max_age: timedelta = timedelta(hours=1)
+    skip_if_agreed: bool = True
     agreed_share: float = 0.8
     agreed_confidence: float = 0.7
 
     def __post_init__(self) -> None:
         if self.rounds < 1 or self.quorum < 1:
             raise ValueError("a debate needs at least one round and one vote")
+        if not (0 < self.agreed_share <= 1 and 0 <= self.agreed_confidence <= 1):
+            raise ValueError("a share and a confidence are between 0 and 1")
 
 
 async def run_debate(
@@ -64,12 +67,14 @@ async def run_debate(
 ) -> Verdict:
     """Runs one decision. Raises StaleFactsError or NoQuorumError instead of guessing."""
     cfg = settings or Settings()
+    if cfg.quorum > len(panel):
+        raise ValueError(f"{cfg.quorum} votes needed, but the panel has {len(panel)}")
     sheet.require_fresh(now or datetime.now(UTC), cfg.max_age)
 
     told = (question, *(analyst.brief for analyst in panel))
     first = await _vote(question, sheet, panel, ask)
     require_quorum(first, cfg.quorum)
-    if agreed(first, cfg.agreed_share, cfg.agreed_confidence):
+    if cfg.skip_if_agreed and agreed(first, cfg.agreed_share, cfg.agreed_confidence):
         return _verdict(first, (), first, skipped=True)
 
     turns: list[Turn] = []

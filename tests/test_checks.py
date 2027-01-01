@@ -64,6 +64,8 @@ def test_tolerance_belongs_to_the_fact() -> None:
         "p95_wait is 12.5 per 1000 orders.",
         "The share is 1.234e-05.",
         "No numbers at all.",
+        "The p95 wait is 12.5m, or **12.5** minutes.",
+        "The 95th percentile wait is 12.5 minutes.",
     ],
 )
 def test_honest_prose_passes(text: str) -> None:
@@ -88,23 +90,59 @@ def test_honest_prose_passes(text: str) -> None:
         "We had 1250 million visits.",
         "We had 1.25e6 visits.",
         "We had 1250,00 visits.",
+        "We had 1250 bn visits.",
+        "We had 1250 M visits.",
+        "We had 1250mn visits.",
+        "We had 1250 millions of visits.",
+        "We had 1250 hundred thousand visits.",
+        "We had **1250** million visits.",
+        "We had 1250 (thousand) visits.",
+        "We had 1250\u200b million visits.",
+        "We had 1250 to 1250 million visits.",
+        "We had 1250.000 visits.",
+        "Errors are ⁹⁹%.",
+        "Errors are at ½.",
+        "Errors are at ９９％.",  # noqa: RUF001
+        "Errors are 1e400%.",
+        f"Errors are 0.{'0' * 320}1%.",
     ],
 )
 def test_made_up_prose_fails(text: str) -> None:
-    assert [p.kind for p in check_prose(text, SHEET)] == ["unchecked_number"]
+    assert {p.kind for p in check_prose(text, SHEET)} == {"unchecked_number"}
 
 
 TOLD = ("Roll back release 42?", "The library closes at 7 pm. You run the 3 big stores.")
 
 
 @pytest.mark.parametrize(
-    "text", ["Release 42 is bad.", "Stay open from 7 to 10 pm, past 7 pm.", "The 3 big stores."]
+    "text",
+    [
+        "Release 42 is bad.",
+        "Release #42 is bad.",
+        "Stay open from 7 to 10 pm, past 7 pm.",
+        "It closes at 7. Stay open past 7, from 7 to 10.",
+        "It closes at 7:00 pm.",
+        "It closes at 7, and 1,250 people visit.",
+        "The 3 big stores.",
+    ],
 )
 def test_what_we_told_the_agent_may_be_repeated(text: str) -> None:
     assert kinds(text, told=(*TOLD, "Until 10 pm?")) == []
 
 
-@pytest.mark.parametrize("text", ["Sales fell 42%.", "42 people left.", "It costs 7 dollars."])
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Sales fell 42%.",
+        "42 people left.",
+        "It costs 7 dollars.",
+        "After release 42 percent of orders failed.",
+        "After release 42 pct of orders failed.",
+        "After release 42％ of orders failed.",  # noqa: RUF001
+        "After release 42 minutes were lost.",
+        "Errors went from 7% to 2.31%.",
+    ],
+)
 def test_but_not_as_a_number_for_something_else(text: str) -> None:
     assert kinds(text, told=TOLD) == ["unchecked_number"]
 

@@ -5,13 +5,15 @@ from __future__ import annotations
 import argparse
 import asyncio
 import sys
-from collections.abc import Sequence
+from collections.abc import Callable, Iterable, Sequence
+from itertools import chain
 
 from grounded_debate.claude_cli import ClaudeCli
 from grounded_debate.debate import Ask, Settings, run_debate
 from grounded_debate.examples import EXAMPLES, ROLLBACK
 from grounded_debate.facts import StaleFactsError
 from grounded_debate.models import Ballot, Turn, Verdict
+from grounded_debate.prompts import one_line
 from grounded_debate.scripted import rollback_script
 from grounded_debate.voting import NoQuorumError
 
@@ -46,28 +48,33 @@ def main(argv: Sequence[str] | None = None) -> int:
 
 def report(question: str, verdict: Verdict) -> str:
     """The whole debate as text, with what was thrown out and why."""
-    lines = [question, "", "First vote", *map(_ballot, verdict.first_vote), ""]
+    lines = [question, "", "First vote", *_each(_ballot, verdict.first_vote), ""]
     if verdict.skipped_debate:
         lines += ["They already agree, so there is no debate.", ""]
     else:
-        lines += ["Debate", *map(_turn, verdict.turns), ""]
-        lines += ["Second vote", *map(_ballot, verdict.final_vote), ""]
+        lines += ["Debate", *_each(_turn, verdict.turns), ""]
+        lines += ["Second vote", *_each(_ballot, verdict.final_vote), ""]
     score = f"{verdict.weight_for:g} for, {verdict.weight_against:g} against"
-    return "\n".join([*lines, f"Verdict: {verdict.stance} ({score})"])
+    lines.append(f"Verdict: {verdict.stance} ({score})")
+    return "\n".join(one_line(line) for line in lines)
 
 
-def _ballot(ballot: Ballot) -> str:
+def _each[T](describe: Callable[[T], list[str]], items: Iterable[T]) -> Iterable[str]:
+    return chain.from_iterable(map(describe, items))
+
+
+def _ballot(ballot: Ballot) -> list[str]:
     if ballot.opinion is None:
         said = "  no answer"
     else:
         said = f"  {ballot.opinion.stance} {ballot.opinion.confidence:g}  {ballot.opinion.summary}"
-    return "\n".join([f"  {ballot.analyst}", f"  {said}", *_struck("vote dropped", ballot)])
+    return [f"  {ballot.analyst}", f"  {said}", *_struck("vote dropped", ballot)]
 
 
-def _turn(turn: Turn) -> str:
+def _turn(turn: Turn) -> list[str]:
     said = turn.argument.argument if turn.argument else "no answer"
     note = " (second try)" if turn.attempt > 1 else ""
-    return "\n".join([f"  {turn.side}{note}", f"    {said}", *_struck("struck out", turn)])
+    return [f"  {turn.side}{note}", f"    {said}", *_struck("struck out", turn)]
 
 
 def _struck(label: str, item: Ballot | Turn) -> list[str]:

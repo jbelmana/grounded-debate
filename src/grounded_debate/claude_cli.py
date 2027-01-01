@@ -7,8 +7,11 @@ from __future__ import annotations
 
 import asyncio
 import json
+import os
+import signal
 from asyncio.subprocess import PIPE
-from dataclasses import dataclass, field
+from contextlib import suppress
+from dataclasses import dataclass
 from typing import Any
 
 from pydantic import BaseModel
@@ -26,39 +29,39 @@ class ClaudeCli:
 
     model: str = "claude-opus-5-6"
     timeout: float = 120.0
-    models_used: set[str] = field(default_factory=set)
-    """What the command reports. It can include a small extra call the command makes itself."""
 
     async def __call__[T: BaseModel](self, role: str, prompt: str, schema: type[T]) -> T:
-        reply = await self._run(role, prompt, schema)
-        used = set(reply.get("modelUsage", {}))
-        if self.model not in used:  # a name can be mapped to a different model
-            raise ClaudeCliError(f"{role}: asked for {self.model}, got {', '.join(sorted(used))}")
-        self.models_used.update(used)
-        answer = reply.get("structured_output")
-        if answer is None:
+        code, out, err = await self._run(role, prompt, schema)
+        try:
+            events = [json.loads(line) for line in out.splitlines() if line.strip()]
+            answers = [event for event in events if event["type"] == "assistant"]
+            writers = {str(answer["message"]["model"]) for answer in answers}
+            result: dict[str, Any] = next((e for e in events if e["type"] == "result"), {})
+        except (ValueError, KeyError, TypeError):
+            raise ClaudeCliError(f"{role}: {(err or out)[:200]}") from None
+        if code != 0 or result.get("is_error"):
+            raise ClaudeCliError(f"{role}: {str(result.get('result') or err)[:200]}")
+        if writers != {self.model}:  # a name can be mapped to a different model
+            raise ClaudeCliError(f"{role}: asked for {self.model}, got {sorted(writers)}")
+        if result.get("structured_output") is None:
             raise ClaudeCliError(f"{role}: the reply had no structured output")
-        return schema.model_validate(answer)
+        return schema.model_validate(result["structured_output"])
 
-    async def _run(self, role: str, prompt: str, schema: type[BaseModel]) -> dict[str, Any]:
+    async def _run(self, role: str, prompt: str, schema: type[BaseModel]) -> tuple[int, str, str]:
         process = await asyncio.create_subprocess_exec(
-            *self._command(schema), stdin=PIPE, stdout=PIPE, stderr=PIPE
+            *self._command(schema), stdin=PIPE, stdout=PIPE, stderr=PIPE, start_new_session=True
         )
         try:
             out, err = await asyncio.wait_for(process.communicate(prompt.encode()), self.timeout)
         except TimeoutError:
             raise ClaudeCliError(f"{role}: no answer in {self.timeout:g} seconds") from None
         finally:
-            if process.returncode is None:  # timed out, or the caller was cancelled
-                process.kill()
+            # Timed out or cancelled. Stop anything it started too, or we would wait for that.
+            if process.returncode is None:
+                with suppress(ProcessLookupError, PermissionError):
+                    os.killpg(process.pid, signal.SIGKILL)
                 await process.wait()
-        try:
-            reply: dict[str, Any] = json.loads(out)
-        except json.JSONDecodeError:
-            raise ClaudeCliError(f"{role}: {(err or out).decode()[:200]}") from None
-        if process.returncode != 0 or reply.get("is_error"):
-            raise ClaudeCliError(f"{role}: {str(reply.get('result'))[:200]}")
-        return reply
+        return process.returncode or 0, out.decode(errors="replace"), err.decode(errors="replace")
 
     def _command(self, schema: type[BaseModel]) -> list[str]:
         """No tools, settings or MCP servers, so the model sees the prompt and nothing else."""
@@ -67,7 +70,8 @@ class ClaudeCli:
             "--print",
             "--no-session-persistence",
             "--strict-mcp-config",
-            "--output-format=json",
+            "--output-format=stream-json",
+            "--verbose",
             f"--model={self.model}",
             f"--system-prompt={SYSTEM}",
             f"--json-schema={json.dumps(schema.model_json_schema())}",

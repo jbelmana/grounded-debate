@@ -22,7 +22,7 @@ from grounded_debate.debate import Ask, Settings, run_debate
 from grounded_debate.examples import EXAMPLES
 from grounded_debate.models import Ballot, Turn
 
-ALWAYS_DEBATE = Settings(agreed_share=1.1)
+ALWAYS_DEBATE = Settings(skip_if_agreed=False)
 STAGES = ("first vote", "debate", "second vote")
 AT_ONCE = 9
 

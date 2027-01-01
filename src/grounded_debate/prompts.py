@@ -71,5 +71,10 @@ def retry(problems: Sequence[Problem]) -> str:
 
 
 def _quote(text: str) -> str:
-    """One line in quotes. With a raw line break, an agent could write a line for someone else."""
-    return json.dumps(text, ensure_ascii=False)
+    """One line in quotes. With a line break, an agent could write a line for someone else."""
+    return json.dumps(one_line(text), ensure_ascii=False)
+
+
+def one_line(text: str) -> str:
+    """Unicode has several line breaks. None of them counts as printable."""
+    return "".join(c if c.isprintable() else " " for c in text)

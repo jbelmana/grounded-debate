@@ -1,37 +1,42 @@
 """Finds every number written in digits, and reads what it says.
 
 Anything with a digit in it has to be accounted for. Text that can't be read as a number comes
-back with no value, so the check can reject it instead of skipping it.
+back with no value, so the check can reject it instead of skipping it. A model wrote this text,
+so nothing in it may raise an error or take long to read.
 """
 
 from __future__ import annotations
 
 import re
+import unicodedata
 from collections.abc import Iterator
 from dataclasses import dataclass
 
-TOKEN = re.compile(r"[\w.,]*\d[\w.,]*(?:(?<=\d[eE])[+-]\d+)?")
-NUMBER = re.compile(
-    r"(?P<digits>\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d*\.\d+|\d+)(?:e(?P<power>[+-]?\d+))?(?P<tail>[a-z]*)",
-    re.IGNORECASE,
-)
 SCALES = {
-    "hundred": 1e2,
-    "k": 1e3,
-    "thousand": 1e3,
-    "m": 1e6,
-    "million": 1e6,
-    "b": 1e9,
-    "bn": 1e9,
-    "billion": 1e9,
-    "trillion": 1e12,
+    **dict.fromkeys(("hundred", "hundreds"), 1e2),
+    **dict.fromkeys(("k", "thousand", "thousands"), 1e3),
+    **dict.fromkeys(("m", "mm", "mn", "mln", "million", "millions"), 1e6),
+    **dict.fromkeys(("b", "bn", "bln", "billion", "billions"), 1e9),
+    **dict.fromkeys(("t", "tn", "trn", "trillion", "trillions"), 1e12),
 }
-# Said after a space, these are more likely to be something else, such as 12 m for meters.
-ONLY_GLUED = {"m", "b", "bn"}
 
-WORD_AFTER = re.compile(r"[\s-]*(%|[a-z]+)", re.IGNORECASE)
-WORD_BEFORE = re.compile(r"([a-z]+)[\s-]*$", re.IGNORECASE)
-JOINED_TO = re.compile(r"\s*(?:and|to|or|-|–)\s*(?=\d)", re.IGNORECASE)  # noqa: RUF001
+# A date or a time of day stays in one piece. Anything else is a run of letters and digits.
+TOKEN = re.compile(
+    r"\d{4}-\d\d-\d\d(?!\w)|\d{1,2}:\d\d(?:[ap]m)?(?!\w)|[\w.,]+(?:(?<=\de)[+-]\d+)?"
+)
+# 57.000 is left out, because it can mean 57 or 57 thousand.
+NUMBER = re.compile(
+    r"(?=\.?\d)(?P<whole>\d{1,3}(?:,\d{3})+|0|[1-9]\d*)?(?P<part>\.(?!000(?!\d))\d+)?"
+    r"(?:e(?P<power>[+-]?\d{1,2}))?(?P<tail>[a-z]*)"
+)
+LONGEST = 30  # a longer run of digits isn't a number anyone measured
+NEARBY = 60  # how far to look for the words around a number
+
+SCALE_WORDS = re.compile(rf"(?:[ _-]*(?:{'|'.join(SCALES)})(?!\w))*")
+WORD_AFTER = re.compile(r"[ _-]*(%|[^\W\d_]+)")
+WORD_BEFORE = re.compile(r"(out of|[^\W\d_]+)[ _#-]*$")
+# In "7 to 10 pm" and "3 to 5 million", what follows the second number counts for both.
+JOINED_TO = re.compile(r" ?(?:and|to|or|-|–) ?[\d.,]+")  # noqa: RUF001
 
 
 @dataclass(frozen=True)
@@ -48,35 +53,51 @@ class Written:
 
 
 def find_numbers(text: str) -> Iterator[Written]:
-    text = re.sub(r"\.{2,}|…", " ", text)
+    text = _clean(text)
     for match in TOKEN.finditer(text):
         raw = match.group().strip("_,").rstrip(".")
-        before = WORD_BEFORE.search(text[: match.start()])
-        found = NUMBER.fullmatch(raw)
-        if not found:
-            yield Written(raw, None)
+        if not re.search(r"\d", raw):
             continue
-        after = _word_after(text, match.end())
-        tail = found["tail"].lower()
-        scale = SCALES.get(tail, 1.0)
-        if scale == 1 and after not in ONLY_GLUED:
-            scale = SCALES.get(after, 1.0)
+        found = NUMBER.fullmatch(raw) if len(raw) <= LONGEST else None
+        if not found:
+            yield Written(raw[:LONGEST], None)
+            continue
+        earlier = WORD_BEFORE.search(text[max(0, match.start() - NEARBY) : match.start()])
+        later = text[match.end() : match.end() + NEARBY]
+        if not found["tail"] and match.group()[-1].isdigit() and (joined := JOINED_TO.match(later)):
+            later = later[joined.end() :]
+        scale, after = _what_follows(found["tail"] + later)
         scale *= 10.0 ** int(found["power"] or 0)
-        digits = found["digits"].replace(",", "")
-        decimals = len(digits.partition(".")[2])
+        part = found["part"] or ""
         yield Written(
             raw,
-            float(digits) * scale,
-            scale / 10**decimals,
-            before[1].lower() if before else "",
-            tail or after,
+            float((found["whole"] or "0").replace(",", "") + part) * scale,
+            scale / 10 ** max(0, len(part) - 1),
+            earlier[1] if earlier else "",
+            after,
         )
 
 
-def _word_after(text: str, end: int) -> str:
-    """The next word. In "7 to 10 pm" the 7 is followed by "pm" too."""
-    if joined := JOINED_TO.match(text, end):
-        following = TOKEN.match(text, joined.end())
-        return _word_after(text, following.end()) if following else ""
-    word = WORD_AFTER.match(text, end)
-    return word[1].lower() if word else ""
+def _clean(text: str) -> str:
+    """Take away everything that only changes how a number looks."""
+    text = unicodedata.normalize("NFKC", text).lower()  # turns ⁹⁹ into 99, and ½ into 1/2
+    text = "".join(c for c in text if unicodedata.category(c) != "Cf")  # invisible characters
+    text = re.sub(r"(?<!\d)[*`~\\]|[*`~\\](?!\d)", "", text)  # bold and code marks, not 5*7
+    text = re.sub(r'\.{2,}|[()\[\]{}"“”]', " ", text)
+    text = " ".join(text.split())
+    text = re.sub(r" ?\b(?:percent|per cent|pct)\b", "%", text)
+    text = re.sub(r"\b([01]?\d|2[0-4]):00(?!\d)", r"\1 ", text)
+    return re.sub(r"\b(\d{1,3})th percentile", r"p\1", text)
+
+
+def _what_follows(text: str) -> tuple[float, str]:
+    """The size a number is given by the words after it, and the next word after those."""
+    scales = SCALE_WORDS.match(text)
+    said = re.findall(r"[a-z]+", scales[0]) if scales else []
+    if said == ["m"]:  # it can also mean minutes or meters, so let the check see it
+        return SCALES["m"], "m"
+    size = 1.0
+    for word in said:
+        size *= SCALES[word]
+    word_after = WORD_AFTER.match(text, scales.end() if scales else 0)
+    return size, word_after[1] if word_after else ""

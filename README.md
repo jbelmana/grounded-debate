@@ -28,14 +28,14 @@ uv run grounded-debate live library
 
 ## Where it comes from
 
-I have a private system where analysts debate crypto markets, on paper only. One of its steps checks their numbers. I pulled that step out, rewrote it around everyday questions and left the trading out. Checking the sentences as well as the listed numbers, the retry and the second vote are new here. The private system runs, but it hasn't shown that it can beat the market.
+I have a private system where analysts debate crypto markets, on paper only. One of its steps checks their numbers. I pulled that step out, rewrote it around everyday questions and left the trading out. Three things are new here: checking the sentences as well as the listed numbers, the retry after a bad number, and the second vote. The private system runs, but it hasn't shown that it can beat the market.
 
 The analysts-then-debaters setup follows [TradingAgents](https://github.com/TauricResearch/TradingAgents).
 
 ## How it works
 
 1. Each analyst gets the facts for its job and votes, listing the numbers it relied on.
-2. [`checks.py`](src/grounded_debate/checks.py) compares each listed number with the sheet, then looks for any other number in the text. A number from the question can be repeated next to its own word, so "release 42" is fine and "42%" isn't.
+2. [`checks.py`](src/grounded_debate/checks.py) compares each listed number with the sheet, then looks for any other number in the text. A number from the question can be repeated next to its own word, so "release 42" is fine and "42%" isn't. "57 million" doesn't pass for 57.
 3. If nearly all of them agree, it stops there. A dropped vote counts as not agreeing.
 4. Otherwise two debaters argue. A turn with a bad number gets one retry with the reason. If it fails again, nobody else sees it.
 5. The analysts vote again. Confidence is added up on each side.
@@ -75,7 +75,7 @@ On a real model it found nothing to catch. I asked Claude Opus 5.6 for 162 opini
 | Without the rules about numbers | 54 | 18 |
 | With a fact missing | 54 | 0 |
 
-Every rejected number was a correct sum, like a monthly saving worked out from two prices. At least six more answers without the rules had a worked-out number in words, such as "one in thirteen", which the check can't read.
+Every rejected number was a correct sum, like a monthly saving worked out from two prices. Twelve more answers without the rules had a worked-out number in words, such as "one in thirteen", which the check can't read.
 
 Then I ran nine whole debates, three for each example:
 
@@ -87,16 +87,16 @@ Then I ran nine whole debates, three for each example:
 
 The check found no made-up number in any of these answers, even when a fact was missing. So on sheets this small, with this model and the rules in the prompt, it never had to step in. I'd still keep it. It costs nothing to run, and one wrong number can swing a vote. Every answer is in [`evals/results`](evals/results).
 
-An earlier live run, which I didn't keep, found a bug in my check. The prompt said the library closes at 7 pm, and analysts lost their vote for saying 7. There is a test for that now.
+An earlier live run, which I didn't keep, found a bug in my check. The prompt said the library closes at 7 pm, and analysts lost their vote for saying 7. There is a test for that now. Two reviews after that found more ways to get a false number through, such as "57 bn" and "42 percent", and the saved answers are judged the same after those fixes. [A test](tests/test_numbers.py) checks that too.
 
 ## What it doesn't do
 
-- It reads digits. "Errors went up tenfold" gets through.
+- It reads digits, in English. "Errors went up tenfold" gets through.
 - It knows a number is on the sheet. It can't tell that "errors fell from 2.31% to 0.41%" has it backwards.
 - It can't tell a unit is wrong. "842 dollars" passes if the sheet says 842 ms.
-- It rejects honest arithmetic, and harmless numbers such as "in 1 hour". The next step would be to let an agent show its sum and check that.
+- It rejects honest arithmetic and harmless numbers such as "in 1 hour", or "out of 5" when the sheet says "out of five". The next step would be to let an agent show its sum and check that.
 - A vote's weight is the model's own confidence, and nothing checks that. Neutral votes carry no weight.
-- I haven't shown that debating gives better decisions than one vote. In the nine debates, three of the 27 votes moved and the verdict never did.
+- I haven't shown that debating gives better decisions than one vote. In the nine debates, three of the 27 votes changed side and the verdict never did.
 
 ## Tests
 
