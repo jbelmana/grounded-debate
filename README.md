@@ -1,5 +1,7 @@
 # grounded-debate
 
+[![tests](https://github.com/jbelmana/grounded-debate/actions/workflows/tests.yml/badge.svg)](https://github.com/jbelmana/grounded-debate/actions/workflows/tests.yml)
+
 AI agents debate a decision. Every number they use is checked against a fact sheet, and an agent that gets one wrong loses its vote.
 
 ```
